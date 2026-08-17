@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "289059547254",
+    "project_id": "flashcards-c10a4",
+    "storage_bucket": "flashcards-c10a4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:289059547254:android:f04d37d0177b6bd9d01757",
+        "android_client_info": {
+          "package_name": "com.example.flashcards"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "289059547254-jr0q9ehhun2u4hrlkj554cs4ko8sl10m.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC-P2tUCNCxw3z2DChwj_sGFh8J2Lq9MWA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "289059547254-jr0q9ehhun2u4hrlkj554cs4ko8sl10m.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "289059547254-svuvah344u6t82ki8fb2ipg1c3rc91ha.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.flashcards"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

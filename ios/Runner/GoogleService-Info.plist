@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>289059547254-svuvah344u6t82ki8fb2ipg1c3rc91ha.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.289059547254-svuvah344u6t82ki8fb2ipg1c3rc91ha</string>
+	<key>API_KEY</key>
+	<string>AIzaSyACRmEiCNDeivSCk2jvL_qY2XQlpN9bDkw</string>
+	<key>GCM_SENDER_ID</key>
+	<string>289059547254</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.flashcards</string>
+	<key>PROJECT_ID</key>
+	<string>flashcards-c10a4</string>
+	<key>STORAGE_BUCKET</key>
+	<string>flashcards-c10a4.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:289059547254:ios:f2d4d761abbdfb2dd01757</string>
+</dict>
+</plist>
