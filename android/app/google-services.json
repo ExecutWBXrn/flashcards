@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "289059547254-asne14d0d2akcuq60v422krhie458shv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.flashcards",
+            "certificate_hash": "7324fbb01dac1d35294026f668ba9ce5acdf0c79"
+          }
+        },
+        {
           "client_id": "289059547254-jr0q9ehhun2u4hrlkj554cs4ko8sl10m.apps.googleusercontent.com",
           "client_type": 3
         }

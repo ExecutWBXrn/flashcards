@@ -27,7 +27,7 @@ class AuthScreen extends HookConsumerWidget {
                 spacing: 30,
                 children: [
                   Text(
-                    'Вхід',
+                    'Login',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontSize: 32,
                       fontWeight: FontWeight.w900,
@@ -35,7 +35,7 @@ class AuthScreen extends HookConsumerWidget {
                     ),
                   ),
                   const Text(
-                    'Створіть акаунт для синхронізації між девайсами і зберігання даних',
+                    'Create an account to sync between devices and back up your data',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 16),
                   ),
@@ -61,7 +61,7 @@ class AuthScreen extends HookConsumerWidget {
                 ),
               ),
               const Text(
-                'Продовжуючи ви погоджуєтесь з нашою політикою приватності та термінами використання',
+                'By proceeding, you accept our Privacy Policy and Terms of Use',
                 textAlign: TextAlign.center,
               ),
             ],
