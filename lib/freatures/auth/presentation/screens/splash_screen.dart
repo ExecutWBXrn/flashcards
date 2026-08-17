@@ -12,7 +12,7 @@ class SplashScreen extends ConsumerWidget {
     return Scaffold(
       body: Center(
         child: Text(
-          'FLASHCARDS',
+          'MUARD',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
             fontSize: 36,
             fontWeight: FontWeight.w900,
