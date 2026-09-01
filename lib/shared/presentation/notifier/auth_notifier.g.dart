@@ -6,7 +6,7 @@ part of 'auth_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$authNotifierHash() => r'1bc14001024e1b44d4e8a4e88c64f87938060fc3';
+String _$authNotifierHash() => r'c77501b2a4a5787e0b9d68e79069038fb23f5809';
 
 /// Auth notifier.
 ///

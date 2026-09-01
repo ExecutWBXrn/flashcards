@@ -1,4 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flashcards/core/error/failures.dart';
 import 'package:flashcards/shared/domain/repo/auth_repository.dart';
+import 'package:fpdart/fpdart.dart';
 
 /// Use case of auth with google.
 final class AuthWithGoogleUseCase {
@@ -8,7 +11,7 @@ final class AuthWithGoogleUseCase {
   final AuthRepository _repository;
 
   /// Call use case
-  Future<void> call() async {
-    await _repository.authWithGoogle();
+  Future<Either<Failure, User?>> call() async {
+    return _repository.authWithGoogle();
   }
 }

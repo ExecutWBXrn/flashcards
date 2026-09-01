@@ -39,12 +39,12 @@ final class FirebaseAuthDsImpl implements FirebaseAuthDs {
   }
 
   @override
-  Future<void> authWithGoogle() async {
+  Future<User?> authWithGoogle() async {
     try {
       _talker.log('try to authWithGoogle');
       final googleUser = await _googleSignIn.authenticate();
       
-      await _signInToFirebase(googleUser);
+      return await _signInToFirebase(googleUser);
 
     } catch (e, st) {
       _talker.error(
@@ -56,7 +56,7 @@ final class FirebaseAuthDsImpl implements FirebaseAuthDs {
     }
   }
 
-  Future<void> _signInToFirebase(GoogleSignInAccount googleUser) async {
+  Future<User?> _signInToFirebase(GoogleSignInAccount googleUser) async {
     try {
       _talker.log('try to _signInToFirebase');
       final userAuth = googleUser.authentication;
@@ -65,7 +65,9 @@ final class FirebaseAuthDsImpl implements FirebaseAuthDs {
         idToken: userAuth.idToken,
       );
 
-      await _firebaseAuth.signInWithCredential(credential);
+      final userCred = await _firebaseAuth.signInWithCredential(credential);
+
+      return userCred.user;
 
     } catch (e, st) {
       _talker.error(

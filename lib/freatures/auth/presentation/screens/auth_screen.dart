@@ -1,4 +1,5 @@
 import 'package:flashcards/core/extensions/app_colors_extension.dart';
+import 'package:flashcards/shared/presentation/alerts/alerts.dart';
 import 'package:flashcards/shared/presentation/notifier/auth_notifier.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -11,24 +12,49 @@ class AuthScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(authNotifierProvider, (prev, next) {
+      if (next.isLoading && !(prev?.isLoading ?? false)) {
+        showDialog<void>(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) => const LoadingAlert(),
+        );
+      }
+
+      if ((prev?.isLoading ?? false) && !next.isLoading) {
+        if (context.mounted &&
+            Navigator.of(context, rootNavigator: true).canPop()) {
+          Navigator.of(context, rootNavigator: true).pop();
+        }
+      }
+
+      if (next.hasError && !next.isLoading) {
+        if (!context.mounted) return;
+        showDialog<void>(
+          context: context,
+          builder: (context) => FailureAlert(error: next.error!),
+        );
+      }
+    });
+
     return const Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsetsGeometry.symmetric(
-            horizontal: 30,
-            vertical: 20,
-          ),
+          padding: EdgeInsetsGeometry.symmetric(horizontal: 30, vertical: 20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               /// Top text of sign in screen.
               _TopTextWidget(),
+
               /// Vector medium image.
               VectorGraphic(
                 loader: AssetBytesLoader('assets/vec/login/main.vec'),
               ),
+
               /// Google sign in button.
               GoogleSignInButton(),
+
               /// Lower text.
               Text(
                 'By proceeding, you accept our Privacy Policy and Terms of Use',
@@ -49,7 +75,6 @@ class GoogleSignInButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-
     final userNotifier = ref.read(authNotifierProvider.notifier);
 
     return ElevatedButton(
@@ -72,7 +97,6 @@ class GoogleSignInButton extends ConsumerWidget {
 }
 
 class _TopTextWidget extends StatelessWidget {
-
   const _TopTextWidget();
 
   @override

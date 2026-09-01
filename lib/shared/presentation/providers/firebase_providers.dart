@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flashcards/shared/presentation/notifier/auth_notifier.dart';
 import 'package:flutter/foundation.dart';
@@ -10,6 +11,10 @@ part 'firebase_providers.g.dart';
 /// [FirebaseAuth] instance provider.
 @Riverpod(keepAlive: true)
 FirebaseAuth firebaseAuth(Ref ref) => FirebaseAuth.instance;
+
+/// [FirebaseFirestore] instance provider.
+@Riverpod(keepAlive: true)
+FirebaseFirestore firestore(Ref ref) => FirebaseFirestore.instance;
 
 /// [GoogleSignIn] instance provider.
 @Riverpod(keepAlive: true)

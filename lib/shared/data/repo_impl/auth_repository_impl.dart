@@ -1,5 +1,8 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flashcards/core/error/failures.dart';
 import 'package:flashcards/shared/data/datasource/remote/firebase_auth_ds.dart';
 import 'package:flashcards/shared/domain/repo/auth_repository.dart';
+import 'package:fpdart/fpdart.dart';
 
 /// Implementation of [AuthRepository].
 final class AuthRepositoryImpl implements AuthRepository {
@@ -9,8 +12,13 @@ final class AuthRepositoryImpl implements AuthRepository {
   final FirebaseAuthDs _firebaseAuthDs;
 
   @override
-  Future<void> authWithGoogle() async {
-    await _firebaseAuthDs.authWithGoogle();
+  Future<Either<Failure, User?>> authWithGoogle() async {
+    return TaskEither<Failure, User?>.tryCatch(() async {
+      return _firebaseAuthDs.authWithGoogle();
+    }, (error, stackTrace) {
+      return const NetworkFailure('No internet connection');
+    }).run();
+
   }
 
   @override

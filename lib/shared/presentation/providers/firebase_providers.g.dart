@@ -25,6 +25,25 @@ final firebaseAuthProvider = Provider<FirebaseAuth>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef FirebaseAuthRef = ProviderRef<FirebaseAuth>;
+String _$firestoreHash() => r'864285def6284159b44f9598dcde96347e0c1dce';
+
+/// [FirebaseFirestore] instance provider.
+///
+/// Copied from [firestore].
+@ProviderFor(firestore)
+final firestoreProvider = Provider<FirebaseFirestore>.internal(
+  firestore,
+  name: r'firestoreProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$firestoreHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef FirestoreRef = ProviderRef<FirebaseFirestore>;
 String _$googleSignInHash() => r'3a0c42961c5be792009bed55a0464d710090be36';
 
 /// [GoogleSignIn] instance provider.

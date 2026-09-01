@@ -44,9 +44,11 @@ dependencies:
   # UI
   google_fonts: ^8.2.1
   vector_graphics: ^1.2.3
+  lottie: ^3.5.1
 
   # Database (Drift + SQLite)
   drift: ^2.24.0
+  drift_flutter: ^0.2.7
   sqlite3_flutter_libs: ^0.5.28
   path_provider: ^2.1.5
   path: ^1.9.0
@@ -61,10 +63,10 @@ dependencies:
   talker_riverpod_logger: ^4.4.0
 
   # Firebase services
+  cloud_firestore: ^6.8.0
   firebase_core: ^4.12.1
   firebase_auth: ^6.5.6
   google_sign_in: ^7.2.0
-  drift_flutter: ^0.2.7
 
 dev_dependencies:
   flutter_test:
@@ -93,6 +95,7 @@ flutter:
   assets:
     - assets/vec/
     - assets/vec/login/
+    - assets/lottie/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

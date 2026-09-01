@@ -21,7 +21,20 @@ class AuthNotifier extends _$AuthNotifier {
 
   /// Sign in with google.
   Future<void> signInWithGoogle() async {
-    await ref.read(authWithGoogleUseCaseProvider)();
+    state = const AsyncLoading();
+
+    final result = await ref.read(authWithGoogleUseCaseProvider)();
+
+    result.fold((failure) {
+      state = AsyncError(failure.message, StackTrace.current);
+    }, (user) {
+      state = AsyncData<User?>(user);
+    });
+  }
+
+  /// Loading.
+  Future<void> loading() async {
+    state = const AsyncLoading();
   }
 
   /// Silent sign in with google.
