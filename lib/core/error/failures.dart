@@ -1,5 +1,5 @@
 /// Failed sealed class.
-sealed class Failure {
+sealed class Failure implements Exception {
   /// Construction of an [Failure]
   const Failure(this.message);
 
@@ -41,4 +41,10 @@ final class UpdateFailure extends Failure {
 final class DeleteFailure extends Failure {
   /// Constructor.
   const DeleteFailure([super.message = 'Fail to delete']);
+}
+
+/// Move failure.
+final class MoveFailure extends Failure {
+  /// Constructor.
+  const MoveFailure([super.message = 'Fail to move']);
 }

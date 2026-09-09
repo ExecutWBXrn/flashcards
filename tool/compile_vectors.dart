@@ -1,19 +1,26 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:vector_graphics_compiler/vector_graphics_compiler.dart';
 
 void main() async {
-  print('start compile');
+  if (kDebugMode) {
+    print('start compile');
+  }
 
   final inputDir = Directory('assets/svg');
   final outputDir = Directory('assets/vec');
 
   if (!inputDir.existsSync()) {
-    print('folder assets/svg not exist!');
+    if (kDebugMode) {
+      print('folder assets/svg not exist!');
+    }
     return;
   }
 
   if (!outputDir.existsSync()) {
-    print('folder assets/vec not exist! start creating one');
+    if (kDebugMode) {
+      print('folder assets/vec not exist! start creating one');
+    }
     outputDir.createSync(recursive: true);
   }
 
@@ -22,7 +29,9 @@ void main() async {
       .whereType<File>()
       .where((f) => f.path.endsWith('.svg'));
 
-  print('Files to convert: ${files.length}');
+  if (kDebugMode) {
+    print('Files to convert: ${files.length}');
+  }
 
   for (final file in files) {
     final relativePath = file.path.substring(inputDir.path.length);
@@ -45,8 +54,12 @@ void main() async {
     );
 
     await outputFile.writeAsBytes(bytes);
-    print('${file.path} -> $outputPath');
+    if (kDebugMode) {
+      print('${file.path} -> $outputPath');
+    }
   }
 
-  print('finish converting!');
+  if (kDebugMode) {
+    print('finish converting!');
+  }
 }

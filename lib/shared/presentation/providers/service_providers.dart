@@ -9,4 +9,3 @@ part 'service_providers.g.dart';
 /// [Talker] provider.
 @Riverpod(keepAlive: true)
 Talker talker(Ref ref) => throw UnimplementedError();
-

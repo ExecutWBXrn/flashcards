@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flashcards/shared/data/converters/timestamp_convertor.dart';
 import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';

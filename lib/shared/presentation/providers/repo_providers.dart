@@ -10,4 +10,3 @@ part 'repo_providers.g.dart';
 @Riverpod(keepAlive: true)
 AuthRepository authRepository(Ref ref) =>
     AuthRepositoryImpl(firebaseAuthDs: ref.read(firebaseAuthDsProvider));
-

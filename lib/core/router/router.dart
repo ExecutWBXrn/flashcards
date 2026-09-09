@@ -1,11 +1,10 @@
-import 'package:flashcards/freatures/auth/presentation/screens/screens.dart';
-import 'package:flashcards/freatures/home/presentation/screens/screens.dart';
+import 'package:flashcards/features/auth/presentation/screens/screens.dart';
+import 'package:flashcards/features/home/presentation/screens/screens.dart';
 import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/presentation/notifier/auth_notifier.dart';
 import 'package:flashcards/shared/presentation/providers/firebase_providers.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:path/path.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'router.g.dart';
