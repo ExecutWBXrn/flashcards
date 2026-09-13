@@ -1,6 +1,8 @@
 import 'package:flashcards/features/home/presentation/controllers/deck_controller.dart';
+import 'package:flashcards/features/home/presentation/controllers/flashcard_controller.dart';
 import 'package:flashcards/features/home/presentation/notifiers/current_deck_notifier.dart';
 import 'package:flashcards/shared/domain/entities/deck_entity.dart';
+import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
@@ -40,11 +42,14 @@ class FolderDialog extends HookConsumerWidget {
     );
 
     return AlertDialog(
-      title: const Text('Create new folder'),
+      title: Text(
+        deckEntity == null ? 'Create new folder' : '${deckEntity?.title}',
+      ),
       content: const Text('Fill data below'),
       actions: [
         Form(
           key: formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           child: Column(
             children: [
               TextFormField(
@@ -88,14 +93,12 @@ class FolderDialog extends HookConsumerWidget {
                 if (formKey.currentState?.validate() ?? false) {
                   context.pop();
                   if (deckEntity == null) {
-                    final entity = await deckControllerNotifier.createDeck(
+                    await deckControllerNotifier.createDeck(
                       textName.text.trim(),
                       textDescription.text.trim(),
                       parentId,
                       parentIds,
                     );
-                    if (entity != null) {
-                    }
                   } else {
                     final newEntity = await deckControllerNotifier.updateDeck(
                       deckEntity!.copyWith(
@@ -119,18 +122,72 @@ class FolderDialog extends HookConsumerWidget {
 }
 
 /// Flash card create dialog.
-class FlashcardDialog extends StatelessWidget {
+class FlashcardDialog extends HookConsumerWidget {
   /// Constructor of [FlashcardDialog].
-  const FlashcardDialog({super.key});
+  const FlashcardDialog({required this.deckId, super.key, this.cardToUpdate});
+
+  /// Deck id.
+  final String deckId;
+
+  /// Card to update.
+  final CardEntity? cardToUpdate;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final flashcardNotifier = ref.read(
+      flashcardControllerNotifierProvider.notifier,
+    );
+
+    final isCardCreating = cardToUpdate == null;
+
+    final formKey = useMemoized(GlobalKey<FormState>.new);
+    final backTextController = useTextEditingController(
+      text: isCardCreating ? '' : cardToUpdate!.back,
+    );
+    final frontTextController = useTextEditingController(
+      text: isCardCreating ? '' : cardToUpdate!.front,
+    );
+
     return AlertDialog(
-      title: const Text('Create new flashcard'),
+      title: Text(
+        cardToUpdate == null
+            ? 'Create new flashcard'
+            : '${cardToUpdate?.front} - ${cardToUpdate?.back}',
+      ),
       content: const Text('Fill data below'),
       actions: [
-        TextFormField(decoration: const InputDecoration(label: Text('En'))),
-        TextFormField(decoration: const InputDecoration(label: Text('Ua'))),
+        Form(
+          key: formKey,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          child: Column(
+            children: [
+              TextFormField(
+                controller: backTextController,
+                decoration: const InputDecoration(label: Text('En')),
+                validator: (val) {
+                  if (val == null || val.isEmpty) {
+                    return 'Field must be filled.';
+                  } else if (val.trim().length > 50) {
+                    return "Field can't be longer than 50 symbols";
+                  }
+                  return null;
+                },
+              ),
+              TextFormField(
+                controller: frontTextController,
+                decoration: const InputDecoration(label: Text('Ua')),
+                validator: (val) {
+                  if (val == null || val.isEmpty) {
+                    return 'Field must be filled.';
+                  } else if (val.trim().length > 50) {
+                    return "Field can't be longer than 50 symbols";
+                  }
+                  return null;
+                },
+              ),
+            ],
+          ),
+        ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -141,11 +198,23 @@ class FlashcardDialog extends StatelessWidget {
               child: const Text('Cancel'),
             ),
             ElevatedButton(
-              onPressed: () {
-                //TODO(create): new flashcard creation logic
-                context.pop();
+              onPressed: () async {
+                if (formKey.currentState?.validate() ?? false) {
+                  context.pop();
+                  isCardCreating
+                      ? await flashcardNotifier.createCard(
+                          frontTextController.text.trim(),
+                          backTextController.text.trim(),
+                          deckId,
+                        )
+                      : await flashcardNotifier.updateCard(
+                          frontTextController.text.trim(),
+                          backTextController.text.trim(),
+                          cardToUpdate!,
+                        );
+                }
               },
-              child: const Text('Create'),
+              child: Text(isCardCreating ? 'Create' : 'Update'),
             ),
           ],
         ),

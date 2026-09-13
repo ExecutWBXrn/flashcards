@@ -44,6 +44,44 @@ final deckRepoProvider = Provider<DeckRepo>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef DeckRepoRef = ProviderRef<DeckRepo>;
+String _$flashcardDsHash() => r'8741999c15a8ed1596276af295b929be318b9399';
+
+/// [FlashcardDs] provider.
+///
+/// Copied from [flashcardDs].
+@ProviderFor(flashcardDs)
+final flashcardDsProvider = Provider<FlashcardDs>.internal(
+  flashcardDs,
+  name: r'flashcardDsProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$flashcardDsHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef FlashcardDsRef = ProviderRef<FlashcardDs>;
+String _$flashcardRepoHash() => r'2cad14aecd2144de86d4b4774e8eb818e25e6a0d';
+
+/// [FlashcardRepo] provider.
+///
+/// Copied from [flashcardRepo].
+@ProviderFor(flashcardRepo)
+final flashcardRepoProvider = Provider<FlashcardRepo>.internal(
+  flashcardRepo,
+  name: r'flashcardRepoProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$flashcardRepoHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef FlashcardRepoRef = ProviderRef<FlashcardRepo>;
 String _$createDeckUseCaseHash() => r'692689817a7843bcaf043cc2e7cd7b41ad186844';
 
 /// [CreateDeckUseCase] provider.
@@ -85,14 +123,14 @@ final fetchDecksUseCaseProvider =
 // ignore: unused_element
 typedef FetchDecksUseCaseRef = AutoDisposeProviderRef<FetchDecksUseCase>;
 String _$fetchDecksByIdViaStreamUseCaseHash() =>
-    r'd235261111b6337abcb7ec4493a75e5645d896fd';
+    r'9f34f26d51cbae2c8256c98254e3c9fb821c9792';
 
 /// [FetchDecksByIdViaStreamUseCase] provider.
 ///
 /// Copied from [fetchDecksByIdViaStreamUseCase].
 @ProviderFor(fetchDecksByIdViaStreamUseCase)
 final fetchDecksByIdViaStreamUseCaseProvider =
-    AutoDisposeProvider<FetchDecksByIdViaStreamUseCase>.internal(
+    Provider<FetchDecksByIdViaStreamUseCase>.internal(
       fetchDecksByIdViaStreamUseCase,
       name: r'fetchDecksByIdViaStreamUseCaseProvider',
       debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -105,7 +143,7 @@ final fetchDecksByIdViaStreamUseCaseProvider =
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef FetchDecksByIdViaStreamUseCaseRef =
-    AutoDisposeProviderRef<FetchDecksByIdViaStreamUseCase>;
+    ProviderRef<FetchDecksByIdViaStreamUseCase>;
 String _$updateDeckUseCaseHash() => r'9f10b4e5f713b2e2dac443d2cecda385af5a8321';
 
 /// [UpdateDeckUseCase] provider.
@@ -207,5 +245,92 @@ final fetchDeckByIdUseCaseProvider =
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef FetchDeckByIdUseCaseRef = AutoDisposeProviderRef<FetchDeckByIdUseCase>;
+String _$createFlashcardUseCaseHash() =>
+    r'cb0c82943267153cb44e657aab6c32e1224d7308';
+
+/// [CreateFlashcardUseCase] provider.
+///
+/// Copied from [createFlashcardUseCase].
+@ProviderFor(createFlashcardUseCase)
+final createFlashcardUseCaseProvider =
+    AutoDisposeProvider<CreateFlashcardUseCase>.internal(
+      createFlashcardUseCase,
+      name: r'createFlashcardUseCaseProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$createFlashcardUseCaseHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef CreateFlashcardUseCaseRef =
+    AutoDisposeProviderRef<CreateFlashcardUseCase>;
+String _$fetchFlashcardsByIdViaStreamHash() =>
+    r'76029dced4bbc6ae9a86d5ab3b5b13bd40a0f062';
+
+/// [FetchFlashcardsByIdViaStream] provider.
+///
+/// Copied from [fetchFlashcardsByIdViaStream].
+@ProviderFor(fetchFlashcardsByIdViaStream)
+final fetchFlashcardsByIdViaStreamProvider =
+    Provider<FetchFlashcardsByIdViaStream>.internal(
+      fetchFlashcardsByIdViaStream,
+      name: r'fetchFlashcardsByIdViaStreamProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$fetchFlashcardsByIdViaStreamHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef FetchFlashcardsByIdViaStreamRef =
+    ProviderRef<FetchFlashcardsByIdViaStream>;
+String _$updateFlashcardUseCaseHash() =>
+    r'a9bb4a4ab3732779d4051a90b4b24f84c9b17c6f';
+
+/// [UpdateFlashcardUseCase] provider.
+///
+/// Copied from [updateFlashcardUseCase].
+@ProviderFor(updateFlashcardUseCase)
+final updateFlashcardUseCaseProvider =
+    AutoDisposeProvider<UpdateFlashcardUseCase>.internal(
+      updateFlashcardUseCase,
+      name: r'updateFlashcardUseCaseProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$updateFlashcardUseCaseHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef UpdateFlashcardUseCaseRef =
+    AutoDisposeProviderRef<UpdateFlashcardUseCase>;
+String _$moveFlashcardUseCaseHash() =>
+    r'8824aa38e720781ff2f1c909780f5638980420a2';
+
+/// [MoveFlashcardUseCase] provider.
+///
+/// Copied from [moveFlashcardUseCase].
+@ProviderFor(moveFlashcardUseCase)
+final moveFlashcardUseCaseProvider =
+    AutoDisposeProvider<MoveFlashcardUseCase>.internal(
+      moveFlashcardUseCase,
+      name: r'moveFlashcardUseCaseProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$moveFlashcardUseCaseHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef MoveFlashcardUseCaseRef = AutoDisposeProviderRef<MoveFlashcardUseCase>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

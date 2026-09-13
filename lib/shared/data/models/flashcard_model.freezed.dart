@@ -1,0 +1,322 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'flashcard_model.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$CardModel {
+
+ String get id; String get deckId; String get userId; String get front; String get back;@TimestampConverter() DateTime get createdAt;@TimestampConverter() DateTime get updatedAt; String? get hint; String? get imageUrl; String? get audioUrl; FlashcardState get state; int get repetitions; int get interval; double get easeFactor;@TimestampConverter() DateTime? get nextReviewAt;@TimestampConverter() DateTime? get lastReviewedAt;
+/// Create a copy of CardModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CardModelCopyWith<CardModel> get copyWith => _$CardModelCopyWithImpl<CardModel>(this as CardModel, _$identity);
+
+  /// Serializes this CardModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CardModel&&(identical(other.id, id) || other.id == id)&&(identical(other.deckId, deckId) || other.deckId == deckId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.front, front) || other.front == front)&&(identical(other.back, back) || other.back == back)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.hint, hint) || other.hint == hint)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.audioUrl, audioUrl) || other.audioUrl == audioUrl)&&(identical(other.state, state) || other.state == state)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.interval, interval) || other.interval == interval)&&(identical(other.easeFactor, easeFactor) || other.easeFactor == easeFactor)&&(identical(other.nextReviewAt, nextReviewAt) || other.nextReviewAt == nextReviewAt)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,deckId,userId,front,back,createdAt,updatedAt,hint,imageUrl,audioUrl,state,repetitions,interval,easeFactor,nextReviewAt,lastReviewedAt);
+
+@override
+String toString() {
+  return 'CardModel(id: $id, deckId: $deckId, userId: $userId, front: $front, back: $back, createdAt: $createdAt, updatedAt: $updatedAt, hint: $hint, imageUrl: $imageUrl, audioUrl: $audioUrl, state: $state, repetitions: $repetitions, interval: $interval, easeFactor: $easeFactor, nextReviewAt: $nextReviewAt, lastReviewedAt: $lastReviewedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CardModelCopyWith<$Res>  {
+  factory $CardModelCopyWith(CardModel value, $Res Function(CardModel) _then) = _$CardModelCopyWithImpl;
+@useResult
+$Res call({
+ String id, String deckId, String userId, String front, String back,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt, String? hint, String? imageUrl, String? audioUrl, FlashcardState state, int repetitions, int interval, double easeFactor,@TimestampConverter() DateTime? nextReviewAt,@TimestampConverter() DateTime? lastReviewedAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$CardModelCopyWithImpl<$Res>
+    implements $CardModelCopyWith<$Res> {
+  _$CardModelCopyWithImpl(this._self, this._then);
+
+  final CardModel _self;
+  final $Res Function(CardModel) _then;
+
+/// Create a copy of CardModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? deckId = null,Object? userId = null,Object? front = null,Object? back = null,Object? createdAt = null,Object? updatedAt = null,Object? hint = freezed,Object? imageUrl = freezed,Object? audioUrl = freezed,Object? state = null,Object? repetitions = null,Object? interval = null,Object? easeFactor = null,Object? nextReviewAt = freezed,Object? lastReviewedAt = freezed,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,deckId: null == deckId ? _self.deckId : deckId // ignore: cast_nullable_to_non_nullable
+as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,front: null == front ? _self.front : front // ignore: cast_nullable_to_non_nullable
+as String,back: null == back ? _self.back : back // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,hint: freezed == hint ? _self.hint : hint // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,audioUrl: freezed == audioUrl ? _self.audioUrl : audioUrl // ignore: cast_nullable_to_non_nullable
+as String?,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as FlashcardState,repetitions: null == repetitions ? _self.repetitions : repetitions // ignore: cast_nullable_to_non_nullable
+as int,interval: null == interval ? _self.interval : interval // ignore: cast_nullable_to_non_nullable
+as int,easeFactor: null == easeFactor ? _self.easeFactor : easeFactor // ignore: cast_nullable_to_non_nullable
+as double,nextReviewAt: freezed == nextReviewAt ? _self.nextReviewAt : nextReviewAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,lastReviewedAt: freezed == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CardModel].
+extension CardModelPatterns on CardModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CardModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CardModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CardModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _CardModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CardModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CardModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String deckId,  String userId,  String front,  String back, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt,  String? hint,  String? imageUrl,  String? audioUrl,  FlashcardState state,  int repetitions,  int interval,  double easeFactor, @TimestampConverter()  DateTime? nextReviewAt, @TimestampConverter()  DateTime? lastReviewedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CardModel() when $default != null:
+return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.createdAt,_that.updatedAt,_that.hint,_that.imageUrl,_that.audioUrl,_that.state,_that.repetitions,_that.interval,_that.easeFactor,_that.nextReviewAt,_that.lastReviewedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String deckId,  String userId,  String front,  String back, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt,  String? hint,  String? imageUrl,  String? audioUrl,  FlashcardState state,  int repetitions,  int interval,  double easeFactor, @TimestampConverter()  DateTime? nextReviewAt, @TimestampConverter()  DateTime? lastReviewedAt)  $default,) {final _that = this;
+switch (_that) {
+case _CardModel():
+return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.createdAt,_that.updatedAt,_that.hint,_that.imageUrl,_that.audioUrl,_that.state,_that.repetitions,_that.interval,_that.easeFactor,_that.nextReviewAt,_that.lastReviewedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String deckId,  String userId,  String front,  String back, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt,  String? hint,  String? imageUrl,  String? audioUrl,  FlashcardState state,  int repetitions,  int interval,  double easeFactor, @TimestampConverter()  DateTime? nextReviewAt, @TimestampConverter()  DateTime? lastReviewedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _CardModel() when $default != null:
+return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.createdAt,_that.updatedAt,_that.hint,_that.imageUrl,_that.audioUrl,_that.state,_that.repetitions,_that.interval,_that.easeFactor,_that.nextReviewAt,_that.lastReviewedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CardModel extends CardModel {
+  const _CardModel({required this.id, required this.deckId, required this.userId, required this.front, required this.back, @TimestampConverter() required this.createdAt, @TimestampConverter() required this.updatedAt, this.hint, this.imageUrl, this.audioUrl, this.state = FlashcardState.isNew, this.repetitions = 0, this.interval = 1, this.easeFactor = 2.5, @TimestampConverter() this.nextReviewAt, @TimestampConverter() this.lastReviewedAt}): super._();
+  factory _CardModel.fromJson(Map<String, dynamic> json) => _$CardModelFromJson(json);
+
+@override final  String id;
+@override final  String deckId;
+@override final  String userId;
+@override final  String front;
+@override final  String back;
+@override@TimestampConverter() final  DateTime createdAt;
+@override@TimestampConverter() final  DateTime updatedAt;
+@override final  String? hint;
+@override final  String? imageUrl;
+@override final  String? audioUrl;
+@override@JsonKey() final  FlashcardState state;
+@override@JsonKey() final  int repetitions;
+@override@JsonKey() final  int interval;
+@override@JsonKey() final  double easeFactor;
+@override@TimestampConverter() final  DateTime? nextReviewAt;
+@override@TimestampConverter() final  DateTime? lastReviewedAt;
+
+/// Create a copy of CardModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CardModelCopyWith<_CardModel> get copyWith => __$CardModelCopyWithImpl<_CardModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CardModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CardModel&&(identical(other.id, id) || other.id == id)&&(identical(other.deckId, deckId) || other.deckId == deckId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.front, front) || other.front == front)&&(identical(other.back, back) || other.back == back)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.hint, hint) || other.hint == hint)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.audioUrl, audioUrl) || other.audioUrl == audioUrl)&&(identical(other.state, state) || other.state == state)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.interval, interval) || other.interval == interval)&&(identical(other.easeFactor, easeFactor) || other.easeFactor == easeFactor)&&(identical(other.nextReviewAt, nextReviewAt) || other.nextReviewAt == nextReviewAt)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,deckId,userId,front,back,createdAt,updatedAt,hint,imageUrl,audioUrl,state,repetitions,interval,easeFactor,nextReviewAt,lastReviewedAt);
+
+@override
+String toString() {
+  return 'CardModel(id: $id, deckId: $deckId, userId: $userId, front: $front, back: $back, createdAt: $createdAt, updatedAt: $updatedAt, hint: $hint, imageUrl: $imageUrl, audioUrl: $audioUrl, state: $state, repetitions: $repetitions, interval: $interval, easeFactor: $easeFactor, nextReviewAt: $nextReviewAt, lastReviewedAt: $lastReviewedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CardModelCopyWith<$Res> implements $CardModelCopyWith<$Res> {
+  factory _$CardModelCopyWith(_CardModel value, $Res Function(_CardModel) _then) = __$CardModelCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String deckId, String userId, String front, String back,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt, String? hint, String? imageUrl, String? audioUrl, FlashcardState state, int repetitions, int interval, double easeFactor,@TimestampConverter() DateTime? nextReviewAt,@TimestampConverter() DateTime? lastReviewedAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$CardModelCopyWithImpl<$Res>
+    implements _$CardModelCopyWith<$Res> {
+  __$CardModelCopyWithImpl(this._self, this._then);
+
+  final _CardModel _self;
+  final $Res Function(_CardModel) _then;
+
+/// Create a copy of CardModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? deckId = null,Object? userId = null,Object? front = null,Object? back = null,Object? createdAt = null,Object? updatedAt = null,Object? hint = freezed,Object? imageUrl = freezed,Object? audioUrl = freezed,Object? state = null,Object? repetitions = null,Object? interval = null,Object? easeFactor = null,Object? nextReviewAt = freezed,Object? lastReviewedAt = freezed,}) {
+  return _then(_CardModel(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,deckId: null == deckId ? _self.deckId : deckId // ignore: cast_nullable_to_non_nullable
+as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
+as String,front: null == front ? _self.front : front // ignore: cast_nullable_to_non_nullable
+as String,back: null == back ? _self.back : back // ignore: cast_nullable_to_non_nullable
+as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,hint: freezed == hint ? _self.hint : hint // ignore: cast_nullable_to_non_nullable
+as String?,imageUrl: freezed == imageUrl ? _self.imageUrl : imageUrl // ignore: cast_nullable_to_non_nullable
+as String?,audioUrl: freezed == audioUrl ? _self.audioUrl : audioUrl // ignore: cast_nullable_to_non_nullable
+as String?,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
+as FlashcardState,repetitions: null == repetitions ? _self.repetitions : repetitions // ignore: cast_nullable_to_non_nullable
+as int,interval: null == interval ? _self.interval : interval // ignore: cast_nullable_to_non_nullable
+as int,easeFactor: null == easeFactor ? _self.easeFactor : easeFactor // ignore: cast_nullable_to_non_nullable
+as double,nextReviewAt: freezed == nextReviewAt ? _self.nextReviewAt : nextReviewAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,lastReviewedAt: freezed == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+// dart format on

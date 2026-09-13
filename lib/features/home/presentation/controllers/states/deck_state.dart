@@ -1,32 +1,18 @@
 
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'deck_state.freezed.dart';
+
 /// State of deck.
-sealed class DeckState {
-  const DeckState();
+@freezed
+sealed class DeckState with _$DeckState {
+  const factory DeckState.initial() = DeckInitial;
+
+  const factory DeckState.loading(String message) = DeckLoading;
+
+  const factory DeckState.success() = DeckSuccess;
+
+  const factory DeckState.error(Object error, StackTrace stackTrace) =
+  DeckError;
 }
 
-/// State loading.
-class DeckLoading extends DeckState {
-  /// Constructor.
-  const DeckLoading(this.message);
-
-  /// Loading error.
-  final String message;
-}
-
-/// State success.
-class DeckSuccess extends DeckState {
-  /// Constructor.
-  const DeckSuccess();
-}
-
-/// State error.
-class DeckError extends DeckState {
-  /// Constructor.
-  const DeckError(this.error, this.stackTrace);
-
-  /// Error.
-  final Object error;
-
-  /// StackTrace.
-  final StackTrace stackTrace;
-}

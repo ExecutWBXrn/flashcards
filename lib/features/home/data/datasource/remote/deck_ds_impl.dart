@@ -22,7 +22,7 @@ final class DeckDsImpl implements DeckDs {
   @override
   Future<void> createDeck(DeckModel model) async {
     try {
-      _talker.log('Creating model: $model');
+      _talker.log('Creating deck: $model');
       await _firestore.collection('decks').doc(model.id).set(model.toJson());
     } catch (e, st) {
       _talker.error('Error in home ds / DeckDsImpl / createDeck', e, st);

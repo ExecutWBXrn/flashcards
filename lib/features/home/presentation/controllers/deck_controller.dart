@@ -9,9 +9,9 @@ part 'deck_controller.g.dart';
 
 /// Controller that defines states of CUD deck operations.
 @riverpod
-class DeckControllerNotifier extends _$DeckControllerNotifier {
+final class DeckControllerNotifier extends _$DeckControllerNotifier {
   @override
-  DeckState build() => const DeckSuccess();
+  DeckState build() => const DeckInitial();
 
   /// Create deck method.
   Future<DeckEntity?> createDeck(
@@ -26,8 +26,6 @@ class DeckControllerNotifier extends _$DeckControllerNotifier {
         ? <String>{}
         : {...?parentIds, parentId};
 
-
-
     final result = await ref.read(createDeckUseCaseProvider)(
       name,
       description,
@@ -38,10 +36,12 @@ class DeckControllerNotifier extends _$DeckControllerNotifier {
     return result.fold(
       (failure) {
         state = DeckError(failure.message, StackTrace.current);
+        state = const DeckInitial();
         return null;
       },
       (entity) {
         state = const DeckSuccess();
+        state = const DeckInitial();
         return entity;
       },
     );
@@ -56,10 +56,12 @@ class DeckControllerNotifier extends _$DeckControllerNotifier {
     return result.fold(
       (failure) {
         state = DeckError(failure.message, StackTrace.current);
+        state = const DeckInitial();
         return null;
       },
       (entity) {
         state = const DeckSuccess();
+        state = const DeckInitial();
         return entity;
       },
     );
@@ -74,10 +76,12 @@ class DeckControllerNotifier extends _$DeckControllerNotifier {
     return result.fold(
       (failure) {
         state = DeckError(failure.message, StackTrace.current);
+        state = const DeckInitial();
         return null;
       },
       (_) {
         state = const DeckSuccess();
+        state = const DeckInitial();
         return null;
       },
     );
@@ -94,10 +98,12 @@ class DeckControllerNotifier extends _$DeckControllerNotifier {
     return result.fold(
           (failure) {
         state = DeckError(failure.message, StackTrace.current);
+        state = const DeckInitial();
         return null;
       },
           (_) {
         state = const DeckSuccess();
+        state = const DeckInitial();
         return null;
       },
     );
@@ -117,5 +123,6 @@ class DeckControllerNotifier extends _$DeckControllerNotifier {
     });
 
     state = const DeckSuccess();
+    state = const DeckInitial();
   }
 }

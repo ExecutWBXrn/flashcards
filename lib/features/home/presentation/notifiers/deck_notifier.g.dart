@@ -6,7 +6,7 @@ part of 'deck_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$deckNotifierHash() => r'6f6ff0fe8318ff8c5034beec95c66688f409d03c';
+String _$deckNotifierHash() => r'038c46106735d4894545f82d7e9892d23898ac6e';
 
 /// Copied from Dart SDK
 class _SystemHash {

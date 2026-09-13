@@ -1,6 +1,8 @@
 import 'package:flashcards/features/home/presentation/controllers/deck_controller.dart';
+import 'package:flashcards/features/home/presentation/controllers/flashcard_controller.dart';
 import 'package:flashcards/features/home/presentation/notifiers/deck_move_notifier.dart';
 import 'package:flashcards/features/home/presentation/notifiers/selected_deck_notifier.dart';
+import 'package:flashcards/features/home/presentation/notifiers/selected_flashcard_notifier.dart';
 import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/presentation/alerts/alerts.dart';
 import 'package:flutter/material.dart';
@@ -22,8 +24,16 @@ class FolderPickerBottomSheet extends ConsumerWidget {
       selectedDeckNotifierProvider.notifier,
     );
 
+    final selectedFlashcards = ref.watch(selectedFlashcardNotifierProvider);
+    final selectedFlashcardsNotifier = ref.read(
+      selectedFlashcardNotifierProvider,
+    );
+
     final deckControllerNotifier = ref.read(
       deckControllerNotifierProvider.notifier,
+    );
+    final flashcardControllerNotifier = ref.read(
+      flashcardControllerNotifierProvider.notifier,
     );
 
     return deckMoveAsync.map(
@@ -71,7 +81,12 @@ class FolderPickerBottomSheet extends ConsumerWidget {
                               extraCurrentDecks[index],
                               selectedDecks,
                             );
+                            flashcardControllerNotifier.moveCard(
+                              selectedFlashcards,
+                              extraCurrentDecks[index].id,
+                            );
                             selectedDeckNotifier.clear();
+                            selectedFlashcardsNotifier.clear();
                             context.pop();
                           },
                           icon: const Icon(Icons.drive_file_move),
