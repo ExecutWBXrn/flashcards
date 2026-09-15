@@ -7,7 +7,7 @@ part of 'selected_flashcard_notifier.dart';
 // **************************************************************************
 
 String _$selectedFlashcardNotifierHash() =>
-    r'c1929be493f61b831f9924a862d772534a983b34';
+    r'515cce88f40d9f005256364bc80ab921c3430e0a';
 
 /// [SelectedFlashcardNotifier] provider.
 ///

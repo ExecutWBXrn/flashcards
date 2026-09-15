@@ -1,3 +1,4 @@
+import 'package:flashcards/core/error/failures.dart';
 import 'package:flashcards/features/home/presentation/controllers/states/flashcard_state.dart';
 import 'package:flashcards/features/home/presentation/providers/providers.dart';
 import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
@@ -11,6 +12,18 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
   @override
   FlashcardState build() => const FlashcardInitial();
 
+  /// Changing state from state -> success -> initial
+  void _setSuccess() {
+    state = const FlashcardSuccess();
+    state = const FlashcardInitial();
+  }
+
+  /// Changing state from state -> error -> initial
+  void _setError(Failure failure, StackTrace stackTrace) {
+    state = FlashcardError(failure.message, StackTrace.current);
+    state = const FlashcardInitial();
+  }
+
   /// Creates new flashcard.
   Future<void> createCard(String front, String back, String deckId) async {
     state = const FlashcardLoading('Creating card...');
@@ -23,12 +36,10 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
 
     return result.fold(
       (failure) {
-        state = FlashcardError(failure.message, StackTrace.current);
-        state = const FlashcardInitial();
+        _setError(failure, StackTrace.current);
       },
       (_) {
-        state = const FlashcardSuccess();
-        state = const FlashcardInitial();
+        _setSuccess();
       },
     );
   }
@@ -44,12 +55,10 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
 
     return result.fold(
       (failure) {
-        state = FlashcardError(failure.message, StackTrace.current);
-        state = const FlashcardInitial();
+        _setError(failure, StackTrace.current);
       },
       (_) {
-        state = const FlashcardSuccess();
-        state = const FlashcardInitial();
+        _setSuccess();
       },
     );
   }
@@ -62,13 +71,24 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
 
     return result.fold(
       (failure) {
-        state = FlashcardError(failure.message, StackTrace.current);
-        state = const FlashcardInitial();
+        _setError(failure, StackTrace.current);
       },
       (_) {
-        state = const FlashcardSuccess();
-        state = const FlashcardInitial();
+        _setSuccess();
       },
     );
+  }
+
+  /// Deletes flashcards.
+  Future<void> deleteCards(Set<CardEntity> entities) async {
+    state = const FlashcardLoading('Deleting flashcards');
+
+    final result = await ref.read(deleteFlashcardsUseCaseProvider)(entities);
+
+    return result.fold((failure) {
+      _setError(failure, StackTrace.current);
+    }, (_) {
+      _setSuccess();
+    });
   }
 }

@@ -13,6 +13,18 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
   @override
   DeckState build() => const DeckInitial();
 
+  /// Changing state from state -> success -> initial
+  void _setSuccess() {
+    state = const DeckSuccess();
+    state = const DeckInitial();
+  }
+
+  /// Changing state from state -> error -> initial
+  void _setError(Failure failure, StackTrace stackTrace) {
+    state = DeckError(failure.message, StackTrace.current);
+    state = const DeckInitial();
+  }
+
   /// Create deck method.
   Future<DeckEntity?> createDeck(
     String name,
@@ -35,13 +47,11 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
 
     return result.fold(
       (failure) {
-        state = DeckError(failure.message, StackTrace.current);
-        state = const DeckInitial();
+        _setError(failure, StackTrace.current);
         return null;
       },
       (entity) {
-        state = const DeckSuccess();
-        state = const DeckInitial();
+        _setSuccess();
         return entity;
       },
     );
@@ -55,13 +65,11 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
 
     return result.fold(
       (failure) {
-        state = DeckError(failure.message, StackTrace.current);
-        state = const DeckInitial();
+        _setError(failure, StackTrace.current);
         return null;
       },
       (entity) {
-        state = const DeckSuccess();
-        state = const DeckInitial();
+        _setSuccess();
         return entity;
       },
     );
@@ -75,13 +83,11 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
 
     return result.fold(
       (failure) {
-        state = DeckError(failure.message, StackTrace.current);
-        state = const DeckInitial();
+        _setError(failure, StackTrace.current);
         return null;
       },
       (_) {
-        state = const DeckSuccess();
-        state = const DeckInitial();
+        _setSuccess();
         return null;
       },
     );
@@ -96,15 +102,11 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
     final result = await ref.read(deleteDecksUseCaseProvider)(ids);
 
     return result.fold(
-          (failure) {
-        state = DeckError(failure.message, StackTrace.current);
-        state = const DeckInitial();
-        return null;
+      (failure) {
+        _setError(failure, StackTrace.current);
       },
-          (_) {
-        state = const DeckSuccess();
-        state = const DeckInitial();
-        return null;
+      (_) {
+        _setSuccess();
       },
     );
   }
@@ -114,15 +116,14 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
     state = const DeckLoading('Moving decks');
 
     final futures = movers.map(
-          (deck) => ref.read(moveDeckUseCaseProvider).call(deck, toMove),
+      (deck) => ref.read(moveDeckUseCaseProvider).call(deck, toMove),
     );
 
     await Future.wait(futures).catchError((e) {
-      state = DeckError('Fail to move deck', StackTrace.current);
+      _setError(const UpdateFailure('Fail to move deck'), StackTrace.current);
       return <Either<Failure, void>>[];
     });
 
-    state = const DeckSuccess();
-    state = const DeckInitial();
+    _setSuccess();
   }
 }

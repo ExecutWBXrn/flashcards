@@ -137,4 +137,27 @@ final class FlashcardDsImpl implements FlashcardDs {
       rethrow;
     }
   }
+
+  @override
+  Future<void> deleteFlashcards(List<CardModel> models) async {
+    try {
+      final ids = models.map((model) => model.id).toList();
+
+      for (var i = 0; i < ids.length; i += batchLimit) {
+        final end = i + batchLimit > ids.length ? ids.length : i + batchLimit;
+        final chunk = ids.sublist(i, end);
+
+        final batch = _firestore.batch();
+
+        for(final id in chunk) {
+          batch.delete(_firestore.collection('flashcards').doc(id));
+        }
+
+        await batch.commit();
+      }
+    } catch (e, st) {
+      _talker.error('Error in home / FlashcardDsImpl / deleteFlashcards', e, st);
+      rethrow;
+    }
+  }
 }

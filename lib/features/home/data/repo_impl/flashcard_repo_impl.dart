@@ -1,5 +1,3 @@
-
-
 import 'package:flashcards/core/error/failures.dart';
 import 'package:flashcards/features/home/data/datasource/remote/flashcard_ds.dart';
 import 'package:flashcards/features/home/domain/repo/flashcard_repo.dart';
@@ -70,21 +68,38 @@ final class FlashcardRepoImpl implements FlashcardRepo {
   }
 
   @override
-  Future<Either<Failure, void>> moveFlashcard(List<CardEntity> entity, String deckId) async {
+  Future<Either<Failure, void>> moveFlashcard(
+    List<CardEntity> entity,
+    String deckId,
+  ) async {
     try {
-
       final models = entity.map(CardModel.fromEntity).toList();
 
       await _flashcardDs.moveFlashcard(models, deckId);
       _talker.log('successfully moved flashcard: $entity');
       return const Right(null);
     } catch (e, st) {
+      _talker.error('Error in home / FlashcardRepoImpl / moveFlashcard', e, st);
+      return Left(UpdateFailure('Fail to move flashcard: $entity'));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> deleteFlashcard(
+    List<CardEntity> entities,
+  ) async {
+    try {
+      final models = entities.map(CardModel.fromEntity).toList();
+      await _flashcardDs.deleteFlashcards(models);
+      _talker.log('successfully deleted flashcards: $entities');
+      return const Right(null);
+    } catch (e, st) {
       _talker.error(
-        'Error in home / FlashcardRepoImpl / moveFlashcard',
+        'Error in home / FlashcarsRepoImpl / delete flashcard',
         e,
         st,
       );
-      return Left(UpdateFailure('Fail to move flashcard: $entity'));
+      return const Left(DeleteFailure('Fail to delete flashcards'));
     }
   }
 }

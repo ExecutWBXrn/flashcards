@@ -17,4 +17,7 @@ abstract interface class FlashcardDs {
 
   /// Moves flashcard to another deck.
   Future<void> moveFlashcard(List<CardModel> model, String deckId);
+
+  /// Deletes flashcards.
+  Future<void> deleteFlashcards(List<CardModel> models);
 }

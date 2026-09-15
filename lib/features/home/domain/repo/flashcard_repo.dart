@@ -19,5 +19,11 @@ abstract interface class FlashcardRepo {
   );
 
   /// Moves flashcard to deck.
-  Future<Either<Failure, void>> moveFlashcard(List<CardEntity> entity, String deckId);
+  Future<Either<Failure, void>> moveFlashcard(
+    List<CardEntity> entity,
+    String deckId,
+  );
+
+  /// Deletes flashcard.
+  Future<Either<Failure, void>> deleteFlashcard(List<CardEntity> entities);
 }

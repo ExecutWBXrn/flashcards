@@ -332,5 +332,27 @@ final moveFlashcardUseCaseProvider =
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef MoveFlashcardUseCaseRef = AutoDisposeProviderRef<MoveFlashcardUseCase>;
+String _$deleteFlashcardsUseCaseHash() =>
+    r'4349d3427b34e36ca449a24a2ceaca80c29b1d1e';
+
+/// [DeleteFlashcardsUseCase] provider.
+///
+/// Copied from [deleteFlashcardsUseCase].
+@ProviderFor(deleteFlashcardsUseCase)
+final deleteFlashcardsUseCaseProvider =
+    AutoDisposeProvider<DeleteFlashcardsUseCase>.internal(
+      deleteFlashcardsUseCase,
+      name: r'deleteFlashcardsUseCaseProvider',
+      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+          ? null
+          : _$deleteFlashcardsUseCaseHash,
+      dependencies: null,
+      allTransitiveDependencies: null,
+    );
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+typedef DeleteFlashcardsUseCaseRef =
+    AutoDisposeProviderRef<DeleteFlashcardsUseCase>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

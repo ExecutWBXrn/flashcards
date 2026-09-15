@@ -6,6 +6,7 @@ import 'package:flashcards/features/home/data/repo_impl/deck_repo_impl.dart';
 import 'package:flashcards/features/home/data/repo_impl/flashcard_repo_impl.dart';
 import 'package:flashcards/features/home/domain/repo/deck_repo.dart';
 import 'package:flashcards/features/home/domain/repo/flashcard_repo.dart';
+import 'package:flashcards/features/home/domain/usecase/delete_flashcards_use_case.dart';
 import 'package:flashcards/features/home/domain/usecase/move_flashcard_use_case.dart';
 import 'package:flashcards/features/home/domain/usecase/usecase.dart';
 import 'package:flashcards/shared/presentation/notifier/auth_notifier.dart';
@@ -115,3 +116,8 @@ UpdateFlashcardUseCase updateFlashcardUseCase(Ref ref) =>
 @riverpod
 MoveFlashcardUseCase moveFlashcardUseCase(Ref ref) =>
     MoveFlashcardUseCase(ref.read(flashcardRepoProvider));
+
+/// [DeleteFlashcardsUseCase] provider.
+@riverpod
+DeleteFlashcardsUseCase deleteFlashcardsUseCase(Ref ref) =>
+    DeleteFlashcardsUseCase(ref.read(flashcardRepoProvider));

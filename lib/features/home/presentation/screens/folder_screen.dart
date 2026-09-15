@@ -40,6 +40,8 @@ class FolderScreen extends ConsumerWidget {
     final deckControllerNotifier = ref.read(
       deckControllerNotifierProvider.notifier,
     );
+    final flashcardControllerNotifier = ref.read(
+        flashcardControllerNotifierProvider.notifier);
 
     final selectedDecksNotifier = ref.read(
       selectedDeckNotifierProvider.notifier,
@@ -48,65 +50,63 @@ class FolderScreen extends ConsumerWidget {
 
     final selectedFlashcards = ref.watch(selectedFlashcardNotifierProvider);
 
-    ref
-      ..listen(deckControllerNotifierProvider, (prev, next) async {
-        if (prev is DeckLoading && next is! DeckLoading) {
-          if (context.mounted) {
-            Navigator.of(context, rootNavigator: true).pop();
-          }
+    ref..listen(deckControllerNotifierProvider, (prev, next) async {
+      if (prev is DeckLoading && next is! DeckLoading) {
+        if (context.mounted) {
+          Navigator.of(context, rootNavigator: true).pop();
         }
-        if (next is DeckLoading) {
-          if (!context.mounted) return;
-          await showDialog<AlertDialog>(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) {
-              return LoadingAlert(loadingText: next.message);
-            },
-          );
+      }
+      if (next is DeckLoading) {
+        if (!context.mounted) return;
+        await showDialog<AlertDialog>(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) {
+            return LoadingAlert(loadingText: next.message);
+          },
+        );
+      }
+      if (next is DeckError) {
+        if (!context.mounted) return;
+        await showDialog<AlertDialog>(
+          context: context,
+          builder: (context) {
+            return FailureAlert(
+              error: next.error,
+              stackTrace: next.stackTrace,
+            );
+          },
+        );
+      }
+    })..listen(flashcardControllerNotifierProvider, (prev, next) async {
+      if (prev is FlashcardLoading && next is! FlashcardLoading) {
+        if (context.mounted) {
+          Navigator.of(context, rootNavigator: true).pop();
         }
-        if (next is DeckError) {
-          if (!context.mounted) return;
-          await showDialog<AlertDialog>(
-            context: context,
-            builder: (context) {
-              return FailureAlert(
-                error: next.error,
-                stackTrace: next.stackTrace,
-              );
-            },
-          );
-        }
-      })
-      ..listen(flashcardControllerNotifierProvider, (prev, next) async {
-        if (prev is FlashcardLoading && next is! FlashcardLoading) {
-          if (context.mounted) {
-            Navigator.of(context, rootNavigator: true).pop();
-          }
-        }
-        if (next is FlashcardLoading) {
-          if (!context.mounted) return;
-          await showDialog<AlertDialog>(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) {
-              return LoadingAlert(loadingText: next.message);
-            },
-          );
-        }
-        if (next is FlashcardError) {
-          if (!context.mounted) return;
-          await showDialog<AlertDialog>(
-            context: context,
-            builder: (context) {
-              return FailureAlert(
-                error: next.error,
-                stackTrace: next.stackTrace,
-              );
-            },
-          );
-        }
-      });
+      }
+      if (next is FlashcardLoading) {
+        if (!context.mounted) return;
+        await showDialog<AlertDialog>(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) {
+            return LoadingAlert(loadingText: next.message);
+          },
+        );
+      }
+      if (next is FlashcardError) {
+        if (!context.mounted) return;
+        await showDialog<AlertDialog>(
+          context: context,
+          builder: (context) {
+            return FailureAlert(
+              error: next.error,
+              stackTrace: next.stackTrace,
+            );
+          },
+        );
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(
@@ -125,38 +125,40 @@ class FolderScreen extends ConsumerWidget {
               },
               icon: const Icon(Icons.edit),
             ),
-          ] else ...[
-            MoreActionsWidget(
-              onDelete: () {
-                deckControllerNotifier.deleteDecks(selectedDecks);
-                selectedDecksNotifier.clear();
-              },
-              onMove: () {
-                showModalBottomSheet<FolderPickerBottomSheet>(
-                  context: context,
-                  builder: (context) {
-                    return const FolderPickerBottomSheet();
-                  },
-                );
-              },
-            ),
-          ],
+          ] else
+            ...[
+              MoreActionsWidget(
+                onDelete: () {
+                  deckControllerNotifier.deleteDecks(selectedDecks);
+                  flashcardControllerNotifier.deleteCards(selectedFlashcards);
+                  selectedDecksNotifier.clear();
+                },
+                onMove: () {
+                  showModalBottomSheet<FolderPickerBottomSheet>(
+                    context: context,
+                    builder: (context) {
+                      return const FolderPickerBottomSheet();
+                    },
+                  );
+                },
+              ),
+            ],
         ],
       ),
       body: SafeArea(
         child: switch ((decksAsync, flashcardAsync)) {
           ((
-            final AsyncData<List<DeckEntity>> decksData,
-            final AsyncData<List<CardEntity>> flashcardsData,
+          final AsyncData<List<DeckEntity>> decksData,
+          final AsyncData<List<CardEntity>> flashcardsData,
           )) =>
-            FolderBodyWidget(
-              decks: decksData.value,
-              cards: flashcardsData.value,
-            ),
+              FolderBodyWidget(
+                decks: decksData.value,
+                cards: flashcardsData.value,
+              ),
           ((final AsyncError<List<DeckEntity>> deckError, final dynamic _)) =>
-            FailureAlert(error: deckError),
+              FailureAlert(error: deckError),
           ((final dynamic _, final AsyncError<List<CardEntity>> cardError)) =>
-            FailureAlert(error: cardError),
+              FailureAlert(error: cardError),
           _ => const LoadingAlert(),
         },
       ),
@@ -264,10 +266,11 @@ class FolderBodyWidget extends ConsumerWidget {
                 if (selectedFlashcards.isEmpty && selectedDecks.isEmpty) {
                   await showDialog<AlertDialog>(
                     context: context,
-                    builder: (context) => FlashcardDialog(
-                      deckId: card.deckId,
-                      cardToUpdate: card,
-                    ),
+                    builder: (context) =>
+                        FlashcardDialog(
+                          deckId: card.deckId,
+                          cardToUpdate: card,
+                        ),
                   );
                 } else {
                   if (isSelected) {
