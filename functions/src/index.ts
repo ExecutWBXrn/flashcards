@@ -7,9 +7,20 @@
  * See a full list of supported triggers at https://firebase.google.com/docs/functions
  */
 
-import {setGlobalOptions} from "firebase-functions";
-import {onRequest} from "firebase-functions/https";
-import * as logger from "firebase-functions/logger";
+import { initializeApp } from "firebase-admin/app";
+import { setGlobalOptions } from "firebase-functions/v2";
+
+setGlobalOptions({
+  region: "europe-west1",
+  maxInstances: 10,
+  timeoutSeconds: 60,
+});
+
+initializeApp();
+
+export { onDeckDeleted } from "./functions/deck/deck";
+
+
 
 // Start writing functions
 // https://firebase.google.com/docs/functions/typescript
@@ -23,8 +34,6 @@ import * as logger from "firebase-functions/logger";
 // NOTE: setGlobalOptions does not apply to functions using the v1 API. V1
 // functions should each use functions.runWith({ maxInstances: 10 }) instead.
 // In the v1 API, each function can only serve one request per container, so
-// this will be the maximum concurrent request count.
-setGlobalOptions({ maxInstances: 10 });
 
 // export const helloWorld = onRequest((request, response) => {
 //   logger.info("Hello logs!", {structuredData: true});
