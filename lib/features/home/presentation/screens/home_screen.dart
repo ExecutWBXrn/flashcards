@@ -133,7 +133,9 @@ class HomeScreen extends ConsumerWidget {
                   title: Text(deck.title),
                   subtitle: const Text('200 words'),
                   trailing: IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.push('/game/write');
+                    },
                     icon: const Icon(Icons.play_arrow),
                   ),
                 );

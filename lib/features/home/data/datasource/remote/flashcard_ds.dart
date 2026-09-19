@@ -1,4 +1,5 @@
 
+import 'package:flashcards/shared/data/models/deck_model.dart';
 import 'package:flashcards/shared/data/models/flashcard_model.dart';
 
 /// Flashcard datasource.
@@ -16,7 +17,7 @@ abstract interface class FlashcardDs {
   Stream<List<CardModel>> fetchFlashcardsByParentId(String id);
 
   /// Moves flashcard to another deck.
-  Future<void> moveFlashcard(List<CardModel> model, String deckId);
+  Future<void> moveFlashcard(List<CardModel> model, DeckModel deck);
 
   /// Deletes flashcards.
   Future<void> deleteFlashcards(List<CardModel> models);

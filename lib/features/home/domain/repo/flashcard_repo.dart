@@ -1,4 +1,5 @@
 import 'package:flashcards/core/error/failures.dart';
+import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
 import 'package:fpdart/fpdart.dart';
 
@@ -21,7 +22,7 @@ abstract interface class FlashcardRepo {
   /// Moves flashcard to deck.
   Future<Either<Failure, void>> moveFlashcard(
     List<CardEntity> entity,
-    String deckId,
+    DeckEntity deck,
   );
 
   /// Deletes flashcard.

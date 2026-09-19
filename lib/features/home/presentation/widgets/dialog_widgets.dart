@@ -124,10 +124,14 @@ class FolderDialog extends HookConsumerWidget {
 /// Flash card create dialog.
 class FlashcardDialog extends HookConsumerWidget {
   /// Constructor of [FlashcardDialog].
-  const FlashcardDialog({required this.deckId, super.key, this.cardToUpdate});
+  const FlashcardDialog({
+    required this.deck,
+    super.key,
+    this.cardToUpdate,
+  });
 
   /// Deck id.
-  final String deckId;
+  final DeckEntity deck;
 
   /// Card to update.
   final CardEntity? cardToUpdate;
@@ -205,7 +209,7 @@ class FlashcardDialog extends HookConsumerWidget {
                       ? await flashcardNotifier.createCard(
                           frontTextController.text.trim(),
                           backTextController.text.trim(),
-                          deckId,
+                          deck,
                         )
                       : await flashcardNotifier.updateCard(
                           frontTextController.text.trim(),

@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flashcards/core/error/failures.dart';
 import 'package:flashcards/features/home/domain/repo/flashcard_repo.dart';
+import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
 import 'package:fpdart/fpdart.dart';
 
@@ -16,7 +17,7 @@ final class CreateFlashcardUseCase {
   Future<Either<Failure, void>> call({
     required String front,
     required String back,
-    required String deckId,
+    required DeckEntity deck,
   }) async {
     final userId = _user?.uid;
 
@@ -28,12 +29,13 @@ final class CreateFlashcardUseCase {
 
     final entity = CardEntity(
       id: id,
-      deckId: deckId,
+      deckId: deck.id,
       userId: userId,
       front: front,
       back: back,
       createdAt: now,
       updatedAt: now,
+      parentIds: [...deck.parentIds, deck.id],
     );
 
     return _repository.createFlashcard(entity);

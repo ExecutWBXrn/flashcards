@@ -26,6 +26,7 @@ abstract class CardModel with _$CardModel {
     @Default(0) int repetitions,
     @Default(1) int interval,
     @Default(2.5) double easeFactor,
+    @Default([]) List<String> parentIds,
     @TimestampConverter() DateTime? nextReviewAt,
     @TimestampConverter() DateTime? lastReviewedAt,
   }) = _CardModel;
@@ -51,7 +52,8 @@ abstract class CardModel with _$CardModel {
     interval: entity.interval,
     easeFactor: entity.easeFactor,
     nextReviewAt: entity.nextReviewAt,
-    lastReviewedAt: entity.lastReviewedAt
+    lastReviewedAt: entity.lastReviewedAt,
+    parentIds: entity.parentIds,
   );
 
   const CardModel._();
@@ -75,6 +77,7 @@ abstract class CardModel with _$CardModel {
       easeFactor: easeFactor,
       nextReviewAt: nextReviewAt,
       lastReviewedAt: lastReviewedAt,
+      parentIds: parentIds,
     );
   }
 }

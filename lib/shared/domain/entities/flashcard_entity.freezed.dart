@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CardEntity {
 
- String get id; String get deckId; String get userId; String get front; String get back; DateTime get createdAt; DateTime get updatedAt; String? get hint; String? get imageUrl; String? get audioUrl; FlashcardState get state; int get repetitions; int get interval; double get easeFactor; DateTime? get nextReviewAt; DateTime? get lastReviewedAt;
+ String get id; String get deckId; String get userId; String get front; String get back; DateTime get createdAt; DateTime get updatedAt; String? get hint; String? get imageUrl; String? get audioUrl; FlashcardState get state; int get repetitions; int get interval; double get easeFactor; List<String> get parentIds; DateTime? get nextReviewAt; DateTime? get lastReviewedAt;
 /// Create a copy of CardEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $CardEntityCopyWith<CardEntity> get copyWith => _$CardEntityCopyWithImpl<CardEnt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CardEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.deckId, deckId) || other.deckId == deckId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.front, front) || other.front == front)&&(identical(other.back, back) || other.back == back)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.hint, hint) || other.hint == hint)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.audioUrl, audioUrl) || other.audioUrl == audioUrl)&&(identical(other.state, state) || other.state == state)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.interval, interval) || other.interval == interval)&&(identical(other.easeFactor, easeFactor) || other.easeFactor == easeFactor)&&(identical(other.nextReviewAt, nextReviewAt) || other.nextReviewAt == nextReviewAt)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CardEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.deckId, deckId) || other.deckId == deckId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.front, front) || other.front == front)&&(identical(other.back, back) || other.back == back)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.hint, hint) || other.hint == hint)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.audioUrl, audioUrl) || other.audioUrl == audioUrl)&&(identical(other.state, state) || other.state == state)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.interval, interval) || other.interval == interval)&&(identical(other.easeFactor, easeFactor) || other.easeFactor == easeFactor)&&const DeepCollectionEquality().equals(other.parentIds, parentIds)&&(identical(other.nextReviewAt, nextReviewAt) || other.nextReviewAt == nextReviewAt)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,deckId,userId,front,back,createdAt,updatedAt,hint,imageUrl,audioUrl,state,repetitions,interval,easeFactor,nextReviewAt,lastReviewedAt);
+int get hashCode => Object.hash(runtimeType,id,deckId,userId,front,back,createdAt,updatedAt,hint,imageUrl,audioUrl,state,repetitions,interval,easeFactor,const DeepCollectionEquality().hash(parentIds),nextReviewAt,lastReviewedAt);
 
 @override
 String toString() {
-  return 'CardEntity(id: $id, deckId: $deckId, userId: $userId, front: $front, back: $back, createdAt: $createdAt, updatedAt: $updatedAt, hint: $hint, imageUrl: $imageUrl, audioUrl: $audioUrl, state: $state, repetitions: $repetitions, interval: $interval, easeFactor: $easeFactor, nextReviewAt: $nextReviewAt, lastReviewedAt: $lastReviewedAt)';
+  return 'CardEntity(id: $id, deckId: $deckId, userId: $userId, front: $front, back: $back, createdAt: $createdAt, updatedAt: $updatedAt, hint: $hint, imageUrl: $imageUrl, audioUrl: $audioUrl, state: $state, repetitions: $repetitions, interval: $interval, easeFactor: $easeFactor, parentIds: $parentIds, nextReviewAt: $nextReviewAt, lastReviewedAt: $lastReviewedAt)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $CardEntityCopyWith<$Res>  {
   factory $CardEntityCopyWith(CardEntity value, $Res Function(CardEntity) _then) = _$CardEntityCopyWithImpl;
 @useResult
 $Res call({
- String id, String deckId, String userId, String front, String back, DateTime createdAt, DateTime updatedAt, String? hint, String? imageUrl, String? audioUrl, FlashcardState state, int repetitions, int interval, double easeFactor, DateTime? nextReviewAt, DateTime? lastReviewedAt
+ String id, String deckId, String userId, String front, String back, DateTime createdAt, DateTime updatedAt, String? hint, String? imageUrl, String? audioUrl, FlashcardState state, int repetitions, int interval, double easeFactor, List<String> parentIds, DateTime? nextReviewAt, DateTime? lastReviewedAt
 });
 
 
@@ -62,7 +62,7 @@ class _$CardEntityCopyWithImpl<$Res>
 
 /// Create a copy of CardEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? deckId = null,Object? userId = null,Object? front = null,Object? back = null,Object? createdAt = null,Object? updatedAt = null,Object? hint = freezed,Object? imageUrl = freezed,Object? audioUrl = freezed,Object? state = null,Object? repetitions = null,Object? interval = null,Object? easeFactor = null,Object? nextReviewAt = freezed,Object? lastReviewedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? deckId = null,Object? userId = null,Object? front = null,Object? back = null,Object? createdAt = null,Object? updatedAt = null,Object? hint = freezed,Object? imageUrl = freezed,Object? audioUrl = freezed,Object? state = null,Object? repetitions = null,Object? interval = null,Object? easeFactor = null,Object? parentIds = null,Object? nextReviewAt = freezed,Object? lastReviewedAt = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,deckId: null == deckId ? _self.deckId : deckId // ignore: cast_nullable_to_non_nullable
@@ -78,7 +78,8 @@ as String?,state: null == state ? _self.state : state // ignore: cast_nullable_t
 as FlashcardState,repetitions: null == repetitions ? _self.repetitions : repetitions // ignore: cast_nullable_to_non_nullable
 as int,interval: null == interval ? _self.interval : interval // ignore: cast_nullable_to_non_nullable
 as int,easeFactor: null == easeFactor ? _self.easeFactor : easeFactor // ignore: cast_nullable_to_non_nullable
-as double,nextReviewAt: freezed == nextReviewAt ? _self.nextReviewAt : nextReviewAt // ignore: cast_nullable_to_non_nullable
+as double,parentIds: null == parentIds ? _self.parentIds : parentIds // ignore: cast_nullable_to_non_nullable
+as List<String>,nextReviewAt: freezed == nextReviewAt ? _self.nextReviewAt : nextReviewAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,lastReviewedAt: freezed == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String deckId,  String userId,  String front,  String back,  DateTime createdAt,  DateTime updatedAt,  String? hint,  String? imageUrl,  String? audioUrl,  FlashcardState state,  int repetitions,  int interval,  double easeFactor,  DateTime? nextReviewAt,  DateTime? lastReviewedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String deckId,  String userId,  String front,  String back,  DateTime createdAt,  DateTime updatedAt,  String? hint,  String? imageUrl,  String? audioUrl,  FlashcardState state,  int repetitions,  int interval,  double easeFactor,  List<String> parentIds,  DateTime? nextReviewAt,  DateTime? lastReviewedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CardEntity() when $default != null:
-return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.createdAt,_that.updatedAt,_that.hint,_that.imageUrl,_that.audioUrl,_that.state,_that.repetitions,_that.interval,_that.easeFactor,_that.nextReviewAt,_that.lastReviewedAt);case _:
+return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.createdAt,_that.updatedAt,_that.hint,_that.imageUrl,_that.audioUrl,_that.state,_that.repetitions,_that.interval,_that.easeFactor,_that.parentIds,_that.nextReviewAt,_that.lastReviewedAt);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String deckId,  String userId,  String front,  String back,  DateTime createdAt,  DateTime updatedAt,  String? hint,  String? imageUrl,  String? audioUrl,  FlashcardState state,  int repetitions,  int interval,  double easeFactor,  DateTime? nextReviewAt,  DateTime? lastReviewedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String deckId,  String userId,  String front,  String back,  DateTime createdAt,  DateTime updatedAt,  String? hint,  String? imageUrl,  String? audioUrl,  FlashcardState state,  int repetitions,  int interval,  double easeFactor,  List<String> parentIds,  DateTime? nextReviewAt,  DateTime? lastReviewedAt)  $default,) {final _that = this;
 switch (_that) {
 case _CardEntity():
-return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.createdAt,_that.updatedAt,_that.hint,_that.imageUrl,_that.audioUrl,_that.state,_that.repetitions,_that.interval,_that.easeFactor,_that.nextReviewAt,_that.lastReviewedAt);case _:
+return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.createdAt,_that.updatedAt,_that.hint,_that.imageUrl,_that.audioUrl,_that.state,_that.repetitions,_that.interval,_that.easeFactor,_that.parentIds,_that.nextReviewAt,_that.lastReviewedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String deckId,  String userId,  String front,  String back,  DateTime createdAt,  DateTime updatedAt,  String? hint,  String? imageUrl,  String? audioUrl,  FlashcardState state,  int repetitions,  int interval,  double easeFactor,  DateTime? nextReviewAt,  DateTime? lastReviewedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String deckId,  String userId,  String front,  String back,  DateTime createdAt,  DateTime updatedAt,  String? hint,  String? imageUrl,  String? audioUrl,  FlashcardState state,  int repetitions,  int interval,  double easeFactor,  List<String> parentIds,  DateTime? nextReviewAt,  DateTime? lastReviewedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _CardEntity() when $default != null:
-return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.createdAt,_that.updatedAt,_that.hint,_that.imageUrl,_that.audioUrl,_that.state,_that.repetitions,_that.interval,_that.easeFactor,_that.nextReviewAt,_that.lastReviewedAt);case _:
+return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.createdAt,_that.updatedAt,_that.hint,_that.imageUrl,_that.audioUrl,_that.state,_that.repetitions,_that.interval,_that.easeFactor,_that.parentIds,_that.nextReviewAt,_that.lastReviewedAt);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.id,_that.deckId,_that.userId,_that.front,_that.back,_that.
 
 
 class _CardEntity implements CardEntity {
-  const _CardEntity({required this.id, required this.deckId, required this.userId, required this.front, required this.back, required this.createdAt, required this.updatedAt, this.hint, this.imageUrl, this.audioUrl, this.state = FlashcardState.isNew, this.repetitions = 0, this.interval = 1, this.easeFactor = 2.5, this.nextReviewAt, this.lastReviewedAt});
+  const _CardEntity({required this.id, required this.deckId, required this.userId, required this.front, required this.back, required this.createdAt, required this.updatedAt, this.hint, this.imageUrl, this.audioUrl, this.state = FlashcardState.isNew, this.repetitions = 0, this.interval = 1, this.easeFactor = 2.5, final  List<String> parentIds = const [], this.nextReviewAt, this.lastReviewedAt}): _parentIds = parentIds;
   
 
 @override final  String id;
@@ -238,6 +239,13 @@ class _CardEntity implements CardEntity {
 @override@JsonKey() final  int repetitions;
 @override@JsonKey() final  int interval;
 @override@JsonKey() final  double easeFactor;
+ final  List<String> _parentIds;
+@override@JsonKey() List<String> get parentIds {
+  if (_parentIds is EqualUnmodifiableListView) return _parentIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_parentIds);
+}
+
 @override final  DateTime? nextReviewAt;
 @override final  DateTime? lastReviewedAt;
 
@@ -251,16 +259,16 @@ _$CardEntityCopyWith<_CardEntity> get copyWith => __$CardEntityCopyWithImpl<_Car
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CardEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.deckId, deckId) || other.deckId == deckId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.front, front) || other.front == front)&&(identical(other.back, back) || other.back == back)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.hint, hint) || other.hint == hint)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.audioUrl, audioUrl) || other.audioUrl == audioUrl)&&(identical(other.state, state) || other.state == state)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.interval, interval) || other.interval == interval)&&(identical(other.easeFactor, easeFactor) || other.easeFactor == easeFactor)&&(identical(other.nextReviewAt, nextReviewAt) || other.nextReviewAt == nextReviewAt)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CardEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.deckId, deckId) || other.deckId == deckId)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.front, front) || other.front == front)&&(identical(other.back, back) || other.back == back)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.hint, hint) || other.hint == hint)&&(identical(other.imageUrl, imageUrl) || other.imageUrl == imageUrl)&&(identical(other.audioUrl, audioUrl) || other.audioUrl == audioUrl)&&(identical(other.state, state) || other.state == state)&&(identical(other.repetitions, repetitions) || other.repetitions == repetitions)&&(identical(other.interval, interval) || other.interval == interval)&&(identical(other.easeFactor, easeFactor) || other.easeFactor == easeFactor)&&const DeepCollectionEquality().equals(other._parentIds, _parentIds)&&(identical(other.nextReviewAt, nextReviewAt) || other.nextReviewAt == nextReviewAt)&&(identical(other.lastReviewedAt, lastReviewedAt) || other.lastReviewedAt == lastReviewedAt));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,deckId,userId,front,back,createdAt,updatedAt,hint,imageUrl,audioUrl,state,repetitions,interval,easeFactor,nextReviewAt,lastReviewedAt);
+int get hashCode => Object.hash(runtimeType,id,deckId,userId,front,back,createdAt,updatedAt,hint,imageUrl,audioUrl,state,repetitions,interval,easeFactor,const DeepCollectionEquality().hash(_parentIds),nextReviewAt,lastReviewedAt);
 
 @override
 String toString() {
-  return 'CardEntity(id: $id, deckId: $deckId, userId: $userId, front: $front, back: $back, createdAt: $createdAt, updatedAt: $updatedAt, hint: $hint, imageUrl: $imageUrl, audioUrl: $audioUrl, state: $state, repetitions: $repetitions, interval: $interval, easeFactor: $easeFactor, nextReviewAt: $nextReviewAt, lastReviewedAt: $lastReviewedAt)';
+  return 'CardEntity(id: $id, deckId: $deckId, userId: $userId, front: $front, back: $back, createdAt: $createdAt, updatedAt: $updatedAt, hint: $hint, imageUrl: $imageUrl, audioUrl: $audioUrl, state: $state, repetitions: $repetitions, interval: $interval, easeFactor: $easeFactor, parentIds: $parentIds, nextReviewAt: $nextReviewAt, lastReviewedAt: $lastReviewedAt)';
 }
 
 
@@ -271,7 +279,7 @@ abstract mixin class _$CardEntityCopyWith<$Res> implements $CardEntityCopyWith<$
   factory _$CardEntityCopyWith(_CardEntity value, $Res Function(_CardEntity) _then) = __$CardEntityCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String deckId, String userId, String front, String back, DateTime createdAt, DateTime updatedAt, String? hint, String? imageUrl, String? audioUrl, FlashcardState state, int repetitions, int interval, double easeFactor, DateTime? nextReviewAt, DateTime? lastReviewedAt
+ String id, String deckId, String userId, String front, String back, DateTime createdAt, DateTime updatedAt, String? hint, String? imageUrl, String? audioUrl, FlashcardState state, int repetitions, int interval, double easeFactor, List<String> parentIds, DateTime? nextReviewAt, DateTime? lastReviewedAt
 });
 
 
@@ -288,7 +296,7 @@ class __$CardEntityCopyWithImpl<$Res>
 
 /// Create a copy of CardEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? deckId = null,Object? userId = null,Object? front = null,Object? back = null,Object? createdAt = null,Object? updatedAt = null,Object? hint = freezed,Object? imageUrl = freezed,Object? audioUrl = freezed,Object? state = null,Object? repetitions = null,Object? interval = null,Object? easeFactor = null,Object? nextReviewAt = freezed,Object? lastReviewedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? deckId = null,Object? userId = null,Object? front = null,Object? back = null,Object? createdAt = null,Object? updatedAt = null,Object? hint = freezed,Object? imageUrl = freezed,Object? audioUrl = freezed,Object? state = null,Object? repetitions = null,Object? interval = null,Object? easeFactor = null,Object? parentIds = null,Object? nextReviewAt = freezed,Object? lastReviewedAt = freezed,}) {
   return _then(_CardEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,deckId: null == deckId ? _self.deckId : deckId // ignore: cast_nullable_to_non_nullable
@@ -304,7 +312,8 @@ as String?,state: null == state ? _self.state : state // ignore: cast_nullable_t
 as FlashcardState,repetitions: null == repetitions ? _self.repetitions : repetitions // ignore: cast_nullable_to_non_nullable
 as int,interval: null == interval ? _self.interval : interval // ignore: cast_nullable_to_non_nullable
 as int,easeFactor: null == easeFactor ? _self.easeFactor : easeFactor // ignore: cast_nullable_to_non_nullable
-as double,nextReviewAt: freezed == nextReviewAt ? _self.nextReviewAt : nextReviewAt // ignore: cast_nullable_to_non_nullable
+as double,parentIds: null == parentIds ? _self._parentIds : parentIds // ignore: cast_nullable_to_non_nullable
+as List<String>,nextReviewAt: freezed == nextReviewAt ? _self.nextReviewAt : nextReviewAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,lastReviewedAt: freezed == lastReviewedAt ? _self.lastReviewedAt : lastReviewedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));

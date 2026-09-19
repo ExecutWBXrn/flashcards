@@ -1,7 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flashcards/features/home/data/datasource/remote/flashcard_ds.dart';
+import 'package:flashcards/shared/data/models/deck_model.dart';
 import 'package:flashcards/shared/data/models/flashcard_model.dart';
+import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 /// Implementation of [FlashcardDs].
@@ -101,9 +103,9 @@ final class FlashcardDsImpl implements FlashcardDs {
   }
 
   @override
-  Future<void> moveFlashcard(List<CardModel> models, String deckId) async {
+  Future<void> moveFlashcard(List<CardModel> models, DeckModel deck) async {
     try {
-      _talker.log('Moving flashcards to deck $deckId');
+      _talker.log('Moving flashcards to deck $deck');
 
       final userId = _user?.uid;
 
@@ -112,7 +114,13 @@ final class FlashcardDsImpl implements FlashcardDs {
       final now = DateTime.now();
 
       final newModels = models
-          .map((model) => model.copyWith(deckId: deckId, updatedAt: now))
+          .map(
+            (model) => model.copyWith(
+              deckId: deck.id,
+              updatedAt: now,
+              parentIds: [...deck.parentIds, deck.id],
+            ),
+          )
           .toList();
 
       for (var i = 0; i < newModels.length; i += batchLimit) {
@@ -149,14 +157,18 @@ final class FlashcardDsImpl implements FlashcardDs {
 
         final batch = _firestore.batch();
 
-        for(final id in chunk) {
+        for (final id in chunk) {
           batch.delete(_firestore.collection('flashcards').doc(id));
         }
 
         await batch.commit();
       }
     } catch (e, st) {
-      _talker.error('Error in home / FlashcardDsImpl / deleteFlashcards', e, st);
+      _talker.error(
+        'Error in home / FlashcardDsImpl / deleteFlashcards',
+        e,
+        st,
+      );
       rethrow;
     }
   }

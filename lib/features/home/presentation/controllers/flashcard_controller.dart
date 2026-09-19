@@ -1,6 +1,7 @@
 import 'package:flashcards/core/error/failures.dart';
 import 'package:flashcards/features/home/presentation/controllers/states/flashcard_state.dart';
 import 'package:flashcards/features/home/presentation/providers/providers.dart';
+import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -25,13 +26,13 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
   }
 
   /// Creates new flashcard.
-  Future<void> createCard(String front, String back, String deckId) async {
+  Future<void> createCard(String front, String back, DeckEntity deck) async {
     state = const FlashcardLoading('Creating card...');
 
     final result = await ref.read(createFlashcardUseCaseProvider)(
       front: front,
       back: back,
-      deckId: deckId,
+      deck: deck,
     );
 
     return result.fold(
@@ -64,10 +65,10 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
   }
 
   /// Move flashcard to another deck.
-  Future<void> moveCard(Set<CardEntity> entity, String deckId) async {
+  Future<void> moveCard(Set<CardEntity> entity, DeckEntity deck) async {
     state = const FlashcardLoading('Moving flashcard...');
 
-    final result = await ref.read(moveFlashcardUseCaseProvider)(entity, deckId);
+    final result = await ref.read(moveFlashcardUseCaseProvider)(entity, deck);
 
     return result.fold(
       (failure) {

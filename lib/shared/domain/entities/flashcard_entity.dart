@@ -22,6 +22,7 @@ abstract class CardEntity with _$CardEntity {
     @Default(0) int repetitions,
     @Default(1) int interval,
     @Default(2.5) double easeFactor,
+    @Default([]) List<String> parentIds,
     DateTime? nextReviewAt,
     DateTime? lastReviewedAt,
   }) = _CardEntity;

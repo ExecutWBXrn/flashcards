@@ -83,7 +83,7 @@ class FolderPickerBottomSheet extends ConsumerWidget {
                             );
                             flashcardControllerNotifier.moveCard(
                               selectedFlashcards,
-                              extraCurrentDecks[index].id,
+                              extraCurrentDecks[index],
                             );
                             selectedDeckNotifier.clear();
                             selectedFlashcardsNotifier.clear();

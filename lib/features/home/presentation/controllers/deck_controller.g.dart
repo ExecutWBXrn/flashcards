@@ -7,7 +7,7 @@ part of 'deck_controller.dart';
 // **************************************************************************
 
 String _$deckControllerNotifierHash() =>
-    r'fe859ee6909c851348ca22fa4d47e3383fc757d5';
+    r'20ed10916c315e71f86a530bbcf8d1cd14ed1849';
 
 /// Controller that defines states of CUD deck operations.
 ///

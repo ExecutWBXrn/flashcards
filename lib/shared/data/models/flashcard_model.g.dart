@@ -23,6 +23,9 @@ _CardModel _$CardModelFromJson(Map<String, dynamic> json) => _CardModel(
   repetitions: (json['repetitions'] as num?)?.toInt() ?? 0,
   interval: (json['interval'] as num?)?.toInt() ?? 1,
   easeFactor: (json['easeFactor'] as num?)?.toDouble() ?? 2.5,
+  parentIds:
+      (json['parentIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const [],
   nextReviewAt: const TimestampConverter().fromJson(json['nextReviewAt']),
   lastReviewedAt: const TimestampConverter().fromJson(json['lastReviewedAt']),
 );
@@ -43,6 +46,7 @@ Map<String, dynamic> _$CardModelToJson(_CardModel instance) =>
       'repetitions': instance.repetitions,
       'interval': instance.interval,
       'easeFactor': instance.easeFactor,
+      'parentIds': instance.parentIds,
       'nextReviewAt': _$JsonConverterToJson<Object?, DateTime>(
         instance.nextReviewAt,
         const TimestampConverter().toJson,

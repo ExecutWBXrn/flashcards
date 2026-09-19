@@ -1,7 +1,9 @@
 import 'package:flashcards/core/error/failures.dart';
 import 'package:flashcards/features/home/data/datasource/remote/flashcard_ds.dart';
 import 'package:flashcards/features/home/domain/repo/flashcard_repo.dart';
+import 'package:flashcards/shared/data/models/deck_model.dart';
 import 'package:flashcards/shared/data/models/flashcard_model.dart';
+import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:talker_flutter/talker_flutter.dart';
@@ -70,12 +72,12 @@ final class FlashcardRepoImpl implements FlashcardRepo {
   @override
   Future<Either<Failure, void>> moveFlashcard(
     List<CardEntity> entity,
-    String deckId,
+    DeckEntity deck,
   ) async {
     try {
       final models = entity.map(CardModel.fromEntity).toList();
 
-      await _flashcardDs.moveFlashcard(models, deckId);
+      await _flashcardDs.moveFlashcard(models, DeckModel.fromEntity(deck));
       _talker.log('successfully moved flashcard: $entity');
       return const Right(null);
     } catch (e, st) {
