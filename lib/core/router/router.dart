@@ -1,4 +1,5 @@
 import 'package:flashcards/features/auth/presentation/screens/screens.dart';
+import 'package:flashcards/features/game/domain/entities/game_entity.dart';
 import 'package:flashcards/features/game/presentation/screens/screens.dart';
 import 'package:flashcards/features/home/presentation/screens/screens.dart';
 import 'package:flashcards/shared/domain/entities/deck_entity.dart';
@@ -32,20 +33,78 @@ GoRouter router(Ref ref) {
         },
       ),
       GoRoute(
+        path: '/game/initial',
+        builder: (context, state) {
+          final extra = state.extra as List<dynamic>?;
+
+          if (extra == null) return const HomeScreen();
+
+          final deck = extra.isNotEmpty ? extra[0] as DeckEntity? : null;
+
+          if (deck == null) return const HomeScreen();
+
+          return InitialGameScreen(deck: deck);
+        },
+      ),
+      GoRoute(
         path: '/game/connect',
-        builder: (context, state) => const ConnectGameScreen(),
+        builder: (context, state) {
+          final extra = state.extra as List<dynamic>?;
+
+          if (extra == null) return const HomeScreen();
+
+          final deck = extra.isNotEmpty ? extra[0] as DeckEntity? : null;
+          final game = extra.length > 1 ? extra[1] as GameEntity? : null;
+
+          if (deck == null) return const HomeScreen();
+
+          return ConnectGameScreen(deck: deck, gameEntity: game);
+        },
       ),
       GoRoute(
         path: '/game/guess',
-        builder: (context, state) => const GuessGameScreen(),
+        builder: (context, state) {
+          final extra = state.extra as List<dynamic>?;
+
+          if (extra == null) return const HomeScreen();
+
+          final deck = extra.isNotEmpty ? extra[0] as DeckEntity? : null;
+          final game = extra.length > 1 ? extra[1] as GameEntity? : null;
+
+          if (deck == null) return const HomeScreen();
+
+          return GuessGameScreen(deck: deck, gameEntity: game);
+        },
       ),
       GoRoute(
         path: '/game/recall',
-        builder: (context, state) => const RecallItGameScreen(),
+        builder: (context, state) {
+          final extra = state.extra as List<dynamic>?;
+
+          if (extra == null) return const HomeScreen();
+
+          final deck = extra.isNotEmpty ? extra[0] as DeckEntity? : null;
+          final game = extra.length > 1 ? extra[1] as GameEntity? : null;
+
+          if (deck == null) return const HomeScreen();
+
+          return RecallItGameScreen(deck: deck, gameEntity: game);
+        },
       ),
       GoRoute(
         path: '/game/write',
-        builder: (context, state) => const WriteGameScreen(),
+        builder: (context, state) {
+          final extra = state.extra as List<dynamic>?;
+
+          if (extra == null) return const HomeScreen();
+
+          final deck = extra.isNotEmpty ? extra[0] as DeckEntity? : null;
+          final game = extra.length > 1 ? extra[1] as GameEntity? : null;
+
+          if (deck == null) return const HomeScreen();
+
+          return WriteGameScreen(deck: deck, gameEntity: game);
+        },
       ),
     ],
     redirect: (context, state) {

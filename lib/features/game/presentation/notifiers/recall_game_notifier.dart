@@ -1,0 +1,68 @@
+import 'package:flashcards/core/constants/game_constants.dart';
+import 'package:flashcards/features/game/domain/entities/game_entity.dart';
+import 'package:flashcards/features/game/domain/entities/recall_game_entity.dart';
+import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'recall_game_notifier.g.dart';
+
+/// Connect game notifier.
+@riverpod
+final class RecallGameNotifier extends _$RecallGameNotifier {
+  @override
+  RecallGameEntity build(GameEntity game) {
+    final flashcardsList = game.flashcards.isNotEmpty
+        ? (game.flashcards.toList()
+            ..sort((a, b) => a.repetitions.compareTo(b.repetitions)))
+        : <CardEntity>[];
+
+    final chunk = flashcardsList.sublist(
+      game.currentCycle * GameConstants.gameMaxChunk,
+      flashcardsList.length >
+              (game.currentCycle + 1) * GameConstants.gameMaxChunk
+          ? (game.currentCycle + 1) * GameConstants.gameMaxChunk
+          : flashcardsList.length,
+    )..shuffle();
+
+    return RecallGameEntity(
+      flashcards: flashcardsList,
+      chunk: chunk.toSet(),
+      card:
+          chunk.firstOrNull ??
+          CardEntity(
+            id: '',
+            deckId: '',
+            userId: '',
+            front: '',
+            back: '',
+            createdAt: DateTime.now(),
+            updatedAt: DateTime.now(),
+          ),
+    );
+  }
+
+  /// Move forward
+  void nextChunkIndex() {
+    state = state.copyWith(
+      chunkIndex: state.chunkIndex + 1,
+      card: state.chunk.elementAt(
+        state.chunkIndex + 1 >= state.chunk.length ? 0 : state.chunkIndex + 1,
+      ),
+      isBlur: true,
+      checkedChunkCards: {
+        ...state.checkedChunkCards,
+        state.chunk.elementAt(state.chunkIndex),
+      },
+    );
+  }
+
+  /// Turn to true isBlur.
+  void blurToTrue() {
+    state = state.copyWith(isBlur: true);
+  }
+
+  /// Turn to false isBlur.
+  void blurToFalse() {
+    state = state.copyWith(isBlur: false);
+  }
+}

@@ -7,7 +7,7 @@ part of 'flashcard_controller.dart';
 // **************************************************************************
 
 String _$flashcardControllerNotifierHash() =>
-    r'06aa57bb38b8d0a8cac2110d5967423ffada6103';
+    r'8c1c7bba3c1c84428deed96d1fe24bed79521114';
 
 /// Controller that defines states of CUD flashcard operations.
 ///

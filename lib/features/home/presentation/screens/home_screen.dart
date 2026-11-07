@@ -6,6 +6,7 @@ import 'package:flashcards/features/home/presentation/notifiers/selected_deck_no
 import 'package:flashcards/features/home/presentation/widgets/dialog_widgets.dart';
 import 'package:flashcards/features/home/presentation/widgets/folder_picker_bottom_sheet.dart';
 import 'package:flashcards/features/home/presentation/widgets/more_actions_widget.dart';
+import 'package:flashcards/features/home/presentation/widgets/redirect_widgets.dart';
 import 'package:flashcards/shared/presentation/alerts/failure_alerts.dart';
 import 'package:flashcards/shared/presentation/alerts/loading_alerts.dart';
 import 'package:flashcards/shared/presentation/notifier/auth_notifier.dart';
@@ -133,8 +134,11 @@ class HomeScreen extends ConsumerWidget {
                   title: Text(deck.title),
                   subtitle: const Text('200 words'),
                   trailing: IconButton(
-                    onPressed: () {
-                      context.push('/game/write');
+                    onPressed: () async {
+                      await showDialog<AlertDialog>(
+                        context: context,
+                        builder: (context) => GameRedirectDialog(deck: deck),
+                      );
                     },
                     icon: const Icon(Icons.play_arrow),
                   ),

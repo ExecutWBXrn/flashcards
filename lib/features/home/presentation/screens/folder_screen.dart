@@ -11,6 +11,7 @@ import 'package:flashcards/features/home/presentation/notifiers/selected_flashca
 import 'package:flashcards/features/home/presentation/widgets/dialog_widgets.dart';
 import 'package:flashcards/features/home/presentation/widgets/folder_picker_bottom_sheet.dart';
 import 'package:flashcards/features/home/presentation/widgets/more_actions_widget.dart';
+import 'package:flashcards/features/home/presentation/widgets/redirect_widgets.dart';
 import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
 import 'package:flashcards/shared/presentation/alerts/alerts.dart';
@@ -201,7 +202,12 @@ class FolderScreen extends ConsumerWidget {
 /// Display after successful fetch decks and cards.
 class FolderBodyWidget extends ConsumerWidget {
   /// Constructor of [FolderBodyWidget].
-  const FolderBodyWidget({required this.currentDeck, required this.decks, required this.cards, super.key});
+  const FolderBodyWidget({
+    required this.currentDeck,
+    required this.decks,
+    required this.cards,
+    super.key,
+  });
 
   /// Fetched decks.
   final List<DeckEntity> decks;
@@ -254,8 +260,11 @@ class FolderBodyWidget extends ConsumerWidget {
               title: Text(deck.title),
               subtitle: const Text('20 words'),
               trailing: IconButton(
-                onPressed: () {
-                  context.push('/game/connect');
+                onPressed: () async {
+                  await showDialog<AlertDialog>(
+                    context: context,
+                    builder: (context) => GameRedirectDialog(deck: deck),
+                  );
                 },
                 icon: const Icon(Icons.play_arrow),
               ),
@@ -275,10 +284,8 @@ class FolderBodyWidget extends ConsumerWidget {
                 if (selectedFlashcards.isEmpty && selectedDecks.isEmpty) {
                   await showDialog<AlertDialog>(
                     context: context,
-                    builder: (context) => FlashcardDialog(
-                      deck: currentDeck,
-                      cardToUpdate: card,
-                    ),
+                    builder: (context) =>
+                        FlashcardDialog(deck: currentDeck, cardToUpdate: card),
                   );
                 } else {
                   if (isSelected) {
@@ -296,8 +303,16 @@ class FolderBodyWidget extends ConsumerWidget {
               selected: isSelected,
               selectedTileColor: context.colors.primary.withValues(alpha: 0.15),
               title: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [Text(card.front), Text(card.back)],
+                spacing: 8,
+                children: [
+                  Expanded(child: Text(card.front)),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(card.back),
+                    ),
+                  ),
+                ],
               ),
             );
           },

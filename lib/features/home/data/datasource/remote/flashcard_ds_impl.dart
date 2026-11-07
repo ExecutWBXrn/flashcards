@@ -3,7 +3,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flashcards/features/home/data/datasource/remote/flashcard_ds.dart';
 import 'package:flashcards/shared/data/models/deck_model.dart';
 import 'package:flashcards/shared/data/models/flashcard_model.dart';
-import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 /// Implementation of [FlashcardDs].
