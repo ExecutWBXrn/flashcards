@@ -6,7 +6,7 @@ part of 'game_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$gameNotifierHash() => r'9793acff7f419ab3e2b7ab5104c82340bbb0ca2f';
+String _$gameNotifierHash() => r'dc47fce854c3bf33601bff3009431eb99651d5b8';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -33,12 +33,12 @@ abstract class _$GameNotifier
     extends BuildlessAutoDisposeAsyncNotifier<GameEntity> {
   late final DeckEntity deck;
   late final GameEntity? gameEntity;
-  late final GameModeEnum? gameMode;
+  late final GameModeEnum gameMode;
 
   FutureOr<GameEntity> build(
     DeckEntity deck, {
     GameEntity? gameEntity,
-    GameModeEnum? gameMode,
+    GameModeEnum gameMode = GameModeEnum.learning,
   });
 }
 
@@ -63,7 +63,7 @@ class GameNotifierFamily extends Family<AsyncValue<GameEntity>> {
   GameNotifierProvider call(
     DeckEntity deck, {
     GameEntity? gameEntity,
-    GameModeEnum? gameMode,
+    GameModeEnum gameMode = GameModeEnum.learning,
   }) {
     return GameNotifierProvider(
       deck,
@@ -109,7 +109,7 @@ class GameNotifierProvider
   GameNotifierProvider(
     DeckEntity deck, {
     GameEntity? gameEntity,
-    GameModeEnum? gameMode,
+    GameModeEnum gameMode = GameModeEnum.learning,
   }) : this._internal(
          () => GameNotifier()
            ..deck = deck
@@ -142,7 +142,7 @@ class GameNotifierProvider
 
   final DeckEntity deck;
   final GameEntity? gameEntity;
-  final GameModeEnum? gameMode;
+  final GameModeEnum gameMode;
 
   @override
   FutureOr<GameEntity> runNotifierBuild(covariant GameNotifier notifier) {
@@ -205,7 +205,7 @@ mixin GameNotifierRef on AutoDisposeAsyncNotifierProviderRef<GameEntity> {
   GameEntity? get gameEntity;
 
   /// The parameter `gameMode` of this provider.
-  GameModeEnum? get gameMode;
+  GameModeEnum get gameMode;
 }
 
 class _GameNotifierProviderElement
@@ -218,7 +218,7 @@ class _GameNotifierProviderElement
   @override
   GameEntity? get gameEntity => (origin as GameNotifierProvider).gameEntity;
   @override
-  GameModeEnum? get gameMode => (origin as GameNotifierProvider).gameMode;
+  GameModeEnum get gameMode => (origin as GameNotifierProvider).gameMode;
 }
 
 // ignore_for_file: type=lint

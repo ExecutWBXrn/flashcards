@@ -1,5 +1,5 @@
 import 'package:flashcards/core/error/failures.dart';
-import 'package:flashcards/features/game/domain/entities/game_entity.dart';
+import 'package:flashcards/features/game/domain/enum/game_mode_enum.dart';
 import 'package:flashcards/features/game/domain/repo/game_repo.dart';
 import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
@@ -13,8 +13,16 @@ final class FetchFlashcardsUseCase {
   final GameRepo _repository;
 
   /// Call method.
-  Future<Either<Failure, List<CardEntity>>> call(DeckEntity deck) async {
-    final result = await _repository.fetchFlashcards(deck);
+  Future<Either<Failure, List<CardEntity>>> call(
+    DeckEntity deck,
+    GameModeEnum gameMode,
+  ) async {
+    final result = await switch (gameMode) {
+      GameModeEnum.learning => _repository.fetchFlashcardsLearn(deck),
+      GameModeEnum.repeating => _repository.fetchFlashcardsRepeat(deck),
+      GameModeEnum.studied => _repository.fetchFlashcardsStudied(deck),
+      GameModeEnum.problematic => _repository.fetchFlashcardsProblematic(deck),
+    };
 
     return result.fold(
       (error) {

@@ -6,7 +6,7 @@ part of 'write_game_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$writeGameNotifierHash() => r'85c19af76ea1df0244afab07462a34e7f2f2963c';
+String _$writeGameNotifierHash() => r'd07e10ba6c5d53827203c2b542334ca0bae364ab';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -32,8 +32,16 @@ class _SystemHash {
 abstract class _$WriteGameNotifier
     extends BuildlessAutoDisposeNotifier<WriteGameEntity> {
   late final GameEntity game;
+  late final DeckEntity deck;
+  late final GameModeEnum gameMode;
+  late final GameEntity? gameDummy;
 
-  WriteGameEntity build(GameEntity game);
+  WriteGameEntity build(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  });
 }
 
 /// Write game notifier.
@@ -54,15 +62,30 @@ class WriteGameNotifierFamily extends Family<WriteGameEntity> {
   /// Write game notifier.
   ///
   /// Copied from [WriteGameNotifier].
-  WriteGameNotifierProvider call(GameEntity game) {
-    return WriteGameNotifierProvider(game);
+  WriteGameNotifierProvider call(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  }) {
+    return WriteGameNotifierProvider(
+      game,
+      deck: deck,
+      gameMode: gameMode,
+      gameDummy: gameDummy,
+    );
   }
 
   @override
   WriteGameNotifierProvider getProviderOverride(
     covariant WriteGameNotifierProvider provider,
   ) {
-    return call(provider.game);
+    return call(
+      provider.game,
+      deck: provider.deck,
+      gameMode: provider.gameMode,
+      gameDummy: provider.gameDummy,
+    );
   }
 
   static const Iterable<ProviderOrFamily>? _dependencies = null;
@@ -89,19 +112,30 @@ class WriteGameNotifierProvider
   /// Write game notifier.
   ///
   /// Copied from [WriteGameNotifier].
-  WriteGameNotifierProvider(GameEntity game)
-    : this._internal(
-        () => WriteGameNotifier()..game = game,
-        from: writeGameNotifierProvider,
-        name: r'writeGameNotifierProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$writeGameNotifierHash,
-        dependencies: WriteGameNotifierFamily._dependencies,
-        allTransitiveDependencies:
-            WriteGameNotifierFamily._allTransitiveDependencies,
-        game: game,
-      );
+  WriteGameNotifierProvider(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  }) : this._internal(
+         () => WriteGameNotifier()
+           ..game = game
+           ..deck = deck
+           ..gameMode = gameMode
+           ..gameDummy = gameDummy,
+         from: writeGameNotifierProvider,
+         name: r'writeGameNotifierProvider',
+         debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+             ? null
+             : _$writeGameNotifierHash,
+         dependencies: WriteGameNotifierFamily._dependencies,
+         allTransitiveDependencies:
+             WriteGameNotifierFamily._allTransitiveDependencies,
+         game: game,
+         deck: deck,
+         gameMode: gameMode,
+         gameDummy: gameDummy,
+       );
 
   WriteGameNotifierProvider._internal(
     super._createNotifier, {
@@ -111,13 +145,24 @@ class WriteGameNotifierProvider
     required super.debugGetCreateSourceHash,
     required super.from,
     required this.game,
+    required this.deck,
+    required this.gameMode,
+    required this.gameDummy,
   }) : super.internal();
 
   final GameEntity game;
+  final DeckEntity deck;
+  final GameModeEnum gameMode;
+  final GameEntity? gameDummy;
 
   @override
   WriteGameEntity runNotifierBuild(covariant WriteGameNotifier notifier) {
-    return notifier.build(game);
+    return notifier.build(
+      game,
+      deck: deck,
+      gameMode: gameMode,
+      gameDummy: gameDummy,
+    );
   }
 
   @override
@@ -125,13 +170,20 @@ class WriteGameNotifierProvider
     return ProviderOverride(
       origin: this,
       override: WriteGameNotifierProvider._internal(
-        () => create()..game = game,
+        () => create()
+          ..game = game
+          ..deck = deck
+          ..gameMode = gameMode
+          ..gameDummy = gameDummy,
         from: from,
         name: null,
         dependencies: null,
         allTransitiveDependencies: null,
         debugGetCreateSourceHash: null,
         game: game,
+        deck: deck,
+        gameMode: gameMode,
+        gameDummy: gameDummy,
       ),
     );
   }
@@ -144,13 +196,20 @@ class WriteGameNotifierProvider
 
   @override
   bool operator ==(Object other) {
-    return other is WriteGameNotifierProvider && other.game == game;
+    return other is WriteGameNotifierProvider &&
+        other.game == game &&
+        other.deck == deck &&
+        other.gameMode == gameMode &&
+        other.gameDummy == gameDummy;
   }
 
   @override
   int get hashCode {
     var hash = _SystemHash.combine(0, runtimeType.hashCode);
     hash = _SystemHash.combine(hash, game.hashCode);
+    hash = _SystemHash.combine(hash, deck.hashCode);
+    hash = _SystemHash.combine(hash, gameMode.hashCode);
+    hash = _SystemHash.combine(hash, gameDummy.hashCode);
 
     return _SystemHash.finish(hash);
   }
@@ -161,6 +220,15 @@ class WriteGameNotifierProvider
 mixin WriteGameNotifierRef on AutoDisposeNotifierProviderRef<WriteGameEntity> {
   /// The parameter `game` of this provider.
   GameEntity get game;
+
+  /// The parameter `deck` of this provider.
+  DeckEntity get deck;
+
+  /// The parameter `gameMode` of this provider.
+  GameModeEnum get gameMode;
+
+  /// The parameter `gameDummy` of this provider.
+  GameEntity? get gameDummy;
 }
 
 class _WriteGameNotifierProviderElement
@@ -171,6 +239,12 @@ class _WriteGameNotifierProviderElement
 
   @override
   GameEntity get game => (origin as WriteGameNotifierProvider).game;
+  @override
+  DeckEntity get deck => (origin as WriteGameNotifierProvider).deck;
+  @override
+  GameModeEnum get gameMode => (origin as WriteGameNotifierProvider).gameMode;
+  @override
+  GameEntity? get gameDummy => (origin as WriteGameNotifierProvider).gameDummy;
 }
 
 // ignore_for_file: type=lint

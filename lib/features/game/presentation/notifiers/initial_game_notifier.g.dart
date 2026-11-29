@@ -7,7 +7,7 @@ part of 'initial_game_notifier.dart';
 // **************************************************************************
 
 String _$initialGameNotifierHash() =>
-    r'5172740fe1bbd4e9c020f02e4eb3629e02eefab3';
+    r'2283758a14a9d4afca8d628d955399c15699096c';
 
 /// Copied from Dart SDK
 class _SystemHash {

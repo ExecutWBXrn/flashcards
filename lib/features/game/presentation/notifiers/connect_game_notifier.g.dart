@@ -7,7 +7,7 @@ part of 'connect_game_notifier.dart';
 // **************************************************************************
 
 String _$connectGameNotifierHash() =>
-    r'b45deda645282b66032e6573b03ae364d4636d72';
+    r'1715b481d55bd01558a1065ec76016032bccdfe6';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -33,8 +33,16 @@ class _SystemHash {
 abstract class _$ConnectGameNotifier
     extends BuildlessAutoDisposeNotifier<ConnectGameEntity> {
   late final GameEntity game;
+  late final DeckEntity deck;
+  late final GameModeEnum gameMode;
+  late final GameEntity? gameDummy;
 
-  ConnectGameEntity build(GameEntity game);
+  ConnectGameEntity build(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  });
 }
 
 /// Connect game notifier.
@@ -55,15 +63,30 @@ class ConnectGameNotifierFamily extends Family<ConnectGameEntity> {
   /// Connect game notifier.
   ///
   /// Copied from [ConnectGameNotifier].
-  ConnectGameNotifierProvider call(GameEntity game) {
-    return ConnectGameNotifierProvider(game);
+  ConnectGameNotifierProvider call(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  }) {
+    return ConnectGameNotifierProvider(
+      game,
+      deck: deck,
+      gameMode: gameMode,
+      gameDummy: gameDummy,
+    );
   }
 
   @override
   ConnectGameNotifierProvider getProviderOverride(
     covariant ConnectGameNotifierProvider provider,
   ) {
-    return call(provider.game);
+    return call(
+      provider.game,
+      deck: provider.deck,
+      gameMode: provider.gameMode,
+      gameDummy: provider.gameDummy,
+    );
   }
 
   static const Iterable<ProviderOrFamily>? _dependencies = null;
@@ -93,19 +116,30 @@ class ConnectGameNotifierProvider
   /// Connect game notifier.
   ///
   /// Copied from [ConnectGameNotifier].
-  ConnectGameNotifierProvider(GameEntity game)
-    : this._internal(
-        () => ConnectGameNotifier()..game = game,
-        from: connectGameNotifierProvider,
-        name: r'connectGameNotifierProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$connectGameNotifierHash,
-        dependencies: ConnectGameNotifierFamily._dependencies,
-        allTransitiveDependencies:
-            ConnectGameNotifierFamily._allTransitiveDependencies,
-        game: game,
-      );
+  ConnectGameNotifierProvider(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  }) : this._internal(
+         () => ConnectGameNotifier()
+           ..game = game
+           ..deck = deck
+           ..gameMode = gameMode
+           ..gameDummy = gameDummy,
+         from: connectGameNotifierProvider,
+         name: r'connectGameNotifierProvider',
+         debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+             ? null
+             : _$connectGameNotifierHash,
+         dependencies: ConnectGameNotifierFamily._dependencies,
+         allTransitiveDependencies:
+             ConnectGameNotifierFamily._allTransitiveDependencies,
+         game: game,
+         deck: deck,
+         gameMode: gameMode,
+         gameDummy: gameDummy,
+       );
 
   ConnectGameNotifierProvider._internal(
     super._createNotifier, {
@@ -115,13 +149,24 @@ class ConnectGameNotifierProvider
     required super.debugGetCreateSourceHash,
     required super.from,
     required this.game,
+    required this.deck,
+    required this.gameMode,
+    required this.gameDummy,
   }) : super.internal();
 
   final GameEntity game;
+  final DeckEntity deck;
+  final GameModeEnum gameMode;
+  final GameEntity? gameDummy;
 
   @override
   ConnectGameEntity runNotifierBuild(covariant ConnectGameNotifier notifier) {
-    return notifier.build(game);
+    return notifier.build(
+      game,
+      deck: deck,
+      gameMode: gameMode,
+      gameDummy: gameDummy,
+    );
   }
 
   @override
@@ -129,13 +174,20 @@ class ConnectGameNotifierProvider
     return ProviderOverride(
       origin: this,
       override: ConnectGameNotifierProvider._internal(
-        () => create()..game = game,
+        () => create()
+          ..game = game
+          ..deck = deck
+          ..gameMode = gameMode
+          ..gameDummy = gameDummy,
         from: from,
         name: null,
         dependencies: null,
         allTransitiveDependencies: null,
         debugGetCreateSourceHash: null,
         game: game,
+        deck: deck,
+        gameMode: gameMode,
+        gameDummy: gameDummy,
       ),
     );
   }
@@ -148,13 +200,20 @@ class ConnectGameNotifierProvider
 
   @override
   bool operator ==(Object other) {
-    return other is ConnectGameNotifierProvider && other.game == game;
+    return other is ConnectGameNotifierProvider &&
+        other.game == game &&
+        other.deck == deck &&
+        other.gameMode == gameMode &&
+        other.gameDummy == gameDummy;
   }
 
   @override
   int get hashCode {
     var hash = _SystemHash.combine(0, runtimeType.hashCode);
     hash = _SystemHash.combine(hash, game.hashCode);
+    hash = _SystemHash.combine(hash, deck.hashCode);
+    hash = _SystemHash.combine(hash, gameMode.hashCode);
+    hash = _SystemHash.combine(hash, gameDummy.hashCode);
 
     return _SystemHash.finish(hash);
   }
@@ -166,6 +225,15 @@ mixin ConnectGameNotifierRef
     on AutoDisposeNotifierProviderRef<ConnectGameEntity> {
   /// The parameter `game` of this provider.
   GameEntity get game;
+
+  /// The parameter `deck` of this provider.
+  DeckEntity get deck;
+
+  /// The parameter `gameMode` of this provider.
+  GameModeEnum get gameMode;
+
+  /// The parameter `gameDummy` of this provider.
+  GameEntity? get gameDummy;
 }
 
 class _ConnectGameNotifierProviderElement
@@ -179,6 +247,13 @@ class _ConnectGameNotifierProviderElement
 
   @override
   GameEntity get game => (origin as ConnectGameNotifierProvider).game;
+  @override
+  DeckEntity get deck => (origin as ConnectGameNotifierProvider).deck;
+  @override
+  GameModeEnum get gameMode => (origin as ConnectGameNotifierProvider).gameMode;
+  @override
+  GameEntity? get gameDummy =>
+      (origin as ConnectGameNotifierProvider).gameDummy;
 }
 
 // ignore_for_file: type=lint

@@ -6,7 +6,7 @@ part of 'guess_game_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$guessGameNotifierHash() => r'893b1528de1bfd8c54e217dc851e65ec951f4465';
+String _$guessGameNotifierHash() => r'5794b53221d9f0fb9b0f92c41b337549dc2d9f5c';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -32,8 +32,16 @@ class _SystemHash {
 abstract class _$GuessGameNotifier
     extends BuildlessAutoDisposeNotifier<GuessEntity> {
   late final GameEntity game;
+  late final DeckEntity deck;
+  late final GameModeEnum gameMode;
+  late final GameEntity? gameDummy;
 
-  GuessEntity build(GameEntity game);
+  GuessEntity build(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  });
 }
 
 /// Guess game notifier.
@@ -54,15 +62,30 @@ class GuessGameNotifierFamily extends Family<GuessEntity> {
   /// Guess game notifier.
   ///
   /// Copied from [GuessGameNotifier].
-  GuessGameNotifierProvider call(GameEntity game) {
-    return GuessGameNotifierProvider(game);
+  GuessGameNotifierProvider call(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  }) {
+    return GuessGameNotifierProvider(
+      game,
+      deck: deck,
+      gameMode: gameMode,
+      gameDummy: gameDummy,
+    );
   }
 
   @override
   GuessGameNotifierProvider getProviderOverride(
     covariant GuessGameNotifierProvider provider,
   ) {
-    return call(provider.game);
+    return call(
+      provider.game,
+      deck: provider.deck,
+      gameMode: provider.gameMode,
+      gameDummy: provider.gameDummy,
+    );
   }
 
   static const Iterable<ProviderOrFamily>? _dependencies = null;
@@ -88,19 +111,30 @@ class GuessGameNotifierProvider
   /// Guess game notifier.
   ///
   /// Copied from [GuessGameNotifier].
-  GuessGameNotifierProvider(GameEntity game)
-    : this._internal(
-        () => GuessGameNotifier()..game = game,
-        from: guessGameNotifierProvider,
-        name: r'guessGameNotifierProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$guessGameNotifierHash,
-        dependencies: GuessGameNotifierFamily._dependencies,
-        allTransitiveDependencies:
-            GuessGameNotifierFamily._allTransitiveDependencies,
-        game: game,
-      );
+  GuessGameNotifierProvider(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  }) : this._internal(
+         () => GuessGameNotifier()
+           ..game = game
+           ..deck = deck
+           ..gameMode = gameMode
+           ..gameDummy = gameDummy,
+         from: guessGameNotifierProvider,
+         name: r'guessGameNotifierProvider',
+         debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+             ? null
+             : _$guessGameNotifierHash,
+         dependencies: GuessGameNotifierFamily._dependencies,
+         allTransitiveDependencies:
+             GuessGameNotifierFamily._allTransitiveDependencies,
+         game: game,
+         deck: deck,
+         gameMode: gameMode,
+         gameDummy: gameDummy,
+       );
 
   GuessGameNotifierProvider._internal(
     super._createNotifier, {
@@ -110,13 +144,24 @@ class GuessGameNotifierProvider
     required super.debugGetCreateSourceHash,
     required super.from,
     required this.game,
+    required this.deck,
+    required this.gameMode,
+    required this.gameDummy,
   }) : super.internal();
 
   final GameEntity game;
+  final DeckEntity deck;
+  final GameModeEnum gameMode;
+  final GameEntity? gameDummy;
 
   @override
   GuessEntity runNotifierBuild(covariant GuessGameNotifier notifier) {
-    return notifier.build(game);
+    return notifier.build(
+      game,
+      deck: deck,
+      gameMode: gameMode,
+      gameDummy: gameDummy,
+    );
   }
 
   @override
@@ -124,13 +169,20 @@ class GuessGameNotifierProvider
     return ProviderOverride(
       origin: this,
       override: GuessGameNotifierProvider._internal(
-        () => create()..game = game,
+        () => create()
+          ..game = game
+          ..deck = deck
+          ..gameMode = gameMode
+          ..gameDummy = gameDummy,
         from: from,
         name: null,
         dependencies: null,
         allTransitiveDependencies: null,
         debugGetCreateSourceHash: null,
         game: game,
+        deck: deck,
+        gameMode: gameMode,
+        gameDummy: gameDummy,
       ),
     );
   }
@@ -143,13 +195,20 @@ class GuessGameNotifierProvider
 
   @override
   bool operator ==(Object other) {
-    return other is GuessGameNotifierProvider && other.game == game;
+    return other is GuessGameNotifierProvider &&
+        other.game == game &&
+        other.deck == deck &&
+        other.gameMode == gameMode &&
+        other.gameDummy == gameDummy;
   }
 
   @override
   int get hashCode {
     var hash = _SystemHash.combine(0, runtimeType.hashCode);
     hash = _SystemHash.combine(hash, game.hashCode);
+    hash = _SystemHash.combine(hash, deck.hashCode);
+    hash = _SystemHash.combine(hash, gameMode.hashCode);
+    hash = _SystemHash.combine(hash, gameDummy.hashCode);
 
     return _SystemHash.finish(hash);
   }
@@ -160,6 +219,15 @@ class GuessGameNotifierProvider
 mixin GuessGameNotifierRef on AutoDisposeNotifierProviderRef<GuessEntity> {
   /// The parameter `game` of this provider.
   GameEntity get game;
+
+  /// The parameter `deck` of this provider.
+  DeckEntity get deck;
+
+  /// The parameter `gameMode` of this provider.
+  GameModeEnum get gameMode;
+
+  /// The parameter `gameDummy` of this provider.
+  GameEntity? get gameDummy;
 }
 
 class _GuessGameNotifierProviderElement
@@ -169,6 +237,12 @@ class _GuessGameNotifierProviderElement
 
   @override
   GameEntity get game => (origin as GuessGameNotifierProvider).game;
+  @override
+  DeckEntity get deck => (origin as GuessGameNotifierProvider).deck;
+  @override
+  GameModeEnum get gameMode => (origin as GuessGameNotifierProvider).gameMode;
+  @override
+  GameEntity? get gameDummy => (origin as GuessGameNotifierProvider).gameDummy;
 }
 
 // ignore_for_file: type=lint

@@ -1,4 +1,5 @@
 import 'package:flashcards/features/game/domain/entities/game_entity.dart';
+import 'package:flashcards/features/game/domain/enum/game_mode_enum.dart';
 import 'package:flashcards/features/game/presentation/notifiers/game_notifier.dart';
 import 'package:flashcards/features/game/presentation/notifiers/initial_game_notifier.dart';
 import 'package:flashcards/features/game/presentation/widgets/widgets.dart';
@@ -13,7 +14,12 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 /// Game screen that introduce cards to the user.
 class InitialGameScreen extends HookConsumerWidget {
   /// Constructor of [InitialGameScreen].
-  const InitialGameScreen({required this.deck, super.key, this.gameEntity});
+  const InitialGameScreen({
+    required this.gameMode,
+    required this.deck,
+    super.key,
+    this.gameEntity,
+  });
 
   /// Deck that user dealing with.
   final DeckEntity deck;
@@ -21,30 +27,33 @@ class InitialGameScreen extends HookConsumerWidget {
   /// If flashcards already fetched won't make extra request to db.
   final GameEntity? gameEntity;
 
+  /// Game mode
+  final GameModeEnum gameMode;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.listen(
+      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+      (prev, next) {
+        if (next is AsyncData) {
+          next.mapOrNull(
+            data: (data) {
+              if (data.value.flashcards.isEmpty) {
+                if (context.canPop()) {
+                  context.pop();
+                }
+              }
+            },
+          );
+        }
+      },
+    );
+
     final gameAsync = ref.watch(
-      gameNotifierProvider(deck, gameEntity: gameEntity),
+      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
     );
 
     final pageController = usePageController(viewportFraction: 0.9);
-
-    ref.listen(gameNotifierProvider(deck, gameEntity: gameEntity), (
-      prev,
-      next,
-    ) {
-      if (next is AsyncData) {
-        next.mapOrNull(
-          data: (data) {
-            if (data.value.flashcards.isEmpty) {
-              if (context.canPop()) {
-                context.pop();
-              }
-            }
-          },
-        );
-      }
-    });
 
     return Scaffold(
       appBar: AppBar(title: const Text('Initial Game'), centerTitle: true),
@@ -96,16 +105,13 @@ class InitialGameScreen extends HookConsumerWidget {
                     itemCount: chunk.length + 1,
                     controller: pageController,
                     onPageChanged: (pg) {
-                      if (checkedChunkFlashcards.length == chunk.length) {
-                        if (context.canPop()) {
-                          context.pushReplacement(
-                            '/game/connect',
-                            extra: [deck, data.value],
-                          );
-                        }
-                      }
                       if (pg < chunk.length) {
                         initGameEntityNotifier.checkedCard(chunk.elementAt(pg));
+                      } else {
+                        context.pushReplacement(
+                          '/game/connect',
+                          extra: [deck, data.value],
+                        );
                       }
                     },
                     itemBuilder: (context, index) {

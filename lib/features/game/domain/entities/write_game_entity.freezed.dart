@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$WriteGameEntity {
 
- List<CardEntity> get flashcards; Set<CardEntity> get chunk; CardEntity get card; bool get isMistake; bool get isChecked; int get chunkIndex; Set<CardEntity> get checkedChunkCards;
+ List<CardEntity> get flashcards; Set<CardEntity> get chunk; CardEntity get card; bool get isMistake; bool get isChecked; bool get isTryAgain; int get chunkIndex; Set<CardEntity> get checkedChunkCards;
 /// Create a copy of WriteGameEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $WriteGameEntityCopyWith<WriteGameEntity> get copyWith => _$WriteGameEntityCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WriteGameEntity&&const DeepCollectionEquality().equals(other.flashcards, flashcards)&&const DeepCollectionEquality().equals(other.chunk, chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isMistake, isMistake) || other.isMistake == isMistake)&&(identical(other.isChecked, isChecked) || other.isChecked == isChecked)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other.checkedChunkCards, checkedChunkCards));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WriteGameEntity&&const DeepCollectionEquality().equals(other.flashcards, flashcards)&&const DeepCollectionEquality().equals(other.chunk, chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isMistake, isMistake) || other.isMistake == isMistake)&&(identical(other.isChecked, isChecked) || other.isChecked == isChecked)&&(identical(other.isTryAgain, isTryAgain) || other.isTryAgain == isTryAgain)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other.checkedChunkCards, checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(flashcards),const DeepCollectionEquality().hash(chunk),card,isMistake,isChecked,chunkIndex,const DeepCollectionEquality().hash(checkedChunkCards));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(flashcards),const DeepCollectionEquality().hash(chunk),card,isMistake,isChecked,isTryAgain,chunkIndex,const DeepCollectionEquality().hash(checkedChunkCards));
 
 @override
 String toString() {
-  return 'WriteGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isMistake: $isMistake, isChecked: $isChecked, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
+  return 'WriteGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isMistake: $isMistake, isChecked: $isChecked, isTryAgain: $isTryAgain, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $WriteGameEntityCopyWith<$Res>  {
   factory $WriteGameEntityCopyWith(WriteGameEntity value, $Res Function(WriteGameEntity) _then) = _$WriteGameEntityCopyWithImpl;
 @useResult
 $Res call({
- List<CardEntity> flashcards, Set<CardEntity> chunk, CardEntity card, bool isMistake, bool isChecked, int chunkIndex, Set<CardEntity> checkedChunkCards
+ List<CardEntity> flashcards, Set<CardEntity> chunk, CardEntity card, bool isMistake, bool isChecked, bool isTryAgain, int chunkIndex, Set<CardEntity> checkedChunkCards
 });
 
 
@@ -62,13 +62,14 @@ class _$WriteGameEntityCopyWithImpl<$Res>
 
 /// Create a copy of WriteGameEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? isMistake = null,Object? isChecked = null,Object? chunkIndex = null,Object? checkedChunkCards = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? isMistake = null,Object? isChecked = null,Object? isTryAgain = null,Object? chunkIndex = null,Object? checkedChunkCards = null,}) {
   return _then(_self.copyWith(
 flashcards: null == flashcards ? _self.flashcards : flashcards // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,chunk: null == chunk ? _self.chunk : chunk // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,card: null == card ? _self.card : card // ignore: cast_nullable_to_non_nullable
 as CardEntity,isMistake: null == isMistake ? _self.isMistake : isMistake // ignore: cast_nullable_to_non_nullable
 as bool,isChecked: null == isChecked ? _self.isChecked : isChecked // ignore: cast_nullable_to_non_nullable
+as bool,isTryAgain: null == isTryAgain ? _self.isTryAgain : isTryAgain // ignore: cast_nullable_to_non_nullable
 as bool,chunkIndex: null == chunkIndex ? _self.chunkIndex : chunkIndex // ignore: cast_nullable_to_non_nullable
 as int,checkedChunkCards: null == checkedChunkCards ? _self.checkedChunkCards : checkedChunkCards // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  bool isMistake,  bool isChecked,  int chunkIndex,  Set<CardEntity> checkedChunkCards)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  bool isMistake,  bool isChecked,  bool isTryAgain,  int chunkIndex,  Set<CardEntity> checkedChunkCards)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WriteGameEntity() when $default != null:
-return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.isChecked,_that.chunkIndex,_that.checkedChunkCards);case _:
+return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.isChecked,_that.isTryAgain,_that.chunkIndex,_that.checkedChunkCards);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.is
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  bool isMistake,  bool isChecked,  int chunkIndex,  Set<CardEntity> checkedChunkCards)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  bool isMistake,  bool isChecked,  bool isTryAgain,  int chunkIndex,  Set<CardEntity> checkedChunkCards)  $default,) {final _that = this;
 switch (_that) {
 case _WriteGameEntity():
-return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.isChecked,_that.chunkIndex,_that.checkedChunkCards);case _:
+return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.isChecked,_that.isTryAgain,_that.chunkIndex,_that.checkedChunkCards);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.is
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  bool isMistake,  bool isChecked,  int chunkIndex,  Set<CardEntity> checkedChunkCards)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  bool isMistake,  bool isChecked,  bool isTryAgain,  int chunkIndex,  Set<CardEntity> checkedChunkCards)?  $default,) {final _that = this;
 switch (_that) {
 case _WriteGameEntity() when $default != null:
-return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.isChecked,_that.chunkIndex,_that.checkedChunkCards);case _:
+return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.isChecked,_that.isTryAgain,_that.chunkIndex,_that.checkedChunkCards);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.is
 
 
 class _WriteGameEntity implements WriteGameEntity {
-  const _WriteGameEntity({required final  List<CardEntity> flashcards, required final  Set<CardEntity> chunk, required this.card, this.isMistake = false, this.isChecked = false, this.chunkIndex = 0, final  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_checkedChunkCards = checkedChunkCards;
+  const _WriteGameEntity({required final  List<CardEntity> flashcards, required final  Set<CardEntity> chunk, required this.card, this.isMistake = false, this.isChecked = false, this.isTryAgain = false, this.chunkIndex = 0, final  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_checkedChunkCards = checkedChunkCards;
   
 
  final  List<CardEntity> _flashcards;
@@ -241,6 +242,7 @@ class _WriteGameEntity implements WriteGameEntity {
 @override final  CardEntity card;
 @override@JsonKey() final  bool isMistake;
 @override@JsonKey() final  bool isChecked;
+@override@JsonKey() final  bool isTryAgain;
 @override@JsonKey() final  int chunkIndex;
  final  Set<CardEntity> _checkedChunkCards;
 @override@JsonKey() Set<CardEntity> get checkedChunkCards {
@@ -260,16 +262,16 @@ _$WriteGameEntityCopyWith<_WriteGameEntity> get copyWith => __$WriteGameEntityCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WriteGameEntity&&const DeepCollectionEquality().equals(other._flashcards, _flashcards)&&const DeepCollectionEquality().equals(other._chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isMistake, isMistake) || other.isMistake == isMistake)&&(identical(other.isChecked, isChecked) || other.isChecked == isChecked)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other._checkedChunkCards, _checkedChunkCards));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WriteGameEntity&&const DeepCollectionEquality().equals(other._flashcards, _flashcards)&&const DeepCollectionEquality().equals(other._chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isMistake, isMistake) || other.isMistake == isMistake)&&(identical(other.isChecked, isChecked) || other.isChecked == isChecked)&&(identical(other.isTryAgain, isTryAgain) || other.isTryAgain == isTryAgain)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other._checkedChunkCards, _checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,isMistake,isChecked,chunkIndex,const DeepCollectionEquality().hash(_checkedChunkCards));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,isMistake,isChecked,isTryAgain,chunkIndex,const DeepCollectionEquality().hash(_checkedChunkCards));
 
 @override
 String toString() {
-  return 'WriteGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isMistake: $isMistake, isChecked: $isChecked, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
+  return 'WriteGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isMistake: $isMistake, isChecked: $isChecked, isTryAgain: $isTryAgain, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
 }
 
 
@@ -280,7 +282,7 @@ abstract mixin class _$WriteGameEntityCopyWith<$Res> implements $WriteGameEntity
   factory _$WriteGameEntityCopyWith(_WriteGameEntity value, $Res Function(_WriteGameEntity) _then) = __$WriteGameEntityCopyWithImpl;
 @override @useResult
 $Res call({
- List<CardEntity> flashcards, Set<CardEntity> chunk, CardEntity card, bool isMistake, bool isChecked, int chunkIndex, Set<CardEntity> checkedChunkCards
+ List<CardEntity> flashcards, Set<CardEntity> chunk, CardEntity card, bool isMistake, bool isChecked, bool isTryAgain, int chunkIndex, Set<CardEntity> checkedChunkCards
 });
 
 
@@ -297,13 +299,14 @@ class __$WriteGameEntityCopyWithImpl<$Res>
 
 /// Create a copy of WriteGameEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? isMistake = null,Object? isChecked = null,Object? chunkIndex = null,Object? checkedChunkCards = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? isMistake = null,Object? isChecked = null,Object? isTryAgain = null,Object? chunkIndex = null,Object? checkedChunkCards = null,}) {
   return _then(_WriteGameEntity(
 flashcards: null == flashcards ? _self._flashcards : flashcards // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,chunk: null == chunk ? _self._chunk : chunk // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,card: null == card ? _self.card : card // ignore: cast_nullable_to_non_nullable
 as CardEntity,isMistake: null == isMistake ? _self.isMistake : isMistake // ignore: cast_nullable_to_non_nullable
 as bool,isChecked: null == isChecked ? _self.isChecked : isChecked // ignore: cast_nullable_to_non_nullable
+as bool,isTryAgain: null == isTryAgain ? _self.isTryAgain : isTryAgain // ignore: cast_nullable_to_non_nullable
 as bool,chunkIndex: null == chunkIndex ? _self.chunkIndex : chunkIndex // ignore: cast_nullable_to_non_nullable
 as int,checkedChunkCards: null == checkedChunkCards ? _self._checkedChunkCards : checkedChunkCards // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,

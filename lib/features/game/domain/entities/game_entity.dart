@@ -21,6 +21,7 @@ abstract class GameEntity with _$GameEntity {
 
   @override
   String toString() {
-    return 'Deck: ${deck.id}, flashcards: ${flashcards.length}, cycles: $cycles, currentCycle: $currentCycle, gameMode: $gameMode';
+    return 'Deck: ${deck.id}, flashcards: ${flashcards.length}, cycles: $cycles'
+        ',currentCycle: $currentCycle, gameMode: $gameMode';
   }
 }

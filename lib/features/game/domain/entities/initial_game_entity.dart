@@ -17,6 +17,7 @@ abstract class InitialGameEntity with _$InitialGameEntity {
 
   @override
   String toString() {
-    return 'flashcards: ${flashcards.length}\nchunk: ${chunk.length}\nchecked cards: ${checkedChunkCards.length}';
+    return 'flashcards: ${flashcards.length}\nchunk: ${chunk.length}\n'
+        'checked cards: ${checkedChunkCards.length}';
   }
 }

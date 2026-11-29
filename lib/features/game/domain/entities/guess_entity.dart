@@ -13,6 +13,7 @@ abstract class GuessEntity with _$GuessEntity {
     required CardEntity card,
     required List<CardEntity> shuffledChunk,
     @Default(null) CardEntity? checkedCard,
+    @Default(null) CardEntity? incorrectCard,
     @Default(0) int cardNumber,
     @Default(null) bool? isCorrect,
     @Default({}) Set<CardEntity> checkedChunkCards,
@@ -22,6 +23,8 @@ abstract class GuessEntity with _$GuessEntity {
 
   @override
   String toString() {
-    return 'flashcards: ${flashcards.length}, chunk: ${chunk.length}, card: ${card.front} / ${card.back}, cardNumber: $cardNumber, isCorrect: $isCorrect, checkedCards: ${checkedChunkCards.length}';
+    return 'flashcards: ${flashcards.length}, chunk: ${chunk.length}, card: '
+        '${card.front} / ${card.back}, cardNumber: $cardNumber, isCorrect: '
+        '$isCorrect, checkedCards: ${checkedChunkCards.length}';
   }
 }

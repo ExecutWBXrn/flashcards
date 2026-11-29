@@ -13,6 +13,7 @@ abstract class WriteGameEntity with _$WriteGameEntity {
     required CardEntity card,
     @Default(false) bool isMistake,
     @Default(false) bool isChecked,
+    @Default(false) bool isTryAgain,
     @Default(0) int chunkIndex,
     @Default({}) Set<CardEntity> checkedChunkCards,
   }) = _WriteGameEntity;

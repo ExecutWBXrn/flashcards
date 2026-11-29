@@ -137,7 +137,8 @@ class HomeScreen extends ConsumerWidget {
                     onPressed: () async {
                       await showDialog<AlertDialog>(
                         context: context,
-                        builder: (context) => GameRedirectDialog(deck: deck),
+                        builder: (context) =>
+                            GameModeRedirectDialog(deck: deck),
                       );
                     },
                     icon: const Icon(Icons.play_arrow),

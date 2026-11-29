@@ -22,6 +22,22 @@
           }
         },
         {
+          "client_id": "289059547254-dc3r4b08nciqklr6curelsiunvk76f06.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.flashcards",
+            "certificate_hash": "b816727520d869bcb7aeb84d7cb76a6dd60114e8"
+          }
+        },
+        {
+          "client_id": "289059547254-r6aesocaqgtae1n6affmjffmva0eu47l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.flashcards",
+            "certificate_hash": "d548fcaa99e565d9385279f837c9be2b7d553144"
+          }
+        },
+        {
           "client_id": "289059547254-jr0q9ehhun2u4hrlkj554cs4ko8sl10m.apps.googleusercontent.com",
           "client_type": 3
         }

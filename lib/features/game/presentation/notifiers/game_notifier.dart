@@ -14,14 +14,16 @@ final class GameNotifier extends _$GameNotifier {
   Future<GameEntity> build(
     DeckEntity deck, {
     GameEntity? gameEntity,
-    GameModeEnum? gameMode,
-    //TODO(EBash): Рома з майбутнього, розберись з цією залупою ({gameMode}), я пібіг деградірувать з кєнтами сорі
+    GameModeEnum gameMode = GameModeEnum.learning,
   }) async {
     if (gameEntity != null) {
       return gameEntity;
     }
 
-    final result = await ref.read(fetchFlashcardsUseCaseProvider)(deck);
+    final result = await ref.read(fetchFlashcardsUseCaseProvider)(
+      deck,
+      gameMode,
+    );
 
     return result.fold(
       (error) {
@@ -32,7 +34,7 @@ final class GameNotifier extends _$GameNotifier {
           deck: deck,
           flashcards: data.toSet(),
           cycles: (data.length / GameConstants.gameMaxChunk).floor(),
-          gameMode: GameModeEnum.learning, //TODO(fix): заглушку забери геній.
+          gameMode: gameMode,
         );
 
         return gameEntity;

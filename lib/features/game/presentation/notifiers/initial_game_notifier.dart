@@ -27,9 +27,7 @@ final class InitialGameNotifier extends _$InitialGameNotifier {
     final initialGameEntity = InitialGameEntity(
       flashcards: flashcardsList,
       chunk: chunk.toSet(),
-      checkedChunkCards: flashcardsList.isNotEmpty
-          ? {flashcardsList.first}
-          : {},
+      checkedChunkCards: chunk.isNotEmpty ? {chunk.first} : {},
     );
 
     return initialGameEntity;

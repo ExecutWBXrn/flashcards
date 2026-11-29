@@ -1,5 +1,6 @@
 import 'package:flashcards/core/constants/game_constants.dart';
 import 'package:flashcards/features/game/domain/entities/game_entity.dart';
+import 'package:flashcards/features/game/domain/enum/game_mode_enum.dart';
 import 'package:flashcards/features/game/presentation/notifiers/game_notifier.dart';
 import 'package:flashcards/features/game/presentation/notifiers/write_game_notifier.dart';
 import 'package:flashcards/features/game/presentation/widgets/widgets.dart';
@@ -14,7 +15,12 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 /// Game screen of game where user writes flashcards.
 class WriteGameScreen extends HookConsumerWidget {
   /// Constructor of [WriteGameScreen].
-  const WriteGameScreen({required this.deck, super.key, this.gameEntity});
+  const WriteGameScreen({
+    required this.gameMode,
+    required this.deck,
+    super.key,
+    this.gameEntity,
+  });
 
   /// Deck that user dealing with.
   final DeckEntity deck;
@@ -22,33 +28,33 @@ class WriteGameScreen extends HookConsumerWidget {
   /// If flashcards already fetched won't make extra request to db.
   final GameEntity? gameEntity;
 
+  /// Game mode enum.
+  final GameModeEnum gameMode;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final gameAsync = ref.watch(
-      gameNotifierProvider(deck, gameEntity: gameEntity),
-    );
-    final gameNotifier = ref.read(
-      gameNotifierProvider(deck, gameEntity: gameEntity).notifier,
+    ref.listen(
+      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+      (prev, next) {
+        if (next is AsyncData) {
+          next.mapOrNull(
+            data: (data) {
+              if (data.value.flashcards.isEmpty ||
+                  data.value.currentCycle * GameConstants.gameMaxChunk ==
+                      data.value.flashcards.length) {
+                if (context.canPop()) {
+                  context.pop();
+                }
+              }
+            },
+          );
+        }
+      },
     );
 
-    ref.listen(gameNotifierProvider(deck, gameEntity: gameEntity), (
-      prev,
-      next,
-    ) {
-      if (next is AsyncData) {
-        next.mapOrNull(
-          data: (data) {
-            if (data.value.flashcards.isEmpty ||
-                data.value.currentCycle * GameConstants.gameMaxChunk ==
-                    data.value.flashcards.length) {
-              if (context.canPop()) {
-                context.pop();
-              }
-            }
-          },
-        );
-      }
-    });
+    final gameAsync = ref.watch(
+      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+    );
 
     final formKey = useMemoized(GlobalKey<FormState>.new);
     final textController = useTextEditingController();
@@ -61,34 +67,26 @@ class WriteGameScreen extends HookConsumerWidget {
             final gameVal = data.value;
 
             final writeGameEntity = ref.watch(
-              writeGameNotifierProvider(gameVal),
+              writeGameNotifierProvider(
+                gameVal,
+                deck: deck,
+                gameDummy: gameEntity,
+                gameMode: gameMode,
+              ),
             );
             final writeGameNotifier = ref.read(
-              writeGameNotifierProvider(gameVal).notifier,
+              writeGameNotifierProvider(
+                gameVal,
+                deck: deck,
+                gameDummy: gameEntity,
+                gameMode: gameMode,
+              ).notifier,
             );
 
-            ref.listen(writeGameNotifierProvider(gameVal), (prev, next) {
-              if (prev?.checkedChunkCards.length !=
-                  next.checkedChunkCards.length) {
-                textController.clear();
-              }
-              if (next.checkedChunkCards.length == next.chunk.length) {
-                if (gameVal.cycles <= gameVal.currentCycle) {
-                  if (context.canPop()) {
-                    context.pop();
-                  }
-                } else {
-                  gameNotifier.cycleUp();
-                }
-              }
-            });
-
             final flashcards = writeGameEntity.flashcards;
-            final chunk = writeGameEntity.chunk;
             final card = writeGameEntity.card;
             final checkedChunkFlashcards = writeGameEntity.checkedChunkCards;
             final isChecked = writeGameEntity.isChecked;
-            final isMistake = writeGameEntity.isMistake;
 
             return Column(
               children: [
@@ -127,7 +125,7 @@ class WriteGameScreen extends HookConsumerWidget {
                 if (isChecked)
                   CardWidget(
                     text: textController.text.trim(),
-                    correctWord: isMistake ? card.back : null,
+                    correctWord: card.back,
                   )
                 else
                   Expanded(
@@ -159,7 +157,10 @@ class WriteGameScreen extends HookConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       ElevatedButton(
-                        onPressed: writeGameNotifier.skip,
+                        onPressed: () {
+                          writeGameNotifier.skip();
+                          textController.clear();
+                        },
                         style: const ButtonStyle(
                           fixedSize: WidgetStatePropertyAll(Size(150, 24)),
                           padding: WidgetStatePropertyAll(
@@ -206,6 +207,7 @@ class WriteGameScreen extends HookConsumerWidget {
                       ElevatedButton(
                         onPressed: () {
                           writeGameNotifier.check(textController.text);
+                          textController.clear();
                         },
                         style: const ButtonStyle(
                           fixedSize: WidgetStatePropertyAll(Size(150, 24)),

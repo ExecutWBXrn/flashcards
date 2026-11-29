@@ -7,7 +7,7 @@ part of 'recall_game_notifier.dart';
 // **************************************************************************
 
 String _$recallGameNotifierHash() =>
-    r'816ac4e1f3716e711d3c405f5a9cd61031a43f28';
+    r'fdf17b8399ed0fb2c04584554ab5f7fffb5a8628';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -33,8 +33,16 @@ class _SystemHash {
 abstract class _$RecallGameNotifier
     extends BuildlessAutoDisposeNotifier<RecallGameEntity> {
   late final GameEntity game;
+  late final DeckEntity deck;
+  late final GameModeEnum gameMode;
+  late final GameEntity? gameDummy;
 
-  RecallGameEntity build(GameEntity game);
+  RecallGameEntity build(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  });
 }
 
 /// Connect game notifier.
@@ -55,15 +63,30 @@ class RecallGameNotifierFamily extends Family<RecallGameEntity> {
   /// Connect game notifier.
   ///
   /// Copied from [RecallGameNotifier].
-  RecallGameNotifierProvider call(GameEntity game) {
-    return RecallGameNotifierProvider(game);
+  RecallGameNotifierProvider call(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  }) {
+    return RecallGameNotifierProvider(
+      game,
+      deck: deck,
+      gameMode: gameMode,
+      gameDummy: gameDummy,
+    );
   }
 
   @override
   RecallGameNotifierProvider getProviderOverride(
     covariant RecallGameNotifierProvider provider,
   ) {
-    return call(provider.game);
+    return call(
+      provider.game,
+      deck: provider.deck,
+      gameMode: provider.gameMode,
+      gameDummy: provider.gameDummy,
+    );
   }
 
   static const Iterable<ProviderOrFamily>? _dependencies = null;
@@ -90,19 +113,30 @@ class RecallGameNotifierProvider
   /// Connect game notifier.
   ///
   /// Copied from [RecallGameNotifier].
-  RecallGameNotifierProvider(GameEntity game)
-    : this._internal(
-        () => RecallGameNotifier()..game = game,
-        from: recallGameNotifierProvider,
-        name: r'recallGameNotifierProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$recallGameNotifierHash,
-        dependencies: RecallGameNotifierFamily._dependencies,
-        allTransitiveDependencies:
-            RecallGameNotifierFamily._allTransitiveDependencies,
-        game: game,
-      );
+  RecallGameNotifierProvider(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  }) : this._internal(
+         () => RecallGameNotifier()
+           ..game = game
+           ..deck = deck
+           ..gameMode = gameMode
+           ..gameDummy = gameDummy,
+         from: recallGameNotifierProvider,
+         name: r'recallGameNotifierProvider',
+         debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+             ? null
+             : _$recallGameNotifierHash,
+         dependencies: RecallGameNotifierFamily._dependencies,
+         allTransitiveDependencies:
+             RecallGameNotifierFamily._allTransitiveDependencies,
+         game: game,
+         deck: deck,
+         gameMode: gameMode,
+         gameDummy: gameDummy,
+       );
 
   RecallGameNotifierProvider._internal(
     super._createNotifier, {
@@ -112,13 +146,24 @@ class RecallGameNotifierProvider
     required super.debugGetCreateSourceHash,
     required super.from,
     required this.game,
+    required this.deck,
+    required this.gameMode,
+    required this.gameDummy,
   }) : super.internal();
 
   final GameEntity game;
+  final DeckEntity deck;
+  final GameModeEnum gameMode;
+  final GameEntity? gameDummy;
 
   @override
   RecallGameEntity runNotifierBuild(covariant RecallGameNotifier notifier) {
-    return notifier.build(game);
+    return notifier.build(
+      game,
+      deck: deck,
+      gameMode: gameMode,
+      gameDummy: gameDummy,
+    );
   }
 
   @override
@@ -126,13 +171,20 @@ class RecallGameNotifierProvider
     return ProviderOverride(
       origin: this,
       override: RecallGameNotifierProvider._internal(
-        () => create()..game = game,
+        () => create()
+          ..game = game
+          ..deck = deck
+          ..gameMode = gameMode
+          ..gameDummy = gameDummy,
         from: from,
         name: null,
         dependencies: null,
         allTransitiveDependencies: null,
         debugGetCreateSourceHash: null,
         game: game,
+        deck: deck,
+        gameMode: gameMode,
+        gameDummy: gameDummy,
       ),
     );
   }
@@ -145,13 +197,20 @@ class RecallGameNotifierProvider
 
   @override
   bool operator ==(Object other) {
-    return other is RecallGameNotifierProvider && other.game == game;
+    return other is RecallGameNotifierProvider &&
+        other.game == game &&
+        other.deck == deck &&
+        other.gameMode == gameMode &&
+        other.gameDummy == gameDummy;
   }
 
   @override
   int get hashCode {
     var hash = _SystemHash.combine(0, runtimeType.hashCode);
     hash = _SystemHash.combine(hash, game.hashCode);
+    hash = _SystemHash.combine(hash, deck.hashCode);
+    hash = _SystemHash.combine(hash, gameMode.hashCode);
+    hash = _SystemHash.combine(hash, gameDummy.hashCode);
 
     return _SystemHash.finish(hash);
   }
@@ -163,6 +222,15 @@ mixin RecallGameNotifierRef
     on AutoDisposeNotifierProviderRef<RecallGameEntity> {
   /// The parameter `game` of this provider.
   GameEntity get game;
+
+  /// The parameter `deck` of this provider.
+  DeckEntity get deck;
+
+  /// The parameter `gameMode` of this provider.
+  GameModeEnum get gameMode;
+
+  /// The parameter `gameDummy` of this provider.
+  GameEntity? get gameDummy;
 }
 
 class _RecallGameNotifierProviderElement
@@ -173,6 +241,12 @@ class _RecallGameNotifierProviderElement
 
   @override
   GameEntity get game => (origin as RecallGameNotifierProvider).game;
+  @override
+  DeckEntity get deck => (origin as RecallGameNotifierProvider).deck;
+  @override
+  GameModeEnum get gameMode => (origin as RecallGameNotifierProvider).gameMode;
+  @override
+  GameEntity? get gameDummy => (origin as RecallGameNotifierProvider).gameDummy;
 }
 
 // ignore_for_file: type=lint

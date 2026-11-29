@@ -1,6 +1,10 @@
 import 'package:flashcards/core/constants/game_constants.dart';
+import 'package:flashcards/core/router/router.dart';
 import 'package:flashcards/features/game/domain/entities/game_entity.dart';
 import 'package:flashcards/features/game/domain/entities/guess_entity.dart';
+import 'package:flashcards/features/game/domain/enum/game_mode_enum.dart';
+import 'package:flashcards/features/game/presentation/notifiers/game_notifier.dart';
+import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/domain/entities/flashcard_entity.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -10,7 +14,12 @@ part 'guess_game_notifier.g.dart';
 @riverpod
 final class GuessGameNotifier extends _$GuessGameNotifier {
   @override
-  GuessEntity build(GameEntity game) {
+  GuessEntity build(
+    GameEntity game, {
+    required DeckEntity deck,
+    required GameModeEnum gameMode,
+    GameEntity? gameDummy,
+  }) {
     final flashcardsList = game.flashcards.isNotEmpty
         ? (game.flashcards.toList()
             ..sort((a, b) => a.repetitions.compareTo(b.repetitions)))
@@ -44,27 +53,79 @@ final class GuessGameNotifier extends _$GuessGameNotifier {
 
   /// Checks chosen card with chunk.
   Future<void> check(CardEntity card, {int milliseconds = 400}) async {
-    if (state.card == card) {
+    if (state.isCorrect != null) return;
+
+    if (state.card == card && state.incorrectCard == null) {
       state = state.copyWith(
         isCorrect: true,
         checkedCard: card,
         cardNumber: state.cardNumber + 1,
         checkedChunkCards: {...state.checkedChunkCards, card},
       );
+    } else if (state.card == card) {
+      final targetCard = state.card;
+      state = state.copyWith(
+        isCorrect: true,
+        checkedCard: card,
+        incorrectCard: null,
+        chunk: Set.of(state.chunk)
+          ..remove(targetCard)
+          ..add(targetCard),
+      );
     } else {
-      state = state.copyWith(isCorrect: false, checkedCard: card);
+      state = state.copyWith(
+        isCorrect: false,
+        checkedCard: card,
+        incorrectCard: card,
+      );
     }
 
     await Future<void>.delayed(Duration(milliseconds: milliseconds));
 
     var newState = state.copyWith(isCorrect: null, checkedCard: null);
 
-    if (state.card == card && newState.cardNumber < newState.chunk.length) {
-      newState = newState.copyWith(
-        card: newState.chunk.elementAt(newState.cardNumber),
-      );
-    }
+    if (newState.cardNumber < newState.chunk.length) {
+      if (newState.incorrectCard == null) {
+        newState = newState.copyWith(
+          card: newState.chunk.elementAt(newState.cardNumber),
+          shuffledChunk: List.of(newState.shuffledChunk)..shuffle(),
+        );
+      } else {
+        newState = newState.copyWith(
+          card: newState.chunk.elementAt(newState.cardNumber),
+        );
+      }
 
-    state = newState;
+      state = newState;
+    } else {
+      state = newState;
+      _handleChunkCompletion();
+    }
+  }
+
+  void _handleChunkCompletion() {
+    final router = ref.read(routerProvider);
+
+    if (state.checkedChunkCards.length >= state.chunk.length) {
+      if (game.gameMode == GameModeEnum.learning) {
+        router.pushReplacement('/game/recall', extra: [game.deck, game]);
+      } else {
+        if (game.cycles <= game.currentCycle) {
+          if (router.canPop()) {
+            router.pop();
+          }
+        } else {
+          ref
+              .read(
+                gameNotifierProvider(
+                  deck,
+                  gameEntity: gameDummy,
+                  gameMode: gameMode,
+                ).notifier,
+              )
+              .cycleUp();
+        }
+      }
+    }
   }
 }

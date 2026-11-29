@@ -7,8 +7,8 @@ enum GameModeEnum {
   repeating,
 
   /// Checks studied words.
-  checkStudied,
+  studied,
 
   /// Checks 1 level of interval words
-  checkInterval1,
+  problematic,
 }

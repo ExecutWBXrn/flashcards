@@ -1,5 +1,6 @@
 import 'package:flashcards/core/constants/game_constants.dart';
 import 'package:flashcards/features/game/domain/entities/game_entity.dart';
+import 'package:flashcards/features/game/domain/enum/game_mode_enum.dart';
 import 'package:flashcards/features/game/presentation/notifiers/game_notifier.dart';
 import 'package:flashcards/features/game/presentation/notifiers/guess_game_notifier.dart';
 import 'package:flashcards/features/game/presentation/widgets/widgets.dart';
@@ -13,7 +14,12 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 /// Game screen of game that guesses flashcards.
 class GuessGameScreen extends HookConsumerWidget {
   /// Constructor of [GuessGameScreen].
-  const GuessGameScreen({required this.deck, super.key, this.gameEntity});
+  const GuessGameScreen({
+    required this.deck,
+    required this.gameMode,
+    super.key,
+    this.gameEntity,
+  });
 
   /// Deck that user dealing with.
   final DeckEntity deck;
@@ -21,33 +27,33 @@ class GuessGameScreen extends HookConsumerWidget {
   /// If flashcards already fetched won't make extra request to db.
   final GameEntity? gameEntity;
 
+  /// Game mode enum.
+  final GameModeEnum gameMode;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final gameAsync = ref.watch(
-      gameNotifierProvider(deck, gameEntity: gameEntity),
-    );
-    final gameNotifier = ref.read(
-      gameNotifierProvider(deck, gameEntity: gameEntity).notifier,
+    ref.listen(
+      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+      (prev, next) {
+        if (next is AsyncData) {
+          next.mapOrNull(
+            data: (data) {
+              if (data.value.flashcards.isEmpty ||
+                  data.value.currentCycle * GameConstants.gameMaxChunk ==
+                      data.value.flashcards.length) {
+                if (context.canPop()) {
+                  context.pop();
+                }
+              }
+            },
+          );
+        }
+      },
     );
 
-    ref.listen(gameNotifierProvider(deck, gameEntity: gameEntity), (
-      prev,
-      next,
-    ) {
-      if (next is AsyncData) {
-        next.mapOrNull(
-          data: (data) {
-            if (data.value.flashcards.isEmpty ||
-                data.value.currentCycle * GameConstants.gameMaxChunk ==
-                    data.value.flashcards.length) {
-              if (context.canPop()) {
-                context.pop();
-              }
-            }
-          },
-        );
-      }
-    });
+    final gameAsync = ref.watch(
+      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+    );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Guess Game'), centerTitle: true),
@@ -57,33 +63,23 @@ class GuessGameScreen extends HookConsumerWidget {
             final gameVal = data.value;
 
             final guessGameEntity = ref.watch(
-              guessGameNotifierProvider(data.value),
+              guessGameNotifierProvider(
+                gameVal,
+                deck: deck,
+                gameDummy: gameEntity,
+                gameMode: gameMode,
+              ),
             );
             final guessGameNotifier = ref.read(
-              guessGameNotifierProvider(data.value).notifier,
+              guessGameNotifierProvider(
+                gameVal,
+                deck: deck,
+                gameDummy: gameEntity,
+                gameMode: gameMode,
+              ).notifier,
             );
 
-            ref.listen(guessGameNotifierProvider(data.value), (prev, next) {
-              if (next.checkedChunkCards.length >= next.chunk.length) {
-                if (gameEntity != null) {
-                  context.pushReplacement(
-                    '/game/recall',
-                    extra: [deck, data.value],
-                  );
-                } else {
-                  if (gameVal.cycles <= gameVal.currentCycle) {
-                    if (context.canPop()) {
-                      context.pop();
-                    }
-                  } else {
-                    gameNotifier.cycleUp();
-                  }
-                }
-              }
-            });
-
             final flashcards = guessGameEntity.flashcards;
-            final chunk = guessGameEntity.chunk;
             final card = guessGameEntity.card;
             final shuffledChunk = guessGameEntity.shuffledChunk;
             final checkedChunkFlashcards = guessGameEntity.checkedChunkCards;

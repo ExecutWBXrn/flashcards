@@ -1,5 +1,6 @@
 import 'package:flashcards/core/constants/game_constants.dart';
 import 'package:flashcards/features/game/domain/entities/game_entity.dart';
+import 'package:flashcards/features/game/domain/enum/game_mode_enum.dart';
 import 'package:flashcards/features/game/presentation/notifiers/connect_game_notifier.dart';
 import 'package:flashcards/features/game/presentation/notifiers/game_notifier.dart';
 import 'package:flashcards/features/game/presentation/widgets/card_widget.dart';
@@ -13,7 +14,12 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 /// Game screen of game that connects flashcards.
 class ConnectGameScreen extends HookConsumerWidget {
   /// Constructor of [ConnectGameScreen].
-  const ConnectGameScreen({required this.deck, super.key, this.gameEntity});
+  const ConnectGameScreen({
+    required this.gameMode,
+    required this.deck,
+    super.key,
+    this.gameEntity,
+  });
 
   /// Deck that user dealing with.
   final DeckEntity deck;
@@ -21,33 +27,33 @@ class ConnectGameScreen extends HookConsumerWidget {
   /// If flashcards already fetched won't make extra request to db.
   final GameEntity? gameEntity;
 
+  /// Game mode enum.
+  final GameModeEnum gameMode;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final gameAsync = ref.watch(
-      gameNotifierProvider(deck, gameEntity: gameEntity),
-    );
-    final gameNotifier = ref.read(
-      gameNotifierProvider(deck, gameEntity: gameEntity).notifier,
+    ref.listen(
+      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+      (prev, next) {
+        if (next is AsyncData) {
+          next.mapOrNull(
+            data: (data) {
+              if (data.value.flashcards.isEmpty ||
+                  data.value.currentCycle * GameConstants.gameMaxChunk ==
+                      data.value.flashcards.length) {
+                if (context.canPop()) {
+                  context.pop();
+                }
+              }
+            },
+          );
+        }
+      },
     );
 
-    ref.listen(gameNotifierProvider(deck, gameEntity: gameEntity), (
-      prev,
-      next,
-    ) {
-      if (next is AsyncData) {
-        next.mapOrNull(
-          data: (data) {
-            if (data.value.flashcards.isEmpty ||
-                data.value.currentCycle * GameConstants.gameMaxChunk ==
-                    data.value.flashcards.length) {
-              if (context.canPop()) {
-                context.pop();
-              }
-            }
-          },
-        );
-      }
-    });
+    final gameAsync = ref.watch(
+      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+    );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Connect Game'), centerTitle: true),
@@ -57,10 +63,20 @@ class ConnectGameScreen extends HookConsumerWidget {
             final gameVal = data.value;
 
             final connectGameEntity = ref.watch(
-              ConnectGameNotifierProvider(gameVal),
+              ConnectGameNotifierProvider(
+                gameVal,
+                deck: deck,
+                gameDummy: gameEntity,
+                gameMode: gameMode,
+              ),
             );
             final connectGameNotifier = ref.read(
-              ConnectGameNotifierProvider(gameVal).notifier,
+              ConnectGameNotifierProvider(
+                gameVal,
+                deck: deck,
+                gameDummy: gameEntity,
+                gameMode: gameMode,
+              ).notifier,
             );
 
             final flashcards = connectGameEntity.flashcards;
@@ -70,30 +86,6 @@ class ConnectGameScreen extends HookConsumerWidget {
             final checkedR = connectGameEntity.checkedR;
             final isCorrect = connectGameEntity.isCorrect;
             final checkedChunkFlashcards = connectGameEntity.checkedChunkCards;
-
-            ref.listen(ConnectGameNotifierProvider(gameVal), (prev, next) {
-              if (next.checkedL != null &&
-                  next.checkedR != null &&
-                  next.isCorrect == null) {
-                connectGameNotifier.check();
-              }
-              if (next.checkedChunkCards.length == next.chunk.length) {
-                if (gameEntity != null) {
-                  context.pushReplacement(
-                    '/game/guess',
-                    extra: [deck, gameVal],
-                  );
-                } else {
-                  if (gameVal.cycles <= gameVal.currentCycle) {
-                    if (context.canPop()) {
-                      context.pop();
-                    }
-                  } else {
-                    gameNotifier.cycleUp();
-                  }
-                }
-              }
-            });
 
             return Column(
               children: [

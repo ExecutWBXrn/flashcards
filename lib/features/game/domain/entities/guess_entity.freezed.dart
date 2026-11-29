@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GuessEntity {
 
- List<CardEntity> get flashcards; Set<CardEntity> get chunk; CardEntity get card; List<CardEntity> get shuffledChunk; CardEntity? get checkedCard; int get cardNumber; bool? get isCorrect; Set<CardEntity> get checkedChunkCards;
+ List<CardEntity> get flashcards; Set<CardEntity> get chunk; CardEntity get card; List<CardEntity> get shuffledChunk; CardEntity? get checkedCard; CardEntity? get incorrectCard; int get cardNumber; bool? get isCorrect; Set<CardEntity> get checkedChunkCards;
 /// Create a copy of GuessEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,12 +25,12 @@ $GuessEntityCopyWith<GuessEntity> get copyWith => _$GuessEntityCopyWithImpl<Gues
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuessEntity&&const DeepCollectionEquality().equals(other.flashcards, flashcards)&&const DeepCollectionEquality().equals(other.chunk, chunk)&&(identical(other.card, card) || other.card == card)&&const DeepCollectionEquality().equals(other.shuffledChunk, shuffledChunk)&&(identical(other.checkedCard, checkedCard) || other.checkedCard == checkedCard)&&(identical(other.cardNumber, cardNumber) || other.cardNumber == cardNumber)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other.checkedChunkCards, checkedChunkCards));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuessEntity&&const DeepCollectionEquality().equals(other.flashcards, flashcards)&&const DeepCollectionEquality().equals(other.chunk, chunk)&&(identical(other.card, card) || other.card == card)&&const DeepCollectionEquality().equals(other.shuffledChunk, shuffledChunk)&&(identical(other.checkedCard, checkedCard) || other.checkedCard == checkedCard)&&(identical(other.incorrectCard, incorrectCard) || other.incorrectCard == incorrectCard)&&(identical(other.cardNumber, cardNumber) || other.cardNumber == cardNumber)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other.checkedChunkCards, checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(flashcards),const DeepCollectionEquality().hash(chunk),card,const DeepCollectionEquality().hash(shuffledChunk),checkedCard,cardNumber,isCorrect,const DeepCollectionEquality().hash(checkedChunkCards));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(flashcards),const DeepCollectionEquality().hash(chunk),card,const DeepCollectionEquality().hash(shuffledChunk),checkedCard,incorrectCard,cardNumber,isCorrect,const DeepCollectionEquality().hash(checkedChunkCards));
 
 
 
@@ -41,11 +41,11 @@ abstract mixin class $GuessEntityCopyWith<$Res>  {
   factory $GuessEntityCopyWith(GuessEntity value, $Res Function(GuessEntity) _then) = _$GuessEntityCopyWithImpl;
 @useResult
 $Res call({
- List<CardEntity> flashcards, Set<CardEntity> chunk, CardEntity card, List<CardEntity> shuffledChunk, CardEntity? checkedCard, int cardNumber, bool? isCorrect, Set<CardEntity> checkedChunkCards
+ List<CardEntity> flashcards, Set<CardEntity> chunk, CardEntity card, List<CardEntity> shuffledChunk, CardEntity? checkedCard, CardEntity? incorrectCard, int cardNumber, bool? isCorrect, Set<CardEntity> checkedChunkCards
 });
 
 
-$CardEntityCopyWith<$Res> get card;$CardEntityCopyWith<$Res>? get checkedCard;
+$CardEntityCopyWith<$Res> get card;$CardEntityCopyWith<$Res>? get checkedCard;$CardEntityCopyWith<$Res>? get incorrectCard;
 
 }
 /// @nodoc
@@ -58,13 +58,14 @@ class _$GuessEntityCopyWithImpl<$Res>
 
 /// Create a copy of GuessEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? shuffledChunk = null,Object? checkedCard = freezed,Object? cardNumber = null,Object? isCorrect = freezed,Object? checkedChunkCards = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? shuffledChunk = null,Object? checkedCard = freezed,Object? incorrectCard = freezed,Object? cardNumber = null,Object? isCorrect = freezed,Object? checkedChunkCards = null,}) {
   return _then(_self.copyWith(
 flashcards: null == flashcards ? _self.flashcards : flashcards // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,chunk: null == chunk ? _self.chunk : chunk // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,card: null == card ? _self.card : card // ignore: cast_nullable_to_non_nullable
 as CardEntity,shuffledChunk: null == shuffledChunk ? _self.shuffledChunk : shuffledChunk // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,checkedCard: freezed == checkedCard ? _self.checkedCard : checkedCard // ignore: cast_nullable_to_non_nullable
+as CardEntity?,incorrectCard: freezed == incorrectCard ? _self.incorrectCard : incorrectCard // ignore: cast_nullable_to_non_nullable
 as CardEntity?,cardNumber: null == cardNumber ? _self.cardNumber : cardNumber // ignore: cast_nullable_to_non_nullable
 as int,isCorrect: freezed == isCorrect ? _self.isCorrect : isCorrect // ignore: cast_nullable_to_non_nullable
 as bool?,checkedChunkCards: null == checkedChunkCards ? _self.checkedChunkCards : checkedChunkCards // ignore: cast_nullable_to_non_nullable
@@ -91,6 +92,18 @@ $CardEntityCopyWith<$Res>? get checkedCard {
 
   return $CardEntityCopyWith<$Res>(_self.checkedCard!, (value) {
     return _then(_self.copyWith(checkedCard: value));
+  });
+}/// Create a copy of GuessEntity
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CardEntityCopyWith<$Res>? get incorrectCard {
+    if (_self.incorrectCard == null) {
+    return null;
+  }
+
+  return $CardEntityCopyWith<$Res>(_self.incorrectCard!, (value) {
+    return _then(_self.copyWith(incorrectCard: value));
   });
 }
 }
@@ -174,10 +187,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  List<CardEntity> shuffledChunk,  CardEntity? checkedCard,  int cardNumber,  bool? isCorrect,  Set<CardEntity> checkedChunkCards)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  List<CardEntity> shuffledChunk,  CardEntity? checkedCard,  CardEntity? incorrectCard,  int cardNumber,  bool? isCorrect,  Set<CardEntity> checkedChunkCards)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GuessEntity() when $default != null:
-return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_that.checkedCard,_that.cardNumber,_that.isCorrect,_that.checkedChunkCards);case _:
+return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_that.checkedCard,_that.incorrectCard,_that.cardNumber,_that.isCorrect,_that.checkedChunkCards);case _:
   return orElse();
 
 }
@@ -195,10 +208,10 @@ return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  List<CardEntity> shuffledChunk,  CardEntity? checkedCard,  int cardNumber,  bool? isCorrect,  Set<CardEntity> checkedChunkCards)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  List<CardEntity> shuffledChunk,  CardEntity? checkedCard,  CardEntity? incorrectCard,  int cardNumber,  bool? isCorrect,  Set<CardEntity> checkedChunkCards)  $default,) {final _that = this;
 switch (_that) {
 case _GuessEntity():
-return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_that.checkedCard,_that.cardNumber,_that.isCorrect,_that.checkedChunkCards);case _:
+return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_that.checkedCard,_that.incorrectCard,_that.cardNumber,_that.isCorrect,_that.checkedChunkCards);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -215,10 +228,10 @@ return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  List<CardEntity> shuffledChunk,  CardEntity? checkedCard,  int cardNumber,  bool? isCorrect,  Set<CardEntity> checkedChunkCards)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<CardEntity> flashcards,  Set<CardEntity> chunk,  CardEntity card,  List<CardEntity> shuffledChunk,  CardEntity? checkedCard,  CardEntity? incorrectCard,  int cardNumber,  bool? isCorrect,  Set<CardEntity> checkedChunkCards)?  $default,) {final _that = this;
 switch (_that) {
 case _GuessEntity() when $default != null:
-return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_that.checkedCard,_that.cardNumber,_that.isCorrect,_that.checkedChunkCards);case _:
+return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_that.checkedCard,_that.incorrectCard,_that.cardNumber,_that.isCorrect,_that.checkedChunkCards);case _:
   return null;
 
 }
@@ -230,7 +243,7 @@ return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_tha
 
 
 class _GuessEntity extends GuessEntity {
-  const _GuessEntity({required final  List<CardEntity> flashcards, required final  Set<CardEntity> chunk, required this.card, required final  List<CardEntity> shuffledChunk, this.checkedCard = null, this.cardNumber = 0, this.isCorrect = null, final  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_shuffledChunk = shuffledChunk,_checkedChunkCards = checkedChunkCards,super._();
+  const _GuessEntity({required final  List<CardEntity> flashcards, required final  Set<CardEntity> chunk, required this.card, required final  List<CardEntity> shuffledChunk, this.checkedCard = null, this.incorrectCard = null, this.cardNumber = 0, this.isCorrect = null, final  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_shuffledChunk = shuffledChunk,_checkedChunkCards = checkedChunkCards,super._();
   
 
  final  List<CardEntity> _flashcards;
@@ -256,6 +269,7 @@ class _GuessEntity extends GuessEntity {
 }
 
 @override@JsonKey() final  CardEntity? checkedCard;
+@override@JsonKey() final  CardEntity? incorrectCard;
 @override@JsonKey() final  int cardNumber;
 @override@JsonKey() final  bool? isCorrect;
  final  Set<CardEntity> _checkedChunkCards;
@@ -276,12 +290,12 @@ _$GuessEntityCopyWith<_GuessEntity> get copyWith => __$GuessEntityCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuessEntity&&const DeepCollectionEquality().equals(other._flashcards, _flashcards)&&const DeepCollectionEquality().equals(other._chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&const DeepCollectionEquality().equals(other._shuffledChunk, _shuffledChunk)&&(identical(other.checkedCard, checkedCard) || other.checkedCard == checkedCard)&&(identical(other.cardNumber, cardNumber) || other.cardNumber == cardNumber)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other._checkedChunkCards, _checkedChunkCards));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuessEntity&&const DeepCollectionEquality().equals(other._flashcards, _flashcards)&&const DeepCollectionEquality().equals(other._chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&const DeepCollectionEquality().equals(other._shuffledChunk, _shuffledChunk)&&(identical(other.checkedCard, checkedCard) || other.checkedCard == checkedCard)&&(identical(other.incorrectCard, incorrectCard) || other.incorrectCard == incorrectCard)&&(identical(other.cardNumber, cardNumber) || other.cardNumber == cardNumber)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other._checkedChunkCards, _checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,const DeepCollectionEquality().hash(_shuffledChunk),checkedCard,cardNumber,isCorrect,const DeepCollectionEquality().hash(_checkedChunkCards));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,const DeepCollectionEquality().hash(_shuffledChunk),checkedCard,incorrectCard,cardNumber,isCorrect,const DeepCollectionEquality().hash(_checkedChunkCards));
 
 
 
@@ -292,11 +306,11 @@ abstract mixin class _$GuessEntityCopyWith<$Res> implements $GuessEntityCopyWith
   factory _$GuessEntityCopyWith(_GuessEntity value, $Res Function(_GuessEntity) _then) = __$GuessEntityCopyWithImpl;
 @override @useResult
 $Res call({
- List<CardEntity> flashcards, Set<CardEntity> chunk, CardEntity card, List<CardEntity> shuffledChunk, CardEntity? checkedCard, int cardNumber, bool? isCorrect, Set<CardEntity> checkedChunkCards
+ List<CardEntity> flashcards, Set<CardEntity> chunk, CardEntity card, List<CardEntity> shuffledChunk, CardEntity? checkedCard, CardEntity? incorrectCard, int cardNumber, bool? isCorrect, Set<CardEntity> checkedChunkCards
 });
 
 
-@override $CardEntityCopyWith<$Res> get card;@override $CardEntityCopyWith<$Res>? get checkedCard;
+@override $CardEntityCopyWith<$Res> get card;@override $CardEntityCopyWith<$Res>? get checkedCard;@override $CardEntityCopyWith<$Res>? get incorrectCard;
 
 }
 /// @nodoc
@@ -309,13 +323,14 @@ class __$GuessEntityCopyWithImpl<$Res>
 
 /// Create a copy of GuessEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? shuffledChunk = null,Object? checkedCard = freezed,Object? cardNumber = null,Object? isCorrect = freezed,Object? checkedChunkCards = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? shuffledChunk = null,Object? checkedCard = freezed,Object? incorrectCard = freezed,Object? cardNumber = null,Object? isCorrect = freezed,Object? checkedChunkCards = null,}) {
   return _then(_GuessEntity(
 flashcards: null == flashcards ? _self._flashcards : flashcards // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,chunk: null == chunk ? _self._chunk : chunk // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,card: null == card ? _self.card : card // ignore: cast_nullable_to_non_nullable
 as CardEntity,shuffledChunk: null == shuffledChunk ? _self._shuffledChunk : shuffledChunk // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,checkedCard: freezed == checkedCard ? _self.checkedCard : checkedCard // ignore: cast_nullable_to_non_nullable
+as CardEntity?,incorrectCard: freezed == incorrectCard ? _self.incorrectCard : incorrectCard // ignore: cast_nullable_to_non_nullable
 as CardEntity?,cardNumber: null == cardNumber ? _self.cardNumber : cardNumber // ignore: cast_nullable_to_non_nullable
 as int,isCorrect: freezed == isCorrect ? _self.isCorrect : isCorrect // ignore: cast_nullable_to_non_nullable
 as bool?,checkedChunkCards: null == checkedChunkCards ? _self._checkedChunkCards : checkedChunkCards // ignore: cast_nullable_to_non_nullable
@@ -343,6 +358,18 @@ $CardEntityCopyWith<$Res>? get checkedCard {
 
   return $CardEntityCopyWith<$Res>(_self.checkedCard!, (value) {
     return _then(_self.copyWith(checkedCard: value));
+  });
+}/// Create a copy of GuessEntity
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CardEntityCopyWith<$Res>? get incorrectCard {
+    if (_self.incorrectCard == null) {
+    return null;
+  }
+
+  return $CardEntityCopyWith<$Res>(_self.incorrectCard!, (value) {
+    return _then(_self.copyWith(incorrectCard: value));
   });
 }
 }
