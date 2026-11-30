@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'connect_game_entity.dart';
@@ -9,6 +9,7 @@ part of 'connect_game_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $ConnectGameEntityCopyWith<ConnectGameEntity> get copyWith => _$ConnectGameEntit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConnectGameEntity&&const DeepCollectionEquality().equals(other.flashcards, flashcards)&&const DeepCollectionEquality().equals(other.chunk, chunk)&&const DeepCollectionEquality().equals(other.chunkL, chunkL)&&const DeepCollectionEquality().equals(other.chunkR, chunkR)&&(identical(other.checkedL, checkedL) || other.checkedL == checkedL)&&(identical(other.checkedR, checkedR) || other.checkedR == checkedR)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other.checkedChunkCards, checkedChunkCards));
+  final _this = this as ConnectGameEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConnectGameEntity&&const DeepCollectionEquality().equals(other.flashcards, _this.flashcards)&&const DeepCollectionEquality().equals(other.chunk, _this.chunk)&&const DeepCollectionEquality().equals(other.chunkL, _this.chunkL)&&const DeepCollectionEquality().equals(other.chunkR, _this.chunkR)&&(identical(other.checkedL, _this.checkedL) || other.checkedL == _this.checkedL)&&(identical(other.checkedR, _this.checkedR) || other.checkedR == _this.checkedR)&&(identical(other.isCorrect, _this.isCorrect) || other.isCorrect == _this.isCorrect)&&const DeepCollectionEquality().equals(other.checkedChunkCards, _this.checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(flashcards),const DeepCollectionEquality().hash(chunk),const DeepCollectionEquality().hash(chunkL),const DeepCollectionEquality().hash(chunkR),checkedL,checkedR,isCorrect,const DeepCollectionEquality().hash(checkedChunkCards));
+int get hashCode {
+  final _this = this as ConnectGameEntity;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.flashcards),const DeepCollectionEquality().hash(_this.chunk),const DeepCollectionEquality().hash(_this.chunkL),const DeepCollectionEquality().hash(_this.chunkR),_this.checkedL,_this.checkedR,_this.isCorrect,const DeepCollectionEquality().hash(_this.checkedChunkCards));
+}
 
 @override
 String toString() {
-  return 'ConnectGameEntity(flashcards: $flashcards, chunk: $chunk, chunkL: $chunkL, chunkR: $chunkR, checkedL: $checkedL, checkedR: $checkedR, isCorrect: $isCorrect, checkedChunkCards: $checkedChunkCards)';
+  final _this = this as ConnectGameEntity;
+  return 'ConnectGameEntity(flashcards: ${_this.flashcards}, chunk: ${_this.chunk}, chunkL: ${_this.chunkL}, chunkR: ${_this.chunkR}, checkedL: ${_this.checkedL}, checkedR: ${_this.checkedR}, isCorrect: ${_this.isCorrect}, checkedChunkCards: ${_this.checkedChunkCards})';
 }
 
 
@@ -63,7 +69,7 @@ class _$ConnectGameEntityCopyWithImpl<$Res>
 /// Create a copy of ConnectGameEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? flashcards = null,Object? chunk = null,Object? chunkL = null,Object? chunkR = null,Object? checkedL = freezed,Object? checkedR = freezed,Object? isCorrect = freezed,Object? checkedChunkCards = null,}) {
-  return _then(_self.copyWith(
+  return _then(ConnectGameEntity(
 flashcards: null == flashcards ? _self.flashcards : flashcards // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,chunk: null == chunk ? _self.chunk : chunk // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,chunkL: null == chunkL ? _self.chunkL : chunkL // ignore: cast_nullable_to_non_nullable
@@ -237,7 +243,7 @@ return $default(_that.flashcards,_that.chunk,_that.chunkL,_that.chunkR,_that.che
 
 
 class _ConnectGameEntity implements ConnectGameEntity {
-  const _ConnectGameEntity({required final  List<CardEntity> flashcards, required final  Set<CardEntity> chunk, required final  Set<CardEntity> chunkL, required final  Set<CardEntity> chunkR, this.checkedL = null, this.checkedR = null, this.isCorrect = null, final  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_chunkL = chunkL,_chunkR = chunkR,_checkedChunkCards = checkedChunkCards;
+  const _ConnectGameEntity({required  List<CardEntity> flashcards, required  Set<CardEntity> chunk, required  Set<CardEntity> chunkL, required  Set<CardEntity> chunkR, this.checkedL = null, this.checkedR = null, this.isCorrect = null,  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_chunkL = chunkL,_chunkR = chunkR,_checkedChunkCards = checkedChunkCards;
   
 
  final  List<CardEntity> _flashcards;
@@ -289,16 +295,18 @@ _$ConnectGameEntityCopyWith<_ConnectGameEntity> get copyWith => __$ConnectGameEn
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConnectGameEntity&&const DeepCollectionEquality().equals(other._flashcards, _flashcards)&&const DeepCollectionEquality().equals(other._chunk, _chunk)&&const DeepCollectionEquality().equals(other._chunkL, _chunkL)&&const DeepCollectionEquality().equals(other._chunkR, _chunkR)&&(identical(other.checkedL, checkedL) || other.checkedL == checkedL)&&(identical(other.checkedR, checkedR) || other.checkedR == checkedR)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other._checkedChunkCards, _checkedChunkCards));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConnectGameEntity&&const DeepCollectionEquality().equals(other.flashcards, _flashcards)&&const DeepCollectionEquality().equals(other.chunk, _chunk)&&const DeepCollectionEquality().equals(other.chunkL, _chunkL)&&const DeepCollectionEquality().equals(other.chunkR, _chunkR)&&(identical(other.checkedL, checkedL) || other.checkedL == checkedL)&&(identical(other.checkedR, checkedR) || other.checkedR == checkedR)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other.checkedChunkCards, _checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),const DeepCollectionEquality().hash(_chunkL),const DeepCollectionEquality().hash(_chunkR),checkedL,checkedR,isCorrect,const DeepCollectionEquality().hash(_checkedChunkCards));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),const DeepCollectionEquality().hash(_chunkL),const DeepCollectionEquality().hash(_chunkR),checkedL,checkedR,isCorrect,const DeepCollectionEquality().hash(_checkedChunkCards));
+}
 
 @override
 String toString() {
-  return 'ConnectGameEntity(flashcards: $flashcards, chunk: $chunk, chunkL: $chunkL, chunkR: $chunkR, checkedL: $checkedL, checkedR: $checkedR, isCorrect: $isCorrect, checkedChunkCards: $checkedChunkCards)';
+    return 'ConnectGameEntity(flashcards: $flashcards, chunk: $chunk, chunkL: $chunkL, chunkR: $chunkR, checkedL: $checkedL, checkedR: $checkedR, isCorrect: $isCorrect, checkedChunkCards: $checkedChunkCards)';
 }
 
 

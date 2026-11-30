@@ -20,7 +20,7 @@ final class DeckRepoImpl implements DeckRepo {
       await _deckDs.createDeck(DeckModel.fromEntity(entity));
       _talker.log('successfully created deck');
       return const Right(null);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home repo impl / DeckRepoImpl / createDeck',
         e,
@@ -47,7 +47,7 @@ final class DeckRepoImpl implements DeckRepo {
           .toList();
 
       return Right(deckEntitiesList);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home repo impl / DeckRepoImpl / fetchDecksById',
         e,
@@ -78,7 +78,7 @@ final class DeckRepoImpl implements DeckRepo {
       final model = await _deckDs.updateDeck(DeckModel.fromEntity(entity));
       _talker.log('successfully updated deck');
       return Right(model.toEntity());
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home repo impl / DeckRepoImpl / updateDeck',
         e,
@@ -94,7 +94,7 @@ final class DeckRepoImpl implements DeckRepo {
       await _deckDs.deleteDeck(DeckModel.fromEntity(entity));
       _talker.log('successfully deleted deck');
       return const Right(null);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home repo impl / DeckRepoImpl / deleteDeck',
         e,
@@ -110,7 +110,7 @@ final class DeckRepoImpl implements DeckRepo {
       await _deckDs.deleteDecks(ids.toList());
       _talker.log('successfully deleted decks');
       return const Right(null);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home repo impl / DeckRepoImpl / deleteDecks',
         e,
@@ -126,7 +126,7 @@ final class DeckRepoImpl implements DeckRepo {
       final model = await _deckDs.fetchDeckModelById(id);
       _talker.log('successfully fetch deck');
       return Right(model.toEntity());
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home repo impl / DeckRepoImpl / fetchDeckById',
         e,
@@ -147,7 +147,7 @@ final class DeckRepoImpl implements DeckRepo {
         DeckModel.fromEntity(toMove),
       );
       return const Right(null);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home repo impl / DeckRepoImpl / moveDecks',
         e,

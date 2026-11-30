@@ -12,13 +12,13 @@ part 'deck_move_notifier.g.dart';
 class DeckMoveNotifier extends _$DeckMoveNotifier {
   @override
   Future<DeckMoveEntity> build() async {
-    final user = await ref.watch(authNotifierProvider.future);
+    final user = await ref.watch(authProvider.future);
 
     if (user == null) throw const AuthNotSignedInFailure();
 
     final deckEntityList = await ref.read(fetchDecksUseCaseProvider)(null);
 
-    return deckEntityList.fold(
+    return await deckEntityList.fold(
       (failure) {
         throw failure;
       },

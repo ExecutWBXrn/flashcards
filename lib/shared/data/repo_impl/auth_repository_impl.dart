@@ -13,8 +13,8 @@ final class AuthRepositoryImpl implements AuthRepository {
 
   @override
   Future<Either<Failure, User?>> authWithGoogle() async {
-    return TaskEither<Failure, User?>.tryCatch(() async {
-      return _firebaseAuthDs.authWithGoogle();
+    return await TaskEither<Failure, User?>.tryCatch(() async {
+      return await _firebaseAuthDs.authWithGoogle();
     }, (error, stackTrace) {
       return const NetworkFailure('No internet connection');
     }).run();

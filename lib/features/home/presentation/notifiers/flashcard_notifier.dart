@@ -11,7 +11,7 @@ part 'flashcard_notifier.g.dart';
 class FlashcardNotifier extends _$FlashcardNotifier {
   @override
   Stream<List<CardEntity>> build(String deckId) async* {
-    final user = await ref.watch(authNotifierProvider.future);
+    final user = await ref.watch(authProvider.future);
 
     if (user == null) {
       yield [];

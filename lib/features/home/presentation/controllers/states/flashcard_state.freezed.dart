@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'flashcard_state.dart';
@@ -9,6 +9,7 @@ part of 'flashcard_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$FlashcardState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardState);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardState);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FlashcardState()';
+    return 'FlashcardState()';
 }
 
 
@@ -197,7 +198,7 @@ class FlashcardInitial implements FlashcardState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardInitial);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardInitial);
 }
 
 
@@ -206,7 +207,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FlashcardState.initial()';
+    return 'FlashcardState.initial()';
 }
 
 
@@ -234,16 +235,18 @@ $FlashcardLoadingCopyWith<FlashcardLoading> get copyWith => _$FlashcardLoadingCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardLoading&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardLoading&&(identical(other.message, message) || other.message == message));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message);
+int get hashCode {
+    return Object.hash(runtimeType,message);
+}
 
 @override
 String toString() {
-  return 'FlashcardState.loading(message: $message)';
+    return 'FlashcardState.loading(message: $message)';
 }
 
 
@@ -295,7 +298,7 @@ class FlashcardSuccess implements FlashcardState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardSuccess);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardSuccess);
 }
 
 
@@ -304,7 +307,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'FlashcardState.success()';
+    return 'FlashcardState.success()';
 }
 
 
@@ -333,16 +336,18 @@ $FlashcardErrorCopyWith<FlashcardError> get copyWith => _$FlashcardErrorCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardError&&const DeepCollectionEquality().equals(other.error, error)&&(identical(other.stackTrace, stackTrace) || other.stackTrace == stackTrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FlashcardError&&const DeepCollectionEquality().equals(other.error, error)&&(identical(other.stackTrace, stackTrace) || other.stackTrace == stackTrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(error),stackTrace);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(error),stackTrace);
+}
 
 @override
 String toString() {
-  return 'FlashcardState.error(error: $error, stackTrace: $stackTrace)';
+    return 'FlashcardState.error(error: $error, stackTrace: $stackTrace)';
 }
 
 

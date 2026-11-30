@@ -30,10 +30,10 @@ class FolderDialog extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final deckControllerNotifier = ref.read(
-      deckControllerNotifierProvider.notifier,
+      deckControllerProvider.notifier,
     );
 
-    final currentDeckNotifier = ref.read(currentDeckNotifierProvider.notifier);
+    final currentDeckNotifier = ref.read(currentDeckProvider.notifier);
 
     final formKey = useMemoized(GlobalKey<FormState>.new);
     final textName = useTextEditingController(text: deckEntity?.title);
@@ -139,7 +139,7 @@ class FlashcardDialog extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final flashcardNotifier = ref.read(
-      flashcardControllerNotifierProvider.notifier,
+      flashcardControllerProvider.notifier,
     );
 
     final isCardCreating = cardToUpdate == null;

@@ -42,17 +42,17 @@ final class ConnectGameNotifier extends _$ConnectGameNotifier {
   }
 
   /// Focusing left card.
-  void focusCardL(CardEntity card) {
+  Future<void> focusCardL(CardEntity card) async {
     state = state.copyWith(checkedL: card);
 
-    check();
+    await check();
   }
 
   /// Focusing right card.
-  void focusCardR(CardEntity card) {
+  Future<void> focusCardR(CardEntity card) async {
     state = state.copyWith(checkedR: card);
 
-    check();
+    await check();
   }
 
   /// Checks or left and right cards.
@@ -78,15 +78,15 @@ final class ConnectGameNotifier extends _$ConnectGameNotifier {
           : {...state.checkedChunkCards},
     );
 
-    _handleChunkCompletion();
+    await _handleChunkCompletion();
   }
 
-  void _handleChunkCompletion() {
+  Future<void> _handleChunkCompletion() async {
     final router = ref.read(routerProvider);
 
     if (state.checkedChunkCards.length == state.chunk.length) {
       if (game.gameMode == GameModeEnum.learning) {
-        router.pushReplacement('/game/guess', extra: [game.deck, game]);
+        await router.pushReplacement('/game/guess', extra: [game.deck, game]);
       } else {
         if (game.cycles <= game.currentCycle) {
           if (router.canPop()) {
@@ -95,13 +95,13 @@ final class ConnectGameNotifier extends _$ConnectGameNotifier {
         } else {
           ref
               .read(
-                gameNotifierProvider(
+                gameProvider(
                   deck,
                   gameEntity: gameDummy,
                   gameMode: gameMode,
                 ).notifier,
               )
-              .cycleUp();
+              .cycleUp(List.of(state.chunk));
         }
       }
     }

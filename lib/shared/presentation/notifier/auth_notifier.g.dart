@@ -6,23 +6,54 @@ part of 'auth_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Auth notifier.
+
+@ProviderFor(AuthNotifier)
+final authProvider = AuthNotifierProvider._();
+
+/// Auth notifier.
+final class AuthNotifierProvider
+    extends $StreamNotifierProvider<AuthNotifier, User?> {
+  /// Auth notifier.
+  AuthNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'authProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$authNotifierHash();
+
+  @$internal
+  @override
+  AuthNotifier create() => AuthNotifier();
+}
+
 String _$authNotifierHash() => r'c77501b2a4a5787e0b9d68e79069038fb23f5809';
 
 /// Auth notifier.
-///
-/// Copied from [AuthNotifier].
-@ProviderFor(AuthNotifier)
-final authNotifierProvider =
-    StreamNotifierProvider<AuthNotifier, User?>.internal(
-      AuthNotifier.new,
-      name: r'authNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$authNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$AuthNotifier = StreamNotifier<User?>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$AuthNotifier extends $StreamNotifier<User?> {
+  Stream<User?> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<User?>, User?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<User?>, User?>,
+              AsyncValue<User?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

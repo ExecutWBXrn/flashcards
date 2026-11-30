@@ -141,13 +141,13 @@ final class WriteGameNotifier extends _$WriteGameNotifier {
       } else {
         ref
             .read(
-              gameNotifierProvider(
+          gameProvider(
                 deck,
                 gameEntity: gameDummy,
                 gameMode: gameMode,
               ).notifier,
             )
-            .cycleUp();
+            .cycleUp(List.of(state.chunk));
       }
     }
   }

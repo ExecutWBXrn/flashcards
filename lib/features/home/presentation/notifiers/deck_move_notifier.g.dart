@@ -6,23 +6,54 @@ part of 'deck_move_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$deckMoveNotifierHash() => r'64edc3f757da954d45718d3275fc336bc8fc0854';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// [DeckMoveNotifier] notifies fetched decks.
+
+@ProviderFor(DeckMoveNotifier)
+final deckMoveProvider = DeckMoveNotifierProvider._();
 
 /// [DeckMoveNotifier] notifies fetched decks.
-///
-/// Copied from [DeckMoveNotifier].
-@ProviderFor(DeckMoveNotifier)
-final deckMoveNotifierProvider =
-    AutoDisposeAsyncNotifierProvider<DeckMoveNotifier, DeckMoveEntity>.internal(
-      DeckMoveNotifier.new,
-      name: r'deckMoveNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$deckMoveNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class DeckMoveNotifierProvider
+    extends $AsyncNotifierProvider<DeckMoveNotifier, DeckMoveEntity> {
+  /// [DeckMoveNotifier] notifies fetched decks.
+  DeckMoveNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deckMoveProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$DeckMoveNotifier = AutoDisposeAsyncNotifier<DeckMoveEntity>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$deckMoveNotifierHash();
+
+  @$internal
+  @override
+  DeckMoveNotifier create() => DeckMoveNotifier();
+}
+
+String _$deckMoveNotifierHash() => r'488b0253f56700159c319035d0740bac913cd52c';
+
+/// [DeckMoveNotifier] notifies fetched decks.
+
+abstract class _$DeckMoveNotifier extends $AsyncNotifier<DeckMoveEntity> {
+  FutureOr<DeckMoveEntity> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<DeckMoveEntity>, DeckMoveEntity>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<DeckMoveEntity>, DeckMoveEntity>,
+              AsyncValue<DeckMoveEntity>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

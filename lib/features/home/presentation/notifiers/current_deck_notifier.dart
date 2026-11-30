@@ -12,6 +12,7 @@ class CurrentDeckNotifier extends _$CurrentDeckNotifier {
   DeckEntity? build() => null;
 
   /// Set new deck state.
+  // ignore: use_setters_to_change_properties
   void changeDeck(DeckEntity deck) {
     state = deck;
   }

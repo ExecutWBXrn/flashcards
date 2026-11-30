@@ -18,6 +18,7 @@ abstract class DeckModel with _$DeckModel {
     @Default('') String description,
     String? parentId,
     @Default([]) List<String> parentIds,
+    @Default(0) int cardsCount,
   }) = _DeckModel;
 
   /// Convert to [DeckModel].
@@ -30,6 +31,7 @@ abstract class DeckModel with _$DeckModel {
     parentIds: entity.parentIds.toList(),
     updatedAt: entity.updatedAt,
     createdAt: entity.createdAt,
+    cardsCount: entity.cardsCount,
   );
 
   const DeckModel._();
@@ -48,5 +50,6 @@ abstract class DeckModel with _$DeckModel {
     userId: userId,
     updatedAt: updatedAt,
     createdAt: createdAt,
+    cardsCount: cardsCount,
   );
 }

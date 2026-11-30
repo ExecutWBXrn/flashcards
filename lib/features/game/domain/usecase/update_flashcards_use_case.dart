@@ -14,7 +14,7 @@ final class UpdateFlashcardsUseCase {
   Future<Either<Failure, List<CardEntity>>> call(Set<CardEntity> cards) async {
     final result = await _repository.updateCards(cards.toList());
 
-    return result.fold(
+    return await result.fold(
       (error) {
         return Left<Failure, List<CardEntity>>(error);
       },

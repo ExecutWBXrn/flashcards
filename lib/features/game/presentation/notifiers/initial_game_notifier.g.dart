@@ -6,180 +6,112 @@ part of 'initial_game_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$initialGameNotifierHash() =>
-    r'2283758a14a9d4afca8d628d955399c15699096c';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-abstract class _$InitialGameNotifier
-    extends BuildlessAutoDisposeNotifier<InitialGameEntity> {
-  late final GameEntity game;
-
-  InitialGameEntity build(GameEntity game);
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// Initial game notifier.
-///
-/// Copied from [InitialGameNotifier].
+
 @ProviderFor(InitialGameNotifier)
-const initialGameNotifierProvider = InitialGameNotifierFamily();
+final initialGameProvider = InitialGameNotifierFamily._();
 
 /// Initial game notifier.
-///
-/// Copied from [InitialGameNotifier].
-class InitialGameNotifierFamily extends Family<InitialGameEntity> {
+final class InitialGameNotifierProvider
+    extends $NotifierProvider<InitialGameNotifier, InitialGameEntity> {
   /// Initial game notifier.
-  ///
-  /// Copied from [InitialGameNotifier].
-  const InitialGameNotifierFamily();
+  InitialGameNotifierProvider._({
+    required InitialGameNotifierFamily super.from,
+    required GameEntity super.argument,
+  }) : super(
+         retry: null,
+         name: r'initialGameProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// Initial game notifier.
-  ///
-  /// Copied from [InitialGameNotifier].
-  InitialGameNotifierProvider call(GameEntity game) {
-    return InitialGameNotifierProvider(game);
+  @override
+  String debugGetCreateSourceHash() => _$initialGameNotifierHash();
+
+  @override
+  String toString() {
+    return r'initialGameProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  InitialGameNotifierProvider getProviderOverride(
-    covariant InitialGameNotifierProvider provider,
-  ) {
-    return call(provider.game);
-  }
+  InitialGameNotifier create() => InitialGameNotifier();
 
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'initialGameNotifierProvider';
-}
-
-/// Initial game notifier.
-///
-/// Copied from [InitialGameNotifier].
-class InitialGameNotifierProvider
-    extends
-        AutoDisposeNotifierProviderImpl<
-          InitialGameNotifier,
-          InitialGameEntity
-        > {
-  /// Initial game notifier.
-  ///
-  /// Copied from [InitialGameNotifier].
-  InitialGameNotifierProvider(GameEntity game)
-    : this._internal(
-        () => InitialGameNotifier()..game = game,
-        from: initialGameNotifierProvider,
-        name: r'initialGameNotifierProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$initialGameNotifierHash,
-        dependencies: InitialGameNotifierFamily._dependencies,
-        allTransitiveDependencies:
-            InitialGameNotifierFamily._allTransitiveDependencies,
-        game: game,
-      );
-
-  InitialGameNotifierProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.game,
-  }) : super.internal();
-
-  final GameEntity game;
-
-  @override
-  InitialGameEntity runNotifierBuild(covariant InitialGameNotifier notifier) {
-    return notifier.build(game);
-  }
-
-  @override
-  Override overrideWith(InitialGameNotifier Function() create) {
-    return ProviderOverride(
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(InitialGameEntity value) {
+    return $ProviderOverride(
       origin: this,
-      override: InitialGameNotifierProvider._internal(
-        () => create()..game = game,
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        game: game,
-      ),
+      providerOverride: $SyncValueProvider<InitialGameEntity>(value),
     );
   }
 
   @override
-  AutoDisposeNotifierProviderElement<InitialGameNotifier, InitialGameEntity>
-  createElement() {
-    return _InitialGameNotifierProviderElement(this);
-  }
-
-  @override
   bool operator ==(Object other) {
-    return other is InitialGameNotifierProvider && other.game == game;
+    return other is InitialGameNotifierProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, game.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin InitialGameNotifierRef
-    on AutoDisposeNotifierProviderRef<InitialGameEntity> {
-  /// The parameter `game` of this provider.
-  GameEntity get game;
-}
+String _$initialGameNotifierHash() =>
+    r'2283758a14a9d4afca8d628d955399c15699096c';
 
-class _InitialGameNotifierProviderElement
-    extends
-        AutoDisposeNotifierProviderElement<
+/// Initial game notifier.
+
+final class InitialGameNotifierFamily extends $Family
+    with
+        $ClassFamilyOverride<
           InitialGameNotifier,
-          InitialGameEntity
-        >
-    with InitialGameNotifierRef {
-  _InitialGameNotifierProviderElement(super.provider);
+          InitialGameEntity,
+          InitialGameEntity,
+          InitialGameEntity,
+          GameEntity
+        > {
+  InitialGameNotifierFamily._()
+    : super(
+        retry: null,
+        name: r'initialGameProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Initial game notifier.
+
+  InitialGameNotifierProvider call(GameEntity game) =>
+      InitialGameNotifierProvider._(argument: game, from: this);
 
   @override
-  GameEntity get game => (origin as InitialGameNotifierProvider).game;
+  String toString() => r'initialGameProvider';
 }
 
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+/// Initial game notifier.
+
+abstract class _$InitialGameNotifier extends $Notifier<InitialGameEntity> {
+  late final _$args = ref.$arg as GameEntity;
+  GameEntity get game => _$args;
+
+  InitialGameEntity build(GameEntity game);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<InitialGameEntity, InitialGameEntity>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<InitialGameEntity, InitialGameEntity>,
+              InitialGameEntity,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}

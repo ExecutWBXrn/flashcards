@@ -99,16 +99,16 @@ final class GuessGameNotifier extends _$GuessGameNotifier {
       state = newState;
     } else {
       state = newState;
-      _handleChunkCompletion();
+      await _handleChunkCompletion();
     }
   }
 
-  void _handleChunkCompletion() {
+  Future<void> _handleChunkCompletion() async {
     final router = ref.read(routerProvider);
 
     if (state.checkedChunkCards.length >= state.chunk.length) {
       if (game.gameMode == GameModeEnum.learning) {
-        router.pushReplacement('/game/recall', extra: [game.deck, game]);
+        await router.pushReplacement('/game/recall', extra: [game.deck, game]);
       } else {
         if (game.cycles <= game.currentCycle) {
           if (router.canPop()) {
@@ -117,13 +117,13 @@ final class GuessGameNotifier extends _$GuessGameNotifier {
         } else {
           ref
               .read(
-                gameNotifierProvider(
+            gameProvider(
                   deck,
                   gameEntity: gameDummy,
                   gameMode: gameMode,
                 ).notifier,
               )
-              .cycleUp();
+              .cycleUp(List.of(state.chunk));
         }
       }
     }

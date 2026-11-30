@@ -13,7 +13,7 @@ final class UpdateFlashcardUseCase {
 
   /// Call method.
   Future<Either<Failure, void>> call(CardEntity entity) async {
-    return _repository.updateFlashcard(entity);
+    return await _repository.updateFlashcard(entity);
   }
 
 }

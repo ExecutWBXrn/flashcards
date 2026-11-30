@@ -14,7 +14,7 @@ final class FetchDecksUseCase {
 
   /// Call method.
   Future<Either<Failure, List<DeckEntity>>> call(String? parentId) async {
-    return _repository.fetchDecksById(parentId);
+    return await _repository.fetchDecksById(parentId);
   }
 
 }

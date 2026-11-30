@@ -3,7 +3,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flashcards/shared/presentation/notifier/auth_notifier.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'firebase_providers.g.dart';
@@ -26,7 +25,7 @@ Listenable authListenable(Ref ref) {
 
   final notifier = ValueNotifier<int>(0);
 
-  ref..listen(authNotifierProvider, (_, __) {
+  ref..listen(authProvider, (_, _) {
     notifier.value++;
   })..onDispose(notifier.dispose);
 

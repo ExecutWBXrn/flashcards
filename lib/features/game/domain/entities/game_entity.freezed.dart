@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'game_entity.dart';
@@ -9,6 +9,7 @@ part of 'game_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,12 +26,16 @@ $GameEntityCopyWith<GameEntity> get copyWith => _$GameEntityCopyWithImpl<GameEnt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameEntity&&(identical(other.deck, deck) || other.deck == deck)&&const DeepCollectionEquality().equals(other.flashcards, flashcards)&&(identical(other.cycles, cycles) || other.cycles == cycles)&&(identical(other.gameMode, gameMode) || other.gameMode == gameMode)&&(identical(other.currentCycle, currentCycle) || other.currentCycle == currentCycle));
+  final _this = this as GameEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameEntity&&(identical(other.deck, _this.deck) || other.deck == _this.deck)&&const DeepCollectionEquality().equals(other.flashcards, _this.flashcards)&&(identical(other.cycles, _this.cycles) || other.cycles == _this.cycles)&&(identical(other.gameMode, _this.gameMode) || other.gameMode == _this.gameMode)&&(identical(other.currentCycle, _this.currentCycle) || other.currentCycle == _this.currentCycle));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,deck,const DeepCollectionEquality().hash(flashcards),cycles,gameMode,currentCycle);
+int get hashCode {
+  final _this = this as GameEntity;
+  return Object.hash(runtimeType,_this.deck,const DeepCollectionEquality().hash(_this.flashcards),_this.cycles,_this.gameMode,_this.currentCycle);
+}
 
 
 
@@ -59,7 +64,7 @@ class _$GameEntityCopyWithImpl<$Res>
 /// Create a copy of GameEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? deck = null,Object? flashcards = null,Object? cycles = null,Object? gameMode = null,Object? currentCycle = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameEntity(
 deck: null == deck ? _self.deck : deck // ignore: cast_nullable_to_non_nullable
 as DeckEntity,flashcards: null == flashcards ? _self.flashcards : flashcards // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,cycles: null == cycles ? _self.cycles : cycles // ignore: cast_nullable_to_non_nullable
@@ -215,7 +220,7 @@ return $default(_that.deck,_that.flashcards,_that.cycles,_that.gameMode,_that.cu
 
 
 class _GameEntity extends GameEntity {
-  const _GameEntity({required this.deck, required final  Set<CardEntity> flashcards, required this.cycles, required this.gameMode, this.currentCycle = 0}): _flashcards = flashcards,super._();
+  const _GameEntity({required this.deck, required  Set<CardEntity> flashcards, required this.cycles, required this.gameMode, this.currentCycle = 0}): _flashcards = flashcards,super._();
   
 
 @override final  DeckEntity deck;
@@ -240,12 +245,14 @@ _$GameEntityCopyWith<_GameEntity> get copyWith => __$GameEntityCopyWithImpl<_Gam
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameEntity&&(identical(other.deck, deck) || other.deck == deck)&&const DeepCollectionEquality().equals(other._flashcards, _flashcards)&&(identical(other.cycles, cycles) || other.cycles == cycles)&&(identical(other.gameMode, gameMode) || other.gameMode == gameMode)&&(identical(other.currentCycle, currentCycle) || other.currentCycle == currentCycle));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameEntity&&(identical(other.deck, deck) || other.deck == deck)&&const DeepCollectionEquality().equals(other.flashcards, _flashcards)&&(identical(other.cycles, cycles) || other.cycles == cycles)&&(identical(other.gameMode, gameMode) || other.gameMode == gameMode)&&(identical(other.currentCycle, currentCycle) || other.currentCycle == currentCycle));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,deck,const DeepCollectionEquality().hash(_flashcards),cycles,gameMode,currentCycle);
+int get hashCode {
+    return Object.hash(runtimeType,deck,const DeepCollectionEquality().hash(_flashcards),cycles,gameMode,currentCycle);
+}
 
 
 

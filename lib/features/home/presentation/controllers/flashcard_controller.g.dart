@@ -6,27 +6,63 @@ part of 'flashcard_controller.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$flashcardControllerNotifierHash() =>
-    r'8c1c7bba3c1c84428deed96d1fe24bed79521114';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Controller that defines states of CUD flashcard operations.
+
+@ProviderFor(FlashcardControllerNotifier)
+final flashcardControllerProvider = FlashcardControllerNotifierProvider._();
 
 /// Controller that defines states of CUD flashcard operations.
-///
-/// Copied from [FlashcardControllerNotifier].
-@ProviderFor(FlashcardControllerNotifier)
-final flashcardControllerNotifierProvider =
-    AutoDisposeNotifierProvider<
-      FlashcardControllerNotifier,
-      FlashcardState
-    >.internal(
-      FlashcardControllerNotifier.new,
-      name: r'flashcardControllerNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$flashcardControllerNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class FlashcardControllerNotifierProvider
+    extends $NotifierProvider<FlashcardControllerNotifier, FlashcardState> {
+  /// Controller that defines states of CUD flashcard operations.
+  FlashcardControllerNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'flashcardControllerProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$FlashcardControllerNotifier = AutoDisposeNotifier<FlashcardState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$flashcardControllerNotifierHash();
+
+  @$internal
+  @override
+  FlashcardControllerNotifier create() => FlashcardControllerNotifier();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(FlashcardState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<FlashcardState>(value),
+    );
+  }
+}
+
+String _$flashcardControllerNotifierHash() =>
+    r'402795e324578823a81ff2040e8ea169e06f14c5';
+
+/// Controller that defines states of CUD flashcard operations.
+
+abstract class _$FlashcardControllerNotifier extends $Notifier<FlashcardState> {
+  FlashcardState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<FlashcardState, FlashcardState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<FlashcardState, FlashcardState>,
+              FlashcardState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

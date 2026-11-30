@@ -6,68 +6,159 @@ part of 'use_case_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// [SilentSignInWithGoogleUseCase] provider.
+
+@ProviderFor(silentSignInWithGoogleUseCase)
+final silentSignInWithGoogleUseCaseProvider =
+    SilentSignInWithGoogleUseCaseProvider._();
+
+/// [SilentSignInWithGoogleUseCase] provider.
+
+final class SilentSignInWithGoogleUseCaseProvider
+    extends
+        $FunctionalProvider<
+          SilentSignInWithGoogleUseCase,
+          SilentSignInWithGoogleUseCase,
+          SilentSignInWithGoogleUseCase
+        >
+    with $Provider<SilentSignInWithGoogleUseCase> {
+  /// [SilentSignInWithGoogleUseCase] provider.
+  SilentSignInWithGoogleUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'silentSignInWithGoogleUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$silentSignInWithGoogleUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<SilentSignInWithGoogleUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  SilentSignInWithGoogleUseCase create(Ref ref) {
+    return silentSignInWithGoogleUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SilentSignInWithGoogleUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SilentSignInWithGoogleUseCase>(
+        value,
+      ),
+    );
+  }
+}
+
 String _$silentSignInWithGoogleUseCaseHash() =>
     r'c0e3d348739804cd8d01161a1966c7062fc7b28b';
 
-/// [SilentSignInWithGoogleUseCase] provider.
-///
-/// Copied from [silentSignInWithGoogleUseCase].
-@ProviderFor(silentSignInWithGoogleUseCase)
-final silentSignInWithGoogleUseCaseProvider =
-    AutoDisposeProvider<SilentSignInWithGoogleUseCase>.internal(
-      silentSignInWithGoogleUseCase,
-      name: r'silentSignInWithGoogleUseCaseProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$silentSignInWithGoogleUseCaseHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+/// [SignOutUseCase] provider.
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef SilentSignInWithGoogleUseCaseRef =
-    AutoDisposeProviderRef<SilentSignInWithGoogleUseCase>;
-String _$signOutUseCaseHash() => r'80a9fcfde9bd8dc17fc5c14d476c8649850513e3';
+@ProviderFor(signOutUseCase)
+final signOutUseCaseProvider = SignOutUseCaseProvider._();
 
 /// [SignOutUseCase] provider.
-///
-/// Copied from [signOutUseCase].
-@ProviderFor(signOutUseCase)
-final signOutUseCaseProvider = AutoDisposeProvider<SignOutUseCase>.internal(
-  signOutUseCase,
-  name: r'signOutUseCaseProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$signOutUseCaseHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef SignOutUseCaseRef = AutoDisposeProviderRef<SignOutUseCase>;
-String _$authWithGoogleUseCaseHash() =>
-    r'23c9c46178afefcd2ea7d37e8c76e6e45ab51398';
+final class SignOutUseCaseProvider
+    extends $FunctionalProvider<SignOutUseCase, SignOutUseCase, SignOutUseCase>
+    with $Provider<SignOutUseCase> {
+  /// [SignOutUseCase] provider.
+  SignOutUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'signOutUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$signOutUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<SignOutUseCase> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SignOutUseCase create(Ref ref) {
+    return signOutUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SignOutUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SignOutUseCase>(value),
+    );
+  }
+}
+
+String _$signOutUseCaseHash() => r'80a9fcfde9bd8dc17fc5c14d476c8649850513e3';
 
 /// [AuthWithGoogleUseCase] provider.
-///
-/// Copied from [authWithGoogleUseCase].
-@ProviderFor(authWithGoogleUseCase)
-final authWithGoogleUseCaseProvider =
-    AutoDisposeProvider<AuthWithGoogleUseCase>.internal(
-      authWithGoogleUseCase,
-      name: r'authWithGoogleUseCaseProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$authWithGoogleUseCaseHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef AuthWithGoogleUseCaseRef =
-    AutoDisposeProviderRef<AuthWithGoogleUseCase>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+@ProviderFor(authWithGoogleUseCase)
+final authWithGoogleUseCaseProvider = AuthWithGoogleUseCaseProvider._();
+
+/// [AuthWithGoogleUseCase] provider.
+
+final class AuthWithGoogleUseCaseProvider
+    extends
+        $FunctionalProvider<
+          AuthWithGoogleUseCase,
+          AuthWithGoogleUseCase,
+          AuthWithGoogleUseCase
+        >
+    with $Provider<AuthWithGoogleUseCase> {
+  /// [AuthWithGoogleUseCase] provider.
+  AuthWithGoogleUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'authWithGoogleUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$authWithGoogleUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<AuthWithGoogleUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AuthWithGoogleUseCase create(Ref ref) {
+    return authWithGoogleUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AuthWithGoogleUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AuthWithGoogleUseCase>(value),
+    );
+  }
+}
+
+String _$authWithGoogleUseCaseHash() =>
+    r'23c9c46178afefcd2ea7d37e8c76e6e45ab51398';

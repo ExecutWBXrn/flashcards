@@ -80,8 +80,9 @@ final class DeckDsImpl implements DeckDs {
       _talker.log('Fetching models of user with parentId: $parentId');
 
       final userId = _user?.uid;
-
-      if (userId == null) throw Exception('user-not-logged');
+      if (userId == null) {
+        throw Exception('user-not-logged');
+      }
 
       var query = _firestore
           .collection('decks')
@@ -93,13 +94,46 @@ final class DeckDsImpl implements DeckDs {
         query = query.where('parentId', isEqualTo: parentId);
       }
 
-      return query
-          .snapshots()
-          .map((snap) => snap.docs.map((query) => query.data()).toList())
-          .map((list) => list.map(DeckModel.fromJson).toList())
-          .handleError((e) {
-            throw Exception('Error in Firestore deck stream');
+      return query.snapshots().asyncMap((snap) async {
+        final decks = snap.docs.map((doc) {
+          final data = doc.data();
+          return DeckModel.fromJson(<String, dynamic>{
+            ...data,
+            'id': (data['id'] as String?)?.isNotEmpty == true
+                ? data['id']
+                : doc.id,
           });
+        }).toList();
+
+        return await Future.wait(
+          decks.map((deck) async {
+            try {
+              final countSnap = await _firestore
+                  .collection('flashcards')
+                  .where('userId', isEqualTo: userId)
+                  .where('parentIds', arrayContains: deck.id)
+                  .count()
+                  .get();
+
+              return deck.copyWith(cardsCount: countSnap.count ?? 0);
+            } on Exception catch (e, st) {
+              _talker.warning(
+                'Failed to count flashcards for deck ${deck.id}: $e',
+                e,
+                st,
+              );
+              return deck;
+            }
+          }),
+        );
+      }).handleError((Object error, StackTrace stackTrace) {
+        _talker.error(
+          'Error in home ds / DeckDsImpl / fetchDeckModelsByIdStream',
+          error,
+          stackTrace,
+        );
+        throw Exception('Error in Firestore deck stream: $error');
+      });
     } catch (e, st) {
       _talker.error(
         'Error in home ds / DeckDsImpl / fetchDeckModelsByIdStream',

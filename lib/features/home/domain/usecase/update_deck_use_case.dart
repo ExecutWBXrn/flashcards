@@ -20,6 +20,6 @@ final class UpdateDeckUseCase {
 
     if (userId == null) return const Left(AuthNotSignedInFailure());
 
-    return _repository.updateDeck(entity);
+    return await _repository.updateDeck(entity);
   }
 }

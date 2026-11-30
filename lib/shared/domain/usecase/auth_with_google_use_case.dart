@@ -12,6 +12,6 @@ final class AuthWithGoogleUseCase {
 
   /// Call use case
   Future<Either<Failure, User?>> call() async {
-    return _repository.authWithGoogle();
+    return await _repository.authWithGoogle();
   }
 }

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'write_game_entity.dart';
@@ -9,6 +9,7 @@ part of 'write_game_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $WriteGameEntityCopyWith<WriteGameEntity> get copyWith => _$WriteGameEntityCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WriteGameEntity&&const DeepCollectionEquality().equals(other.flashcards, flashcards)&&const DeepCollectionEquality().equals(other.chunk, chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isMistake, isMistake) || other.isMistake == isMistake)&&(identical(other.isChecked, isChecked) || other.isChecked == isChecked)&&(identical(other.isTryAgain, isTryAgain) || other.isTryAgain == isTryAgain)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other.checkedChunkCards, checkedChunkCards));
+  final _this = this as WriteGameEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WriteGameEntity&&const DeepCollectionEquality().equals(other.flashcards, _this.flashcards)&&const DeepCollectionEquality().equals(other.chunk, _this.chunk)&&(identical(other.card, _this.card) || other.card == _this.card)&&(identical(other.isMistake, _this.isMistake) || other.isMistake == _this.isMistake)&&(identical(other.isChecked, _this.isChecked) || other.isChecked == _this.isChecked)&&(identical(other.isTryAgain, _this.isTryAgain) || other.isTryAgain == _this.isTryAgain)&&(identical(other.chunkIndex, _this.chunkIndex) || other.chunkIndex == _this.chunkIndex)&&const DeepCollectionEquality().equals(other.checkedChunkCards, _this.checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(flashcards),const DeepCollectionEquality().hash(chunk),card,isMistake,isChecked,isTryAgain,chunkIndex,const DeepCollectionEquality().hash(checkedChunkCards));
+int get hashCode {
+  final _this = this as WriteGameEntity;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.flashcards),const DeepCollectionEquality().hash(_this.chunk),_this.card,_this.isMistake,_this.isChecked,_this.isTryAgain,_this.chunkIndex,const DeepCollectionEquality().hash(_this.checkedChunkCards));
+}
 
 @override
 String toString() {
-  return 'WriteGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isMistake: $isMistake, isChecked: $isChecked, isTryAgain: $isTryAgain, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
+  final _this = this as WriteGameEntity;
+  return 'WriteGameEntity(flashcards: ${_this.flashcards}, chunk: ${_this.chunk}, card: ${_this.card}, isMistake: ${_this.isMistake}, isChecked: ${_this.isChecked}, isTryAgain: ${_this.isTryAgain}, chunkIndex: ${_this.chunkIndex}, checkedChunkCards: ${_this.checkedChunkCards})';
 }
 
 
@@ -63,7 +69,7 @@ class _$WriteGameEntityCopyWithImpl<$Res>
 /// Create a copy of WriteGameEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? isMistake = null,Object? isChecked = null,Object? isTryAgain = null,Object? chunkIndex = null,Object? checkedChunkCards = null,}) {
-  return _then(_self.copyWith(
+  return _then(WriteGameEntity(
 flashcards: null == flashcards ? _self.flashcards : flashcards // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,chunk: null == chunk ? _self.chunk : chunk // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,card: null == card ? _self.card : card // ignore: cast_nullable_to_non_nullable
@@ -222,7 +228,7 @@ return $default(_that.flashcards,_that.chunk,_that.card,_that.isMistake,_that.is
 
 
 class _WriteGameEntity implements WriteGameEntity {
-  const _WriteGameEntity({required final  List<CardEntity> flashcards, required final  Set<CardEntity> chunk, required this.card, this.isMistake = false, this.isChecked = false, this.isTryAgain = false, this.chunkIndex = 0, final  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_checkedChunkCards = checkedChunkCards;
+  const _WriteGameEntity({required  List<CardEntity> flashcards, required  Set<CardEntity> chunk, required this.card, this.isMistake = false, this.isChecked = false, this.isTryAgain = false, this.chunkIndex = 0,  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_checkedChunkCards = checkedChunkCards;
   
 
  final  List<CardEntity> _flashcards;
@@ -262,16 +268,18 @@ _$WriteGameEntityCopyWith<_WriteGameEntity> get copyWith => __$WriteGameEntityCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WriteGameEntity&&const DeepCollectionEquality().equals(other._flashcards, _flashcards)&&const DeepCollectionEquality().equals(other._chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isMistake, isMistake) || other.isMistake == isMistake)&&(identical(other.isChecked, isChecked) || other.isChecked == isChecked)&&(identical(other.isTryAgain, isTryAgain) || other.isTryAgain == isTryAgain)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other._checkedChunkCards, _checkedChunkCards));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WriteGameEntity&&const DeepCollectionEquality().equals(other.flashcards, _flashcards)&&const DeepCollectionEquality().equals(other.chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isMistake, isMistake) || other.isMistake == isMistake)&&(identical(other.isChecked, isChecked) || other.isChecked == isChecked)&&(identical(other.isTryAgain, isTryAgain) || other.isTryAgain == isTryAgain)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other.checkedChunkCards, _checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,isMistake,isChecked,isTryAgain,chunkIndex,const DeepCollectionEquality().hash(_checkedChunkCards));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,isMistake,isChecked,isTryAgain,chunkIndex,const DeepCollectionEquality().hash(_checkedChunkCards));
+}
 
 @override
 String toString() {
-  return 'WriteGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isMistake: $isMistake, isChecked: $isChecked, isTryAgain: $isTryAgain, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
+    return 'WriteGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isMistake: $isMistake, isChecked: $isChecked, isTryAgain: $isTryAgain, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
 }
 
 

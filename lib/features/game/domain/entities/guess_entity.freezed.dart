@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'guess_entity.dart';
@@ -9,6 +9,7 @@ part of 'guess_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,12 +26,16 @@ $GuessEntityCopyWith<GuessEntity> get copyWith => _$GuessEntityCopyWithImpl<Gues
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuessEntity&&const DeepCollectionEquality().equals(other.flashcards, flashcards)&&const DeepCollectionEquality().equals(other.chunk, chunk)&&(identical(other.card, card) || other.card == card)&&const DeepCollectionEquality().equals(other.shuffledChunk, shuffledChunk)&&(identical(other.checkedCard, checkedCard) || other.checkedCard == checkedCard)&&(identical(other.incorrectCard, incorrectCard) || other.incorrectCard == incorrectCard)&&(identical(other.cardNumber, cardNumber) || other.cardNumber == cardNumber)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other.checkedChunkCards, checkedChunkCards));
+  final _this = this as GuessEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GuessEntity&&const DeepCollectionEquality().equals(other.flashcards, _this.flashcards)&&const DeepCollectionEquality().equals(other.chunk, _this.chunk)&&(identical(other.card, _this.card) || other.card == _this.card)&&const DeepCollectionEquality().equals(other.shuffledChunk, _this.shuffledChunk)&&(identical(other.checkedCard, _this.checkedCard) || other.checkedCard == _this.checkedCard)&&(identical(other.incorrectCard, _this.incorrectCard) || other.incorrectCard == _this.incorrectCard)&&(identical(other.cardNumber, _this.cardNumber) || other.cardNumber == _this.cardNumber)&&(identical(other.isCorrect, _this.isCorrect) || other.isCorrect == _this.isCorrect)&&const DeepCollectionEquality().equals(other.checkedChunkCards, _this.checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(flashcards),const DeepCollectionEquality().hash(chunk),card,const DeepCollectionEquality().hash(shuffledChunk),checkedCard,incorrectCard,cardNumber,isCorrect,const DeepCollectionEquality().hash(checkedChunkCards));
+int get hashCode {
+  final _this = this as GuessEntity;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.flashcards),const DeepCollectionEquality().hash(_this.chunk),_this.card,const DeepCollectionEquality().hash(_this.shuffledChunk),_this.checkedCard,_this.incorrectCard,_this.cardNumber,_this.isCorrect,const DeepCollectionEquality().hash(_this.checkedChunkCards));
+}
 
 
 
@@ -59,7 +64,7 @@ class _$GuessEntityCopyWithImpl<$Res>
 /// Create a copy of GuessEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? shuffledChunk = null,Object? checkedCard = freezed,Object? incorrectCard = freezed,Object? cardNumber = null,Object? isCorrect = freezed,Object? checkedChunkCards = null,}) {
-  return _then(_self.copyWith(
+  return _then(GuessEntity(
 flashcards: null == flashcards ? _self.flashcards : flashcards // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,chunk: null == chunk ? _self.chunk : chunk // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,card: null == card ? _self.card : card // ignore: cast_nullable_to_non_nullable
@@ -243,7 +248,7 @@ return $default(_that.flashcards,_that.chunk,_that.card,_that.shuffledChunk,_tha
 
 
 class _GuessEntity extends GuessEntity {
-  const _GuessEntity({required final  List<CardEntity> flashcards, required final  Set<CardEntity> chunk, required this.card, required final  List<CardEntity> shuffledChunk, this.checkedCard = null, this.incorrectCard = null, this.cardNumber = 0, this.isCorrect = null, final  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_shuffledChunk = shuffledChunk,_checkedChunkCards = checkedChunkCards,super._();
+  const _GuessEntity({required  List<CardEntity> flashcards, required  Set<CardEntity> chunk, required this.card, required  List<CardEntity> shuffledChunk, this.checkedCard = null, this.incorrectCard = null, this.cardNumber = 0, this.isCorrect = null,  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_shuffledChunk = shuffledChunk,_checkedChunkCards = checkedChunkCards,super._();
   
 
  final  List<CardEntity> _flashcards;
@@ -290,12 +295,14 @@ _$GuessEntityCopyWith<_GuessEntity> get copyWith => __$GuessEntityCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuessEntity&&const DeepCollectionEquality().equals(other._flashcards, _flashcards)&&const DeepCollectionEquality().equals(other._chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&const DeepCollectionEquality().equals(other._shuffledChunk, _shuffledChunk)&&(identical(other.checkedCard, checkedCard) || other.checkedCard == checkedCard)&&(identical(other.incorrectCard, incorrectCard) || other.incorrectCard == incorrectCard)&&(identical(other.cardNumber, cardNumber) || other.cardNumber == cardNumber)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other._checkedChunkCards, _checkedChunkCards));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GuessEntity&&const DeepCollectionEquality().equals(other.flashcards, _flashcards)&&const DeepCollectionEquality().equals(other.chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&const DeepCollectionEquality().equals(other.shuffledChunk, _shuffledChunk)&&(identical(other.checkedCard, checkedCard) || other.checkedCard == checkedCard)&&(identical(other.incorrectCard, incorrectCard) || other.incorrectCard == incorrectCard)&&(identical(other.cardNumber, cardNumber) || other.cardNumber == cardNumber)&&(identical(other.isCorrect, isCorrect) || other.isCorrect == isCorrect)&&const DeepCollectionEquality().equals(other.checkedChunkCards, _checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,const DeepCollectionEquality().hash(_shuffledChunk),checkedCard,incorrectCard,cardNumber,isCorrect,const DeepCollectionEquality().hash(_checkedChunkCards));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,const DeepCollectionEquality().hash(_shuffledChunk),checkedCard,incorrectCard,cardNumber,isCorrect,const DeepCollectionEquality().hash(_checkedChunkCards));
+}
 
 
 

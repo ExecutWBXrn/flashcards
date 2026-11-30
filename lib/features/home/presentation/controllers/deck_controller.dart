@@ -45,7 +45,7 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
       newParentIds,
     );
 
-    return result.fold(
+    return await result.fold(
       (failure) {
         _setError(failure, StackTrace.current);
         return null;
@@ -63,7 +63,7 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
 
     final result = await ref.read(updateDeckUseCaseProvider)(entity);
 
-    return result.fold(
+    return await result.fold(
       (failure) {
         _setError(failure, StackTrace.current);
         return null;
@@ -81,7 +81,7 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
 
     final result = await ref.read(deleteDeckUseCaseProvider)(entity);
 
-    return result.fold(
+    return await result.fold(
       (failure) {
         _setError(failure, StackTrace.current);
         return null;
@@ -101,7 +101,7 @@ final class DeckControllerNotifier extends _$DeckControllerNotifier {
 
     final result = await ref.read(deleteDecksUseCaseProvider)(ids);
 
-    return result.fold(
+    return await result.fold(
       (failure) {
         _setError(failure, StackTrace.current);
       },

@@ -26,7 +26,7 @@ class GameRepoImpl implements GameRepo {
       );
       final cardEntities = cardModels.map((model) => model.toEntity()).toList();
       return Right(cardEntities);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in game repo impl / GameRepoImpl / fetchFlashcards',
         e,
@@ -46,7 +46,7 @@ class GameRepoImpl implements GameRepo {
       );
       final cardEntities = cardModels.map((model) => model.toEntity()).toList();
       return Right(cardEntities);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in game repo impl / GameRepoImpl / fetchFlashcardsLearn',
         e,
@@ -66,7 +66,7 @@ class GameRepoImpl implements GameRepo {
       );
       final cardEntities = cardModels.map((model) => model.toEntity()).toList();
       return Right(cardEntities);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in game repo impl / GameRepoImpl / fetchFlashcardsProblematic',
         e,
@@ -86,7 +86,7 @@ class GameRepoImpl implements GameRepo {
       );
       final cardEntities = cardModels.map((model) => model.toEntity()).toList();
       return Right(cardEntities);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in game repo impl / GameRepoImpl / fetchFlashcardsRepeat',
         e,
@@ -106,7 +106,7 @@ class GameRepoImpl implements GameRepo {
       );
       final cardEntities = cardModels.map((model) => model.toEntity()).toList();
       return Right(cardEntities);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in game repo impl / GameRepoImpl / fetchFlashcardsStudied',
         e,
@@ -121,7 +121,7 @@ class GameRepoImpl implements GameRepo {
     try {
       final updatedCard = await _gameDs.updateCard(CardModel.fromEntity(card));
       return Right(updatedCard.toEntity());
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in game repo impl / GameRepoImpl / fetchFlashcardsStudied',
         e,
@@ -145,7 +145,7 @@ class GameRepoImpl implements GameRepo {
           .toList();
 
       return Right(updatedCards);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in game repo impl / GameRepoImpl / fetchFlashcardsStudied',
         e,

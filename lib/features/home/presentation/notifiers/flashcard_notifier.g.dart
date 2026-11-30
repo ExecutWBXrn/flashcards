@@ -6,181 +6,104 @@ part of 'flashcard_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$flashcardNotifierHash() => r'5853ae02f85007b37d48c733f862eedc55b53e5a';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-abstract class _$FlashcardNotifier
-    extends BuildlessAutoDisposeStreamNotifier<List<CardEntity>> {
-  late final String deckId;
-
-  Stream<List<CardEntity>> build(String deckId);
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// Flash card notifier.
-///
-/// Copied from [FlashcardNotifier].
+
 @ProviderFor(FlashcardNotifier)
-const flashcardNotifierProvider = FlashcardNotifierFamily();
+final flashcardProvider = FlashcardNotifierFamily._();
 
 /// Flash card notifier.
-///
-/// Copied from [FlashcardNotifier].
-class FlashcardNotifierFamily extends Family<AsyncValue<List<CardEntity>>> {
+final class FlashcardNotifierProvider
+    extends $StreamNotifierProvider<FlashcardNotifier, List<CardEntity>> {
   /// Flash card notifier.
-  ///
-  /// Copied from [FlashcardNotifier].
-  const FlashcardNotifierFamily();
+  FlashcardNotifierProvider._({
+    required FlashcardNotifierFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'flashcardProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// Flash card notifier.
-  ///
-  /// Copied from [FlashcardNotifier].
-  FlashcardNotifierProvider call(String deckId) {
-    return FlashcardNotifierProvider(deckId);
+  @override
+  String debugGetCreateSourceHash() => _$flashcardNotifierHash();
+
+  @override
+  String toString() {
+    return r'flashcardProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  FlashcardNotifierProvider getProviderOverride(
-    covariant FlashcardNotifierProvider provider,
-  ) {
-    return call(provider.deckId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'flashcardNotifierProvider';
-}
-
-/// Flash card notifier.
-///
-/// Copied from [FlashcardNotifier].
-class FlashcardNotifierProvider
-    extends
-        AutoDisposeStreamNotifierProviderImpl<
-          FlashcardNotifier,
-          List<CardEntity>
-        > {
-  /// Flash card notifier.
-  ///
-  /// Copied from [FlashcardNotifier].
-  FlashcardNotifierProvider(String deckId)
-    : this._internal(
-        () => FlashcardNotifier()..deckId = deckId,
-        from: flashcardNotifierProvider,
-        name: r'flashcardNotifierProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$flashcardNotifierHash,
-        dependencies: FlashcardNotifierFamily._dependencies,
-        allTransitiveDependencies:
-            FlashcardNotifierFamily._allTransitiveDependencies,
-        deckId: deckId,
-      );
-
-  FlashcardNotifierProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.deckId,
-  }) : super.internal();
-
-  final String deckId;
-
-  @override
-  Stream<List<CardEntity>> runNotifierBuild(
-    covariant FlashcardNotifier notifier,
-  ) {
-    return notifier.build(deckId);
-  }
-
-  @override
-  Override overrideWith(FlashcardNotifier Function() create) {
-    return ProviderOverride(
-      origin: this,
-      override: FlashcardNotifierProvider._internal(
-        () => create()..deckId = deckId,
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        deckId: deckId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeStreamNotifierProviderElement<FlashcardNotifier, List<CardEntity>>
-  createElement() {
-    return _FlashcardNotifierProviderElement(this);
-  }
+  FlashcardNotifier create() => FlashcardNotifier();
 
   @override
   bool operator ==(Object other) {
-    return other is FlashcardNotifierProvider && other.deckId == deckId;
+    return other is FlashcardNotifierProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, deckId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin FlashcardNotifierRef
-    on AutoDisposeStreamNotifierProviderRef<List<CardEntity>> {
-  /// The parameter `deckId` of this provider.
-  String get deckId;
-}
+String _$flashcardNotifierHash() => r'33e43be39f095216ec2d7330a9a3166fd731db09';
 
-class _FlashcardNotifierProviderElement
-    extends
-        AutoDisposeStreamNotifierProviderElement<
+/// Flash card notifier.
+
+final class FlashcardNotifierFamily extends $Family
+    with
+        $ClassFamilyOverride<
           FlashcardNotifier,
-          List<CardEntity>
-        >
-    with FlashcardNotifierRef {
-  _FlashcardNotifierProviderElement(super.provider);
+          AsyncValue<List<CardEntity>>,
+          List<CardEntity>,
+          Stream<List<CardEntity>>,
+          String
+        > {
+  FlashcardNotifierFamily._()
+    : super(
+        retry: null,
+        name: r'flashcardProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Flash card notifier.
+
+  FlashcardNotifierProvider call(String deckId) =>
+      FlashcardNotifierProvider._(argument: deckId, from: this);
 
   @override
-  String get deckId => (origin as FlashcardNotifierProvider).deckId;
+  String toString() => r'flashcardProvider';
 }
 
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+/// Flash card notifier.
+
+abstract class _$FlashcardNotifier extends $StreamNotifier<List<CardEntity>> {
+  late final _$args = ref.$arg as String;
+  String get deckId => _$args;
+
+  Stream<List<CardEntity>> build(String deckId);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref as $Ref<AsyncValue<List<CardEntity>>, List<CardEntity>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<CardEntity>>, List<CardEntity>>,
+              AsyncValue<List<CardEntity>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}

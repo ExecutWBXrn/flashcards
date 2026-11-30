@@ -12,8 +12,8 @@ final class DeleteFlashcardsUseCase {
   final FlashcardRepo _repository;
 
   /// Call method.
-  Future<Either<Failure, void>> call(Set<CardEntity> entities) {
-    return _repository.deleteFlashcard(entities.toList());
+  Future<Either<Failure, void>> call(Set<CardEntity> entities) async {
+    return await _repository.deleteFlashcard(entities.toList());
   }
 
 }

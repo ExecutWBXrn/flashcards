@@ -11,7 +11,6 @@ import 'package:flashcards/features/home/domain/usecase/move_flashcard_use_case.
 import 'package:flashcards/features/home/domain/usecase/usecase.dart';
 import 'package:flashcards/shared/presentation/notifier/auth_notifier.dart';
 import 'package:flashcards/shared/presentation/providers/providers.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'providers.g.dart';
@@ -20,7 +19,7 @@ part 'providers.g.dart';
 @Riverpod(keepAlive: true)
 DeckDs deckDs(Ref ref) => DeckDsImpl(
   ref.read(firestoreProvider),
-  ref.read(authNotifierProvider).valueOrNull,
+  ref.read(authProvider).value,
   talker: ref.read(talkerProvider),
 );
 
@@ -33,7 +32,7 @@ DeckRepo deckRepo(Ref ref) =>
 @Riverpod(keepAlive: true)
 FlashcardDs flashcardDs(Ref ref) => FlashcardDsImpl(
   ref.read(firestoreProvider),
-  ref.read(authNotifierProvider).valueOrNull,
+  ref.read(authProvider).value,
   talker: ref.read(talkerProvider),
 );
 
@@ -48,7 +47,7 @@ FlashcardRepo flashcardRepo(Ref ref) => FlashcardRepoImpl(
 @riverpod
 CreateDeckUseCase createDeckUseCase(Ref ref) => CreateDeckUseCase(
   ref.read(deckRepoProvider),
-  ref.read(authNotifierProvider).valueOrNull,
+  ref.read(authProvider).value,
 );
 
 /// [FetchDecksUseCase] provider.
@@ -65,28 +64,28 @@ FetchDecksByIdViaStreamUseCase fetchDecksByIdViaStreamUseCase(Ref ref) =>
 @riverpod
 UpdateDeckUseCase updateDeckUseCase(Ref ref) => UpdateDeckUseCase(
   ref.read(deckRepoProvider),
-  ref.read(authNotifierProvider).valueOrNull,
+  ref.read(authProvider).value,
 );
 
 /// [DeleteDeckUseCase] provider.
 @riverpod
 DeleteDeckUseCase deleteDeckUseCase(Ref ref) => DeleteDeckUseCase(
   ref.read(deckRepoProvider),
-  ref.read(authNotifierProvider).valueOrNull,
+  ref.read(authProvider).value,
 );
 
 /// [DeleteDecksUseCase] provider.
 @riverpod
 DeleteDecksUseCase deleteDecksUseCase(Ref ref) => DeleteDecksUseCase(
   ref.read(deckRepoProvider),
-  ref.read(authNotifierProvider).valueOrNull,
+  ref.read(authProvider).value,
 );
 
 /// [MoveDeckUseCase] provider.
 @riverpod
 MoveDeckUseCase moveDeckUseCase(Ref ref) => MoveDeckUseCase(
   ref.read(deckRepoProvider),
-  ref.read(authNotifierProvider).valueOrNull,
+  ref.read(authProvider).value,
 );
 
 /// [FetchDeckByIdUseCase] provider.
@@ -99,7 +98,7 @@ FetchDeckByIdUseCase fetchDeckByIdUseCase(Ref ref) =>
 CreateFlashcardUseCase createFlashcardUseCase(Ref ref) =>
     CreateFlashcardUseCase(
       ref.read(flashcardRepoProvider),
-      ref.read(authNotifierProvider).valueOrNull,
+      ref.read(authProvider).value,
     );
 
 /// [FetchFlashcardsByIdViaStream] provider.

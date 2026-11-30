@@ -7,7 +7,6 @@ import 'package:flashcards/shared/domain/entities/deck_entity.dart';
 import 'package:flashcards/shared/presentation/notifier/auth_notifier.dart';
 import 'package:flashcards/shared/presentation/providers/firebase_providers.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'router.g.dart';
@@ -135,9 +134,9 @@ GoRouter router(Ref ref) {
       ),
     ],
     redirect: (context, state) {
-      final userAsync = ref.read(authNotifierProvider);
+      final userAsync = ref.read(authProvider);
 
-      final user = userAsync.valueOrNull;
+      final user = userAsync.value;
       final isAuthRoute = state.uri.path == '/auth';
 
       if (user == null && !isAuthRoute) {

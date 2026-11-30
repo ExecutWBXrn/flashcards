@@ -32,28 +32,24 @@ class FolderScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final decksAsync = ref.watch(deckNotifierProvider(id));
-    final flashcardAsync = ref.watch(flashcardNotifierProvider(id));
+    final decksAsync = ref.watch(deckProvider(id));
+    final flashcardAsync = ref.watch(flashcardProvider(id));
 
-    final currentDeck = ref.watch(currentDeckNotifierProvider);
-    final currentDeckNotifier = ref.read(currentDeckNotifierProvider.notifier);
+    final currentDeck = ref.watch(currentDeckProvider);
+    final currentDeckNotifier = ref.read(currentDeckProvider.notifier);
 
-    final deckControllerNotifier = ref.read(
-      deckControllerNotifierProvider.notifier,
-    );
+    final deckControllerNotifier = ref.read(deckControllerProvider.notifier);
     final flashcardControllerNotifier = ref.read(
-      flashcardControllerNotifierProvider.notifier,
+      flashcardControllerProvider.notifier,
     );
 
-    final selectedDecksNotifier = ref.read(
-      selectedDeckNotifierProvider.notifier,
-    );
-    final selectedDecks = ref.watch(selectedDeckNotifierProvider);
+    final selectedDecksNotifier = ref.read(selectedDeckProvider.notifier);
+    final selectedDecks = ref.watch(selectedDeckProvider);
 
-    final selectedFlashcards = ref.watch(selectedFlashcardNotifierProvider);
+    final selectedFlashcards = ref.watch(selectedFlashcardProvider);
 
     ref
-      ..listen(deckControllerNotifierProvider, (prev, next) async {
+      ..listen(deckControllerProvider, (prev, next) async {
         if (prev is DeckLoading && next is! DeckLoading) {
           if (context.mounted) {
             Navigator.of(context, rootNavigator: true).pop();
@@ -82,7 +78,7 @@ class FolderScreen extends ConsumerWidget {
           );
         }
       })
-      ..listen(flashcardControllerNotifierProvider, (prev, next) async {
+      ..listen(flashcardControllerProvider, (prev, next) async {
         if (prev is FlashcardLoading && next is! FlashcardLoading) {
           if (context.mounted) {
             Navigator.of(context, rootNavigator: true).pop();
@@ -119,9 +115,9 @@ class FolderScreen extends ConsumerWidget {
         actions: [
           if (selectedDecks.isEmpty && selectedFlashcards.isEmpty) ...[
             IconButton(
-              onPressed: () {
+              onPressed: () async {
                 currentDeckNotifier.changeDeck(currentDeck ?? deckEntity);
-                showDialog<FolderDialog>(
+                await showDialog<FolderDialog>(
                   context: context,
                   builder: (context) =>
                       FolderDialog(deckEntity: currentDeck ?? deckEntity),
@@ -131,13 +127,15 @@ class FolderScreen extends ConsumerWidget {
             ),
           ] else ...[
             MoreActionsWidget(
-              onDelete: () {
-                deckControllerNotifier.deleteDecks(selectedDecks);
-                flashcardControllerNotifier.deleteCards(selectedFlashcards);
+              onDelete: () async {
+                await deckControllerNotifier.deleteDecks(selectedDecks);
+                await flashcardControllerNotifier.deleteCards(
+                  selectedFlashcards,
+                );
                 selectedDecksNotifier.clear();
               },
-              onMove: () {
-                showModalBottomSheet<FolderPickerBottomSheet>(
+              onMove: () async {
+                await showModalBottomSheet<FolderPickerBottomSheet>(
                   context: context,
                   builder: (context) {
                     return const FolderPickerBottomSheet();
@@ -220,14 +218,12 @@ class FolderBodyWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedDecksNotifier = ref.read(
-      selectedDeckNotifierProvider.notifier,
-    );
-    final selectedDecks = ref.watch(selectedDeckNotifierProvider);
+    final selectedDecksNotifier = ref.read(selectedDeckProvider.notifier);
+    final selectedDecks = ref.watch(selectedDeckProvider);
     final selectedFlashcardsNotifier = ref.read(
-      selectedFlashcardNotifierProvider.notifier,
+      selectedFlashcardProvider.notifier,
     );
-    final selectedFlashcards = ref.watch(selectedFlashcardNotifierProvider);
+    final selectedFlashcards = ref.watch(selectedFlashcardProvider);
     return CustomScrollView(
       slivers: [
         SliverList.builder(
@@ -239,9 +235,9 @@ class FolderBodyWidget extends ConsumerWidget {
             final isSelected = ids.contains(deck.id);
 
             return ListTile(
-              onTap: () {
+              onTap: () async {
                 if (selectedDecks.isEmpty && selectedFlashcards.isEmpty) {
-                  context.push('/folder/${deck.id}', extra: deck);
+                  await context.push('/folder/${deck.id}', extra: deck);
                 } else {
                   if (isSelected) {
                     selectedDecksNotifier.unselectDeck(deck);
@@ -258,7 +254,7 @@ class FolderBodyWidget extends ConsumerWidget {
               selected: isSelected,
               selectedTileColor: context.colors.primary.withValues(alpha: 0.15),
               title: Text(deck.title),
-              subtitle: const Text('20 words'),
+              subtitle: Text('${deck.cardsCount} words'),
               trailing: IconButton(
                 onPressed: () async {
                   await showDialog<AlertDialog>(

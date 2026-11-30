@@ -15,4 +15,3 @@ sealed class DeckState with _$DeckState {
   const factory DeckState.error(Object error, StackTrace stackTrace) =
   DeckError;
 }
-

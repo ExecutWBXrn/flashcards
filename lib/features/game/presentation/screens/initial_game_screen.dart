@@ -32,25 +32,25 @@ class InitialGameScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(
-      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
-      (prev, next) {
-        if (next is AsyncData) {
-          next.mapOrNull(
-            data: (data) {
-              if (data.value.flashcards.isEmpty) {
-                if (context.canPop()) {
-                  context.pop();
-                }
+    ref.listen(gameProvider(deck, gameEntity: gameEntity, gameMode: gameMode), (
+      prev,
+      next,
+    ) {
+      if (next is AsyncData) {
+        next.mapOrNull(
+          data: (data) {
+            if (data.value.flashcards.isEmpty) {
+              if (context.canPop()) {
+                context.pop();
               }
-            },
-          );
-        }
-      },
-    );
+            }
+          },
+        );
+      }
+    });
 
     final gameAsync = ref.watch(
-      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+      gameProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
     );
 
     final pageController = usePageController(viewportFraction: 0.9);
@@ -60,23 +60,20 @@ class InitialGameScreen extends HookConsumerWidget {
       body: SafeArea(
         child: gameAsync.map(
           data: (data) {
-            final initGameEntity = ref.watch(
-              initialGameNotifierProvider(data.value),
-            );
+            final initGameEntity = ref.watch(initialGameProvider(data.value));
             final initGameEntityNotifier = ref.read(
-              initialGameNotifierProvider(data.value).notifier,
+              initialGameProvider(data.value).notifier,
             );
             final flashcards = initGameEntity.flashcards;
             final chunk = initGameEntity.chunk;
             final checkedChunkFlashcards = initGameEntity.checkedChunkCards;
 
+            final percentage =
+                ((checkedChunkFlashcards.length * 100) / chunk.length).round();
+
             return Column(
               children: [
-                Text(
-                  flashcards.isNotEmpty
-                      ? '${((checkedChunkFlashcards.length * 100) / chunk.length).round()}%'
-                      : '',
-                ),
+                Text(flashcards.isNotEmpty ? '$percentage%' : ''),
                 Padding(
                   padding: const EdgeInsetsGeometry.symmetric(
                     vertical: 5,

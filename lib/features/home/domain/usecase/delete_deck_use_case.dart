@@ -20,7 +20,7 @@ final class DeleteDeckUseCase {
 
     if (userId == null) return const Left(AuthNotSignedInFailure());
 
-    return _repository.deleteDeck(entity);
+    return await _repository.deleteDeck(entity);
   }
 
 }

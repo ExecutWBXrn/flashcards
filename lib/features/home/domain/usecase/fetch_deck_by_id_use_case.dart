@@ -14,6 +14,6 @@ final class FetchDeckByIdUseCase {
 
   /// Call method.
   Future<Either<Failure, DeckEntity>> call(String id) async {
-    return _repository.fetchDeckById(id);
+    return await _repository.fetchDeckById(id);
   }
 }

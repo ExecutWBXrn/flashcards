@@ -38,6 +38,6 @@ final class CreateFlashcardUseCase {
       parentIds: [...deck.parentIds, deck.id],
     );
 
-    return _repository.createFlashcard(entity);
+    return await _repository.createFlashcard(entity);
   }
 }

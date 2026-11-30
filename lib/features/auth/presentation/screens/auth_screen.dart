@@ -12,9 +12,9 @@ class AuthScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(authNotifierProvider, (prev, next) {
+    ref.listen(authProvider, (prev, next) async {
       if (next.isLoading && !(prev?.isLoading ?? false)) {
-        showDialog<void>(
+        await showDialog<void>(
           context: context,
           barrierDismissible: false,
           builder: (context) => const LoadingAlert(),
@@ -30,7 +30,7 @@ class AuthScreen extends HookConsumerWidget {
 
       if (next.hasError && !next.isLoading) {
         if (!context.mounted) return;
-        showDialog<void>(
+        await showDialog<void>(
           context: context,
           builder: (context) => FailureAlert(error: next.error!),
         );
@@ -75,7 +75,7 @@ class GoogleSignInButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final userNotifier = ref.read(authNotifierProvider.notifier);
+    final userNotifier = ref.read(authProvider.notifier);
 
     return ElevatedButton(
       style: const ButtonStyle(

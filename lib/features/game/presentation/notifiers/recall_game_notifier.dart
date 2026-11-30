@@ -51,7 +51,7 @@ final class RecallGameNotifier extends _$RecallGameNotifier {
   }
 
   /// Move forward
-  void nextChunkIndex() {
+  Future<void> nextChunkIndex() async {
     state = state.copyWith(
       chunkIndex: state.chunkIndex + 1,
       card: state.chunk.elementAt(
@@ -63,7 +63,7 @@ final class RecallGameNotifier extends _$RecallGameNotifier {
         state.chunk.elementAt(state.chunkIndex),
       },
     );
-    _handleChunkCompletion();
+    await _handleChunkCompletion();
   }
 
   /// Move current word in the end of set.
@@ -91,12 +91,12 @@ final class RecallGameNotifier extends _$RecallGameNotifier {
     state = state.copyWith(isBlur: false);
   }
 
-  void _handleChunkCompletion() {
+  Future<void> _handleChunkCompletion() async {
     final router = ref.read(routerProvider);
 
     if (state.checkedChunkCards.length == state.chunk.length) {
       if (game.gameMode == GameModeEnum.learning) {
-        router.pushReplacement('/game/write', extra: [game.deck, game]);
+        await router.pushReplacement('/game/write', extra: [game.deck, game]);
       } else {
         if (game.cycles <= game.currentCycle) {
           if (router.canPop()) {
@@ -105,13 +105,13 @@ final class RecallGameNotifier extends _$RecallGameNotifier {
         } else {
           ref
               .read(
-                gameNotifierProvider(
+            gameProvider(
                   deck,
                   gameEntity: gameDummy,
                   gameMode: gameMode,
                 ).notifier,
               )
-              .cycleUp();
+              .cycleUp(List.of(state.chunk));
         }
       }
     }

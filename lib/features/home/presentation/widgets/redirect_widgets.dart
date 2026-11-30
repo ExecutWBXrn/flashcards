@@ -26,11 +26,11 @@ class GameModeRedirectDialog extends ConsumerWidget {
               border: Border.all(color: Colors.white24),
             ),
             child: GestureDetector(
-              onTap: () {
+              onTap: () async {
                 if (context.mounted) {
                   context.pop();
                 }
-                context.push(
+                await context.push(
                   '/game/initial',
                   extra: [deck, null, GameModeEnum.learning],
                 );
@@ -163,11 +163,14 @@ class _GameRedirectDialog extends ConsumerWidget {
               border: Border.all(color: Colors.white24),
             ),
             child: GestureDetector(
-              onTap: () {
+              onTap: () async {
                 if (context.mounted) {
                   context.pop();
                 }
-                context.push('/game/connect', extra: [deck, null, gameMode]);
+                await context.push(
+                  '/game/connect',
+                  extra: [deck, null, gameMode],
+                );
               },
               child: const Row(
                 spacing: 10,
@@ -185,11 +188,14 @@ class _GameRedirectDialog extends ConsumerWidget {
               border: Border.all(color: Colors.white24),
             ),
             child: GestureDetector(
-              onTap: () {
+              onTap: () async {
                 if (context.mounted) {
                   context.pop();
                 }
-                context.push('/game/guess', extra: [deck, null, gameMode]);
+                await context.push(
+                  '/game/guess',
+                  extra: [deck, null, gameMode],
+                );
               },
               child: const Row(
                 spacing: 10,
@@ -207,11 +213,14 @@ class _GameRedirectDialog extends ConsumerWidget {
               border: Border.all(color: Colors.white24),
             ),
             child: GestureDetector(
-              onTap: () {
+              onTap: () async {
                 if (context.mounted) {
                   context.pop();
                 }
-                context.push('/game/recall', extra: [deck, null, gameMode]);
+                await context.push(
+                  '/game/recall',
+                  extra: [deck, null, gameMode],
+                );
               },
               child: const Row(
                 spacing: 10,
@@ -229,11 +238,14 @@ class _GameRedirectDialog extends ConsumerWidget {
               border: Border.all(color: Colors.white24),
             ),
             child: GestureDetector(
-              onTap: () {
+              onTap: () async {
                 if (context.mounted) {
                   context.pop();
                 }
-                context.push('/game/write', extra: [deck, null, gameMode]);
+                await context.push(
+                  '/game/write',
+                  extra: [deck, null, gameMode],
+                );
               },
               child: const Row(
                 spacing: 10,

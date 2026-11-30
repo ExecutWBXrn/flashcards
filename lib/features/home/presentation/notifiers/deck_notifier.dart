@@ -11,7 +11,7 @@ part 'deck_notifier.g.dart';
 class DeckNotifier extends _$DeckNotifier {
   @override
   Stream<List<DeckEntity>> build(String? parentId) async* {
-    final user = await ref.watch(authNotifierProvider.future);
+    final user = await ref.watch(authProvider.future);
 
     if (user == null) {
       yield [];

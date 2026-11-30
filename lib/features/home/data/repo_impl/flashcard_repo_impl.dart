@@ -22,7 +22,7 @@ final class FlashcardRepoImpl implements FlashcardRepo {
       await _flashcardDs.createFlashcard(CardModel.fromEntity(entity));
       _talker.log('successfully created flashcard $entity');
       return const Right(null);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home / FlashcardRepoImpl / createFlashcard',
         e,
@@ -59,7 +59,7 @@ final class FlashcardRepoImpl implements FlashcardRepo {
       await _flashcardDs.updateFlashcard(CardModel.fromEntity(entity));
       _talker.log('successfully updated flashcard: $entity');
       return const Right(null);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home / FlashcardRepoImpl / updateFlashcard',
         e,
@@ -80,7 +80,7 @@ final class FlashcardRepoImpl implements FlashcardRepo {
       await _flashcardDs.moveFlashcard(models, DeckModel.fromEntity(deck));
       _talker.log('successfully moved flashcard: $entity');
       return const Right(null);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error('Error in home / FlashcardRepoImpl / moveFlashcard', e, st);
       return Left(UpdateFailure('Fail to move flashcard: $entity'));
     }
@@ -95,7 +95,7 @@ final class FlashcardRepoImpl implements FlashcardRepo {
       await _flashcardDs.deleteFlashcards(models);
       _talker.log('successfully deleted flashcards: $entities');
       return const Right(null);
-    } catch (e, st) {
+    } on Exception catch (e, st) {
       _talker.error(
         'Error in home / FlashcarsRepoImpl / delete flashcard',
         e,

@@ -16,24 +16,24 @@ class FolderPickerBottomSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final deckMoveAsync = ref.watch(deckMoveNotifierProvider);
-    final deckMoveNotifier = ref.read(deckMoveNotifierProvider.notifier);
+    final deckMoveAsync = ref.watch(deckMoveProvider);
+    final deckMoveNotifier = ref.read(deckMoveProvider.notifier);
 
-    final selectedDecks = ref.watch(selectedDeckNotifierProvider);
+    final selectedDecks = ref.watch(selectedDeckProvider);
     final selectedDeckNotifier = ref.read(
-      selectedDeckNotifierProvider.notifier,
+      selectedDeckProvider.notifier,
     );
 
-    final selectedFlashcards = ref.watch(selectedFlashcardNotifierProvider);
+    final selectedFlashcards = ref.watch(selectedFlashcardProvider);
     final selectedFlashcardsNotifier = ref.read(
-      selectedFlashcardNotifierProvider,
+      selectedFlashcardProvider,
     );
 
     final deckControllerNotifier = ref.read(
-      deckControllerNotifierProvider.notifier,
+      deckControllerProvider.notifier,
     );
     final flashcardControllerNotifier = ref.read(
-      flashcardControllerNotifierProvider.notifier,
+      flashcardControllerProvider.notifier,
     );
 
     return deckMoveAsync.map(
@@ -60,11 +60,11 @@ class FolderPickerBottomSheet extends ConsumerWidget {
           itemCount: extraCurrentDecks.length,
           itemBuilder: (context, index) {
             return ListTile(
-              onTap: () {
+              onTap: () async {
                 if (isThereRooting && (index == 0)) {
                   deckMoveNotifier.moveBack();
                 } else {
-                  deckMoveNotifier.fetchDeckByParentId(
+                  await deckMoveNotifier.fetchDeckByParentId(
                     extraCurrentDecks[index],
                   );
                 }
@@ -76,18 +76,22 @@ class FolderPickerBottomSheet extends ConsumerWidget {
                       children: [
                         Text(extraCurrentDecks[index].title),
                         IconButton(
-                          onPressed: () {
-                            deckControllerNotifier.moveDecks(
-                              extraCurrentDecks[index],
-                              selectedDecks,
-                            );
-                            flashcardControllerNotifier.moveCard(
-                              selectedFlashcards,
-                              extraCurrentDecks[index],
-                            );
+                          onPressed: () async {
+                            await Future.wait([
+                              deckControllerNotifier.moveDecks(
+                                extraCurrentDecks[index],
+                                selectedDecks,
+                              ),
+                              flashcardControllerNotifier.moveCard(
+                                selectedFlashcards,
+                                extraCurrentDecks[index],
+                              )
+                            ]);
                             selectedDeckNotifier.clear();
                             selectedFlashcardsNotifier.clear();
-                            context.pop();
+                            if(context.mounted){
+                              context.pop();
+                            }
                           },
                           icon: const Icon(Icons.drive_file_move),
                         ),

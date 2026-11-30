@@ -16,6 +16,6 @@ final class MoveFlashcardUseCase {
     Set<CardEntity> entity,
     DeckEntity deck,
   ) async {
-    return _repository.moveFlashcard(entity.toList(), deck);
+    return await _repository.moveFlashcard(entity.toList(), deck);
   }
 }

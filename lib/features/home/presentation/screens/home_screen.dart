@@ -21,39 +21,41 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(authNotifierProvider).value;
-    final userNotifier = ref.read(authNotifierProvider.notifier);
+    final user = ref.watch(authProvider).value;
+    final userNotifier = ref.read(authProvider.notifier);
 
-    final decksAsync = ref.watch(deckNotifierProvider(null));
+    final decksAsync = ref.watch(deckProvider(null));
 
     final deckControllerNotifier = ref.read(
-      deckControllerNotifierProvider.notifier,
+      deckControllerProvider.notifier,
     );
 
     final selectedDecksNotifier = ref.read(
-      selectedDeckNotifierProvider.notifier,
+      selectedDeckProvider.notifier,
     );
-    final selectedDecks = ref.watch(selectedDeckNotifierProvider);
+    final selectedDecks = ref.watch(selectedDeckProvider);
 
-    ref.listen(deckControllerNotifierProvider, (prev, next) {
+    ref.listen(deckControllerProvider, (prev, next) async {
       if (prev is DeckLoading && next is! DeckLoading) {
         if (Navigator.of(context, rootNavigator: true).canPop()) {
           Navigator.of(context, rootNavigator: true).pop();
         }
       }
       if (next is DeckLoading) {
-        showDialog<void>(
+        await showDialog<void>(
           context: context,
           barrierDismissible: false,
           builder: (context) => LoadingAlert(loadingText: next.message),
         );
       }
       if (next is DeckError) {
-        showDialog<void>(
-          context: context,
-          builder: (context) =>
-              FailureAlert(error: next.error, stackTrace: next.stackTrace),
-        );
+        if(context.mounted){
+          await showDialog<void>(
+            context: context,
+            builder: (context) =>
+                FailureAlert(error: next.error, stackTrace: next.stackTrace),
+          );
+        }
       }
     });
 
@@ -80,12 +82,12 @@ class HomeScreen extends ConsumerWidget {
         actions: [
           if (selectedDecks.isNotEmpty) ...[
             MoreActionsWidget(
-              onDelete: () {
-                deckControllerNotifier.deleteDecks(selectedDecks);
+              onDelete: () async {
+                await deckControllerNotifier.deleteDecks(selectedDecks);
                 selectedDecksNotifier.clear();
               },
-              onMove: () {
-                showModalBottomSheet<FolderPickerBottomSheet>(
+              onMove: () async {
+                await showModalBottomSheet<FolderPickerBottomSheet>(
                   context: context,
                   builder: (context) {
                     return const FolderPickerBottomSheet();
@@ -111,9 +113,9 @@ class HomeScreen extends ConsumerWidget {
                 final isSelected = ids.contains(deck.id);
 
                 return ListTile(
-                  onTap: () {
+                  onTap: () async {
                     if (selectedDecks.isEmpty) {
-                      context.push('/folder/${deck.id}', extra: deck);
+                      await context.push('/folder/${deck.id}', extra: deck);
                     } else {
                       if (isSelected) {
                         selectedDecksNotifier.unselectDeck(deck);
@@ -132,7 +134,7 @@ class HomeScreen extends ConsumerWidget {
                     alpha: 0.15,
                   ),
                   title: Text(deck.title),
-                  subtitle: const Text('200 words'),
+                  subtitle: Text('${deck.cardsCount} words'),
                   trailing: IconButton(
                     onPressed: () async {
                       await showDialog<AlertDialog>(

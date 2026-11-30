@@ -21,6 +21,6 @@ final class MoveDeckUseCase {
 
     if (userId == null) return const Left(AuthNotSignedInFailure());
 
-    return _repository.moveDeck(mover, toMove);
+    return await _repository.moveDeck(mover, toMove);
   }
 }

@@ -24,7 +24,7 @@ final class FetchFlashcardsUseCase {
       GameModeEnum.problematic => _repository.fetchFlashcardsProblematic(deck),
     };
 
-    return result.fold(
+    return await result.fold(
       (error) {
         return Left<Failure, List<CardEntity>>(error);
       },

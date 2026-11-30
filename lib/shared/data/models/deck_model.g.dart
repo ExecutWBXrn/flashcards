@@ -17,6 +17,7 @@ _DeckModel _$DeckModelFromJson(Map<String, dynamic> json) => _DeckModel(
   parentIds:
       (json['parentIds'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const [],
+  cardsCount: (json['cardsCount'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$DeckModelToJson(_DeckModel instance) =>
@@ -29,4 +30,5 @@ Map<String, dynamic> _$DeckModelToJson(_DeckModel instance) =>
       'description': instance.description,
       'parentId': instance.parentId,
       'parentIds': instance.parentIds,
+      'cardsCount': instance.cardsCount,
     };

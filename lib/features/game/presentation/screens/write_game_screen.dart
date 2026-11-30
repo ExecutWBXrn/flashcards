@@ -33,27 +33,27 @@ class WriteGameScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(
-      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
-      (prev, next) {
-        if (next is AsyncData) {
-          next.mapOrNull(
-            data: (data) {
-              if (data.value.flashcards.isEmpty ||
-                  data.value.currentCycle * GameConstants.gameMaxChunk ==
-                      data.value.flashcards.length) {
-                if (context.canPop()) {
-                  context.pop();
-                }
+    ref.listen(gameProvider(deck, gameEntity: gameEntity, gameMode: gameMode), (
+      prev,
+      next,
+    ) {
+      if (next is AsyncData) {
+        next.mapOrNull(
+          data: (data) {
+            if (data.value.flashcards.isEmpty ||
+                data.value.currentCycle * GameConstants.gameMaxChunk ==
+                    data.value.flashcards.length) {
+              if (context.canPop()) {
+                context.pop();
               }
-            },
-          );
-        }
-      },
-    );
+            }
+          },
+        );
+      }
+    });
 
     final gameAsync = ref.watch(
-      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+      gameProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
     );
 
     final formKey = useMemoized(GlobalKey<FormState>.new);
@@ -67,7 +67,7 @@ class WriteGameScreen extends HookConsumerWidget {
             final gameVal = data.value;
 
             final writeGameEntity = ref.watch(
-              writeGameNotifierProvider(
+              writeGameProvider(
                 gameVal,
                 deck: deck,
                 gameDummy: gameEntity,
@@ -75,7 +75,7 @@ class WriteGameScreen extends HookConsumerWidget {
               ),
             );
             final writeGameNotifier = ref.read(
-              writeGameNotifierProvider(
+              writeGameProvider(
                 gameVal,
                 deck: deck,
                 gameDummy: gameEntity,
@@ -88,13 +88,16 @@ class WriteGameScreen extends HookConsumerWidget {
             final checkedChunkFlashcards = writeGameEntity.checkedChunkCards;
             final isChecked = writeGameEntity.isChecked;
 
+            final percentage =
+                ((((gameVal.currentCycle * GameConstants.gameMaxChunk) +
+                                checkedChunkFlashcards.length) *
+                            100) /
+                        flashcards.length)
+                    .round();
+
             return Column(
               children: [
-                Text(
-                  flashcards.isNotEmpty
-                      ? '${((((gameVal.currentCycle * GameConstants.gameMaxChunk) + checkedChunkFlashcards.length) * 100) / flashcards.length).round()}%'
-                      : '',
-                ),
+                Text(flashcards.isNotEmpty ? '$percentage%' : ''),
                 Padding(
                   padding: const EdgeInsetsGeometry.symmetric(
                     vertical: 5,

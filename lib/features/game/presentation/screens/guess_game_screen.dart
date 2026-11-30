@@ -32,27 +32,27 @@ class GuessGameScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.listen(
-      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
-      (prev, next) {
-        if (next is AsyncData) {
-          next.mapOrNull(
-            data: (data) {
-              if (data.value.flashcards.isEmpty ||
-                  data.value.currentCycle * GameConstants.gameMaxChunk ==
-                      data.value.flashcards.length) {
-                if (context.canPop()) {
-                  context.pop();
-                }
+    ref.listen(gameProvider(deck, gameEntity: gameEntity, gameMode: gameMode), (
+      prev,
+      next,
+    ) {
+      if (next is AsyncData) {
+        next.mapOrNull(
+          data: (data) {
+            if (data.value.flashcards.isEmpty ||
+                data.value.currentCycle * GameConstants.gameMaxChunk ==
+                    data.value.flashcards.length) {
+              if (context.canPop()) {
+                context.pop();
               }
-            },
-          );
-        }
-      },
-    );
+            }
+          },
+        );
+      }
+    });
 
     final gameAsync = ref.watch(
-      gameNotifierProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
+      gameProvider(deck, gameEntity: gameEntity, gameMode: gameMode),
     );
 
     return Scaffold(
@@ -63,7 +63,7 @@ class GuessGameScreen extends HookConsumerWidget {
             final gameVal = data.value;
 
             final guessGameEntity = ref.watch(
-              guessGameNotifierProvider(
+              guessGameProvider(
                 gameVal,
                 deck: deck,
                 gameDummy: gameEntity,
@@ -71,7 +71,7 @@ class GuessGameScreen extends HookConsumerWidget {
               ),
             );
             final guessGameNotifier = ref.read(
-              guessGameNotifierProvider(
+              guessGameProvider(
                 gameVal,
                 deck: deck,
                 gameDummy: gameEntity,
@@ -86,13 +86,16 @@ class GuessGameScreen extends HookConsumerWidget {
             final isCorrect = guessGameEntity.isCorrect;
             final checkedCard = guessGameEntity.checkedCard;
 
+            final percentage =
+                ((((gameVal.currentCycle * GameConstants.gameMaxChunk) +
+                                checkedChunkFlashcards.length) *
+                            100) /
+                        flashcards.length)
+                    .round();
+
             return Column(
               children: [
-                Text(
-                  flashcards.isNotEmpty
-                      ? '${((((gameVal.currentCycle * GameConstants.gameMaxChunk) + checkedChunkFlashcards.length) * 100) / flashcards.length).round()}%'
-                      : '',
-                ),
+                Text(flashcards.isNotEmpty ? '$percentage%' : ''),
                 Padding(
                   padding: const EdgeInsetsGeometry.symmetric(
                     vertical: 5,
@@ -124,8 +127,8 @@ class GuessGameScreen extends HookConsumerWidget {
                   for (final i in shuffledChunk)
                     CardWidget(
                       text: i.front,
-                      onTap: () {
-                        guessGameNotifier.check(i);
+                      onTap: () async {
+                        await guessGameNotifier.check(i);
                       },
                       isCorrect: checkedCard == i ? isCorrect : null,
                     ),

@@ -5,7 +5,6 @@ import 'package:flashcards/features/game/domain/repo/game_repo.dart';
 import 'package:flashcards/features/game/domain/usecase/fetch_flashcards_use_case.dart';
 import 'package:flashcards/shared/presentation/notifier/auth_notifier.dart';
 import 'package:flashcards/shared/presentation/providers/providers.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'providers.g.dart';
@@ -15,7 +14,7 @@ part 'providers.g.dart';
 GameDs gameDs(Ref ref) => GameDsImpl(
   firestore: ref.read(firestoreProvider),
   talker: ref.read(talkerProvider),
-  user: ref.read(authNotifierProvider).valueOrNull,
+  user: ref.read(authProvider).value,
 );
 
 /// [GameRepo] provider.

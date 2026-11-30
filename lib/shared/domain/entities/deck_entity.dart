@@ -15,5 +15,6 @@ abstract class DeckEntity with _$DeckEntity {
     @Default('') String description,
     String? parentId,
     @Default({}) Set<String> parentIds,
+    @Default(0) int cardsCount,
   }) = _DeckEntity;
 }

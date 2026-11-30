@@ -35,7 +35,7 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
       deck: deck,
     );
 
-    return result.fold(
+    return await result.fold(
       (failure) {
         _setError(failure, StackTrace.current);
       },
@@ -54,7 +54,7 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
 
     final result = await ref.read(updateFlashcardUseCaseProvider)(newCard);
 
-    return result.fold(
+    return await result.fold(
       (failure) {
         _setError(failure, StackTrace.current);
       },
@@ -70,7 +70,7 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
 
     final result = await ref.read(moveFlashcardUseCaseProvider)(entity, deck);
 
-    return result.fold(
+    return await result.fold(
       (failure) {
         _setError(failure, StackTrace.current);
       },
@@ -86,7 +86,7 @@ final class FlashcardControllerNotifier extends _$FlashcardControllerNotifier {
 
     final result = await ref.read(deleteFlashcardsUseCaseProvider)(entities);
 
-    return result.fold((failure) {
+    return await result.fold((failure) {
       _setError(failure, StackTrace.current);
     }, (_) {
       _setSuccess();

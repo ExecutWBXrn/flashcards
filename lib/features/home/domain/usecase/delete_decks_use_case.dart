@@ -17,7 +17,7 @@ final class DeleteDecksUseCase {
 
     if (userId == null) return const Left(AuthNotSignedInFailure());
 
-    return _repository.deleteDecks(ids);
+    return await _repository.deleteDecks(ids);
   }
 
 }

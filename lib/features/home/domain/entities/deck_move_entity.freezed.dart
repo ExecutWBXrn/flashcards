@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'deck_move_entity.dart';
@@ -9,6 +9,7 @@ part of 'deck_move_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $DeckMoveEntityCopyWith<DeckMoveEntity> get copyWith => _$DeckMoveEntityCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeckMoveEntity&&const DeepCollectionEquality().equals(other.currentDecks, currentDecks)&&(identical(other.previousDecks, previousDecks) || other.previousDecks == previousDecks));
+  final _this = this as DeckMoveEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DeckMoveEntity&&const DeepCollectionEquality().equals(other.currentDecks, _this.currentDecks)&&(identical(other.previousDecks, _this.previousDecks) || other.previousDecks == _this.previousDecks));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(currentDecks),previousDecks);
+int get hashCode {
+  final _this = this as DeckMoveEntity;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.currentDecks),_this.previousDecks);
+}
 
 @override
 String toString() {
-  return 'DeckMoveEntity(currentDecks: $currentDecks, previousDecks: $previousDecks)';
+  final _this = this as DeckMoveEntity;
+  return 'DeckMoveEntity(currentDecks: ${_this.currentDecks}, previousDecks: ${_this.previousDecks})';
 }
 
 
@@ -63,7 +69,7 @@ class _$DeckMoveEntityCopyWithImpl<$Res>
 /// Create a copy of DeckMoveEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? currentDecks = null,Object? previousDecks = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(DeckMoveEntity(
 currentDecks: null == currentDecks ? _self.currentDecks : currentDecks // ignore: cast_nullable_to_non_nullable
 as List<DeckEntity>,previousDecks: freezed == previousDecks ? _self.previousDecks : previousDecks // ignore: cast_nullable_to_non_nullable
 as DeckMoveEntity?,
@@ -219,7 +225,7 @@ return $default(_that.currentDecks,_that.previousDecks);case _:
 
 
 class _DeckMoveEntity implements DeckMoveEntity {
-  const _DeckMoveEntity({required final  List<DeckEntity> currentDecks, this.previousDecks}): _currentDecks = currentDecks;
+  const _DeckMoveEntity({required  List<DeckEntity> currentDecks, this.previousDecks}): _currentDecks = currentDecks;
   
 
  final  List<DeckEntity> _currentDecks;
@@ -241,16 +247,18 @@ _$DeckMoveEntityCopyWith<_DeckMoveEntity> get copyWith => __$DeckMoveEntityCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeckMoveEntity&&const DeepCollectionEquality().equals(other._currentDecks, _currentDecks)&&(identical(other.previousDecks, previousDecks) || other.previousDecks == previousDecks));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DeckMoveEntity&&const DeepCollectionEquality().equals(other.currentDecks, _currentDecks)&&(identical(other.previousDecks, previousDecks) || other.previousDecks == previousDecks));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_currentDecks),previousDecks);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_currentDecks),previousDecks);
+}
 
 @override
 String toString() {
-  return 'DeckMoveEntity(currentDecks: $currentDecks, previousDecks: $previousDecks)';
+    return 'DeckMoveEntity(currentDecks: $currentDecks, previousDecks: $previousDecks)';
 }
 
 

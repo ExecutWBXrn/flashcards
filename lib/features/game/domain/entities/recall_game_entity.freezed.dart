@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'recall_game_entity.dart';
@@ -9,6 +9,7 @@ part of 'recall_game_entity.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $RecallGameEntityCopyWith<RecallGameEntity> get copyWith => _$RecallGameEntityCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecallGameEntity&&const DeepCollectionEquality().equals(other.flashcards, flashcards)&&const DeepCollectionEquality().equals(other.chunk, chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isBlur, isBlur) || other.isBlur == isBlur)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other.checkedChunkCards, checkedChunkCards));
+  final _this = this as RecallGameEntity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RecallGameEntity&&const DeepCollectionEquality().equals(other.flashcards, _this.flashcards)&&const DeepCollectionEquality().equals(other.chunk, _this.chunk)&&(identical(other.card, _this.card) || other.card == _this.card)&&(identical(other.isBlur, _this.isBlur) || other.isBlur == _this.isBlur)&&(identical(other.chunkIndex, _this.chunkIndex) || other.chunkIndex == _this.chunkIndex)&&const DeepCollectionEquality().equals(other.checkedChunkCards, _this.checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(flashcards),const DeepCollectionEquality().hash(chunk),card,isBlur,chunkIndex,const DeepCollectionEquality().hash(checkedChunkCards));
+int get hashCode {
+  final _this = this as RecallGameEntity;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.flashcards),const DeepCollectionEquality().hash(_this.chunk),_this.card,_this.isBlur,_this.chunkIndex,const DeepCollectionEquality().hash(_this.checkedChunkCards));
+}
 
 @override
 String toString() {
-  return 'RecallGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isBlur: $isBlur, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
+  final _this = this as RecallGameEntity;
+  return 'RecallGameEntity(flashcards: ${_this.flashcards}, chunk: ${_this.chunk}, card: ${_this.card}, isBlur: ${_this.isBlur}, chunkIndex: ${_this.chunkIndex}, checkedChunkCards: ${_this.checkedChunkCards})';
 }
 
 
@@ -63,7 +69,7 @@ class _$RecallGameEntityCopyWithImpl<$Res>
 /// Create a copy of RecallGameEntity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? flashcards = null,Object? chunk = null,Object? card = null,Object? isBlur = null,Object? chunkIndex = null,Object? checkedChunkCards = null,}) {
-  return _then(_self.copyWith(
+  return _then(RecallGameEntity(
 flashcards: null == flashcards ? _self.flashcards : flashcards // ignore: cast_nullable_to_non_nullable
 as List<CardEntity>,chunk: null == chunk ? _self.chunk : chunk // ignore: cast_nullable_to_non_nullable
 as Set<CardEntity>,card: null == card ? _self.card : card // ignore: cast_nullable_to_non_nullable
@@ -220,7 +226,7 @@ return $default(_that.flashcards,_that.chunk,_that.card,_that.isBlur,_that.chunk
 
 
 class _RecallGameEntity implements RecallGameEntity {
-  const _RecallGameEntity({required final  List<CardEntity> flashcards, required final  Set<CardEntity> chunk, required this.card, this.isBlur = true, this.chunkIndex = 0, final  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_checkedChunkCards = checkedChunkCards;
+  const _RecallGameEntity({required  List<CardEntity> flashcards, required  Set<CardEntity> chunk, required this.card, this.isBlur = true, this.chunkIndex = 0,  Set<CardEntity> checkedChunkCards = const {}}): _flashcards = flashcards,_chunk = chunk,_checkedChunkCards = checkedChunkCards;
   
 
  final  List<CardEntity> _flashcards;
@@ -258,16 +264,18 @@ _$RecallGameEntityCopyWith<_RecallGameEntity> get copyWith => __$RecallGameEntit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecallGameEntity&&const DeepCollectionEquality().equals(other._flashcards, _flashcards)&&const DeepCollectionEquality().equals(other._chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isBlur, isBlur) || other.isBlur == isBlur)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other._checkedChunkCards, _checkedChunkCards));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RecallGameEntity&&const DeepCollectionEquality().equals(other.flashcards, _flashcards)&&const DeepCollectionEquality().equals(other.chunk, _chunk)&&(identical(other.card, card) || other.card == card)&&(identical(other.isBlur, isBlur) || other.isBlur == isBlur)&&(identical(other.chunkIndex, chunkIndex) || other.chunkIndex == chunkIndex)&&const DeepCollectionEquality().equals(other.checkedChunkCards, _checkedChunkCards));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,isBlur,chunkIndex,const DeepCollectionEquality().hash(_checkedChunkCards));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_flashcards),const DeepCollectionEquality().hash(_chunk),card,isBlur,chunkIndex,const DeepCollectionEquality().hash(_checkedChunkCards));
+}
 
 @override
 String toString() {
-  return 'RecallGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isBlur: $isBlur, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
+    return 'RecallGameEntity(flashcards: $flashcards, chunk: $chunk, card: $card, isBlur: $isBlur, chunkIndex: $chunkIndex, checkedChunkCards: $checkedChunkCards)';
 }
 
 
